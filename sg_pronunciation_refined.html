@@ -110,7 +110,7 @@ body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}heade
 .reference-inner h2{font-size:15px;margin:0 0 4px}.reference-rule{font-size:12.5px;line-height:1.5;margin:0 0 10px}
 #categoryDefinitions{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-height:30vh;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .reference-card{background:white;border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;font-size:12px;line-height:1.5}
-.reference-card h3{font-size:12px;margin:0 0 6px;line-height:1.5}.reference-card p{margin:6px 0 0}.reference-limit{color:var(--muted)}
+.reference-card h3{font-size:12px;margin:0 0 6px;line-height:1.5}.reference-card p{margin:6px 0 0}.reference-examples{padding-left:16px;margin:8px 0 0}.reference-examples li{margin:0 0 7px}.reference-hint{font-size:11px;color:var(--muted);margin:5px 0 0}
 #referenceNav{display:none}
 .sidebar{top:calc(var(--header-offset) + var(--reference-height) + 12px)}
 #caseNav{max-height:calc(100vh - var(--header-offset) - var(--reference-height) - 80px)}
@@ -122,7 +122,7 @@ body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}heade
 }
 @media(max-width:750px){
  .reference-inner{padding:8px 10px}.reference-inner h2{font-size:14px}.reference-rule{font-size:11.5px;margin-bottom:6px}
- #categoryDefinitions{max-height:30vh}.reference-card{flex-basis:calc(100% - 16px)}
+ #categoryDefinitions{max-height:25vh}.reference-card{flex-basis:calc(100% - 16px)}
  #caseNav{max-height:none}.sidebar{position:static}
 }
 </style>
@@ -146,9 +146,11 @@ body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}heade
 <section id="categoryReference" aria-labelledby="categoryDefinitionsHeading">
   <div class="reference-inner">
     <h2 id="categoryDefinitionsHeading">C1–C5 · Category decision guide</h2>
-    <p class="reference-rule"><b>Agree</b> when the definition fits the highlighted text and the reason and evidence support it. Otherwise choose <b>Disagree</b>. Categories can overlap; judge each separately.</p>
+    <p class="reference-rule"><b>Categories can overlap.</b> Choose <b>Agree</b> if the category and explanation make sense in context—even if another category fits too. Otherwise choose <b>Disagree</b>.</p>
+    <p class="reference-rule reference-overlap">Borrowed or localised words may also be abbreviated (<b>C2 + C3</b>); colloquial phrases may also need conversational delivery (<b>C1 + C5</b>).</p>
     <nav id="referenceNav" aria-label="Choose a category definition"></nav>
     <div id="categoryDefinitions" tabindex="0" role="region" aria-label="Category definitions and decision rules"></div>
+    <p class="reference-hint">Scroll inside the guide to see all examples.</p>
   </div>
 </section>
 
@@ -158,6 +160,7 @@ body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}heade
     <ul>
       <li><b>Per category</b> (each text may carry several): judge whether the category, its reason and its
           evidence fit this utterance — <b>Agree</b> / <b>Disagree</b>, optional comment.
+          Categories can overlap; Agree does not mean this is the only category that fits.
           A disagreement alone is enough; you don't need to propose what should replace it.</li>
       <li><b>Per pronunciation item</b> (preferred reading + IPA + guide): judge only the reading —
           <b>Approve</b> / <b>Revise</b> (= send back for expert revision) / <b>Reject</b> / <b>Unsure</b>.
@@ -193,11 +196,27 @@ const CATEGORY_DEFINITIONS = {
   C5: 'Text cues that require conversational rhythm, emphasis or intonation to convey the speaker’s intent.'
 };
 const CATEGORY_RULES = {
-  C1: { yes: 'A local word, sentence pattern or particle affects meaning or tone, such as “lah” or “lor”.', no: 'An informal tone alone, without a specific local language feature.' },
-  C2: { yes: 'The written form needs expansion or a reading choice, such as an abbreviation or clipped word.', no: 'Ordinary transcript spelling alone. A context-dependent amount belongs under C4.' },
-  C3: { yes: 'The highlighted word needs a language-specific or local reading, such as Mandarin 来 or “kang kong”.', no: 'A word being unfamiliar to you, without evidence of a language-specific or local reading.' },
-  C4: { yes: 'Context is needed to choose a value, unit or reading, such as interpreting “1.5K” as an amount.', no: 'An ordinary, unambiguous number or removed transcript markup alone.' },
-  C5: { yes: 'A specific correction, contrast, stance change or turn-taking cue needs conversational delivery.', no: 'Simply being speech or containing a filler. Judge cues in the text, not imagined audio.' }
+  C1: { examples: [
+    '“Bo pian one lah” — having no choice; accepting the situation.',
+    '“Very paiseh” / “quite sian” — embarrassed / bored or fed up.'
+  ] },
+  C2: { examples: [
+    '“u coming tmr?” → “you coming tomorrow?” — informal writing.',
+    '“HDB”, “BTO”, “OT” — letter abbreviations.',
+    '“faci” → “facilitator” — a shortened word.',
+    '“gig” in a data plan — a clipped unit name.'
+  ] },
+  C3: { examples: [
+    'Mandarin 来 / “kang kong” — language-specific or local readings.'
+  ] },
+  C4: { examples: [
+    '“1.5K” / “eight hundred K” — K means thousand in these amount contexts.',
+    'Policy number “DJTR202021” — read letters and digits, not a year.',
+  ] },
+  C5: { examples: [
+    '“Really meh?” — disbelief or a challenge.',
+    '“I haven’t say finish right” — holding the floor to finish speaking.'
+  ] }
 };
 let state = {};
 let filter = 'all', q = '';
@@ -304,9 +323,9 @@ function caseCard(c){
  const legend=['all',...c.categories.map(x=>x.code)].map(k=>`<button class="${k==='all'?'':catClass([k])} ${activeHighlight===k?'selected':''}" onclick="setHighlight('${k}')">${k==='all'?'All evidence':esc(k+' '+TAX[k].name)}</button>`).join('');
  const cm=c.categories.filter(x=>validMark('cats',st.cats?.[x.code]?.mark)).length, im=c.pronunciation_items.filter(x=>validMark('items',st.items?.[x.id]?.mark)).length;
  const hc=activeHighlight==='all'?c:{...c,categories:c.categories.filter(x=>x.code===activeHighlight),pronunciation_items:[]};
- return `<section class="case"><div class="case-head"><b class="id">${esc(eid)}</b><span>${esc(c.topic)}</span><span style="margin-left:auto" class="badge ${catDone(c)?'ok':'pending'}">${catDone(c)?'Complete':'Pending'}</span></div><div class="textrow"><div class="lbl">Cleaned TTS text</div><blockquote>${highlight(hc)}</blockquote></div><div class="list-of-cats"><div class="legend">${legend}</div><p class="highlight-help">Colours match the category labels. Banded highlights belong to more than one category. Select a category above to see only its evidence. <span class="c-item">Grey</span> marks a pronunciation target without category evidence.</p></div><div class="case-extra" style="border-top:0;background:white"><b>Reviewer summary:</b> ${esc(dedupSent(c.reviewer_summary))}</div><div class="tabs"><button class="${panel==='cat'?'active':''}" onclick="setPanel('cat')">Categories (${cm}/${c.categories.length})</button><button class="${panel==='pron'?'active':''}" onclick="setPanel('pron')">Pronunciation (${im}/${c.pronunciation_items.length})</button></div><div class="panel">${panel==='cat'?c.categories.map(catRow(c)).join('')+missing(c):c.pronunciation_items.length?c.pronunciation_items.map(itemRow(c)).join(''):'<p>No pronunciation items for this case. Complete the category judgments.</p>'}</div><details class="case-extra"><summary>Source metadata</summary><dl><dt>Original text</dt><dd>${esc(c.original_transcript)}</dd><dt>Audio filename</dt><dd>${esc(c.audio_file)}</dd><dt>Case ID</dt><dd>${esc(c.case_id)}</dd><dt>Review IDs</dt><dd>${esc(c.review_id)} / ${esc(c.json_review_id)}</dd></dl></details></section>`;
+ return `<section class="case"><div class="case-head"><b class="id">${esc(eid)}</b><span>${esc(c.topic)}</span><span style="margin-left:auto" class="badge ${catDone(c)?'ok':'pending'}">${catDone(c)?'Complete':'Pending'}</span></div><div class="textrow"><div class="lbl">Cleaned TTS text</div><blockquote>${highlight(hc)}</blockquote></div><div class="list-of-cats"><div class="legend">${legend}</div><p class="highlight-help">Colours match the category labels. Banded highlights belong to more than one category. Select a category above to see only its evidence. <span class="c-item">Grey</span> marks a pronunciation target without category evidence.</p></div><div class="tabs"><button class="${panel==='cat'?'active':''}" onclick="setPanel('cat')">Categories (${cm}/${c.categories.length})</button><button class="${panel==='pron'?'active':''}" onclick="setPanel('pron')">Pronunciation (${im}/${c.pronunciation_items.length})</button></div><div class="panel">${panel==='cat'?c.categories.map(catRow(c)).join('')+missing(c):c.pronunciation_items.length?c.pronunciation_items.map(itemRow(c)).join(''):'<p>No pronunciation items for this case. Complete the category judgments.</p>'}</div><details class="case-extra"><summary>Source metadata</summary><dl><dt>Original text</dt><dd>${esc(c.original_transcript)}</dd><dt>Audio filename</dt><dd>${esc(c.audio_file)}</dd><dt>Case ID</dt><dd>${esc(c.case_id)}</dd><dt>Review IDs</dt><dd>${esc(c.review_id)} / ${esc(c.json_review_id)}</dd></dl></details></section>`;
 }
-function catRow(c){return cat=>{const eid=c.evaluation_id, code=cat.code, st=state[eid]?.cats?.[code]||{};return `<section class="reviewblock"><h3><span class="cchip ${catClass([code])}">${code}</span>${esc(cat.name)}</h3><div class="definition"><b>Definition:</b> ${esc(CATEGORY_DEFINITIONS[code])}</div><p class="reason">${esc(dedupSent(cat.reason))}</p><div class="lbl">Evidence</div>${cat.evidence.map(e=>`<div class="evidence-line"><span class="cchip ${catClass([code])}">${esc(e.text)}</span> <span class="notes">${esc((e.item_ids||[]).join(', '))}</span><div class="notes">${esc(dedupSent(e.reason))}</div></div>`).join('')}<div class="lbl" style="margin-top:12px">Does the category, reason and evidence fit?</div><p class="notes">Choose <b>Agree</b> if the definition fits this text and the reason and evidence support it. Choose <b>Disagree</b> if they do not; you can explain in the optional comment.</p>${st.mark==='unsure'?'<p class="review-needed" role="note">Your earlier “Unsure” answer needs review. Please choose Agree or Disagree.</p>':''}${choice('cat-'+eid+'-'+code,[['agree','Agree'],['disagree','Disagree']],st.mark,v=>`onCatMark('${eid}','${code}','${v}')`)}<textarea rows="2" placeholder="Optional comment — category, reason or evidence" oninput="onCatComment('${eid}','${code}',this.value)">${esc(st.comment||'')}</textarea></section>`}}
+function catRow(c){return cat=>{const eid=c.evaluation_id, code=cat.code, st=state[eid]?.cats?.[code]||{};return `<section class="reviewblock"><h3><span class="cchip ${catClass([code])}">${code}</span>${esc(cat.name)}</h3><div class="lbl">Evidence</div>${cat.evidence.map(e=>`<div class="evidence-line"><span class="cchip ${catClass([code])}">${esc(e.text)}</span> <span class="notes">${esc((e.item_ids||[]).join(', '))}</span><div class="notes">${esc(dedupSent(e.reason))}</div></div>`).join('')}<div class="lbl" style="margin-top:12px">Does the category, reason and evidence fit?</div><p class="notes">Choose <b>Agree</b> if this category and explanation make sense in context, even if another category also fits. Choose <b>Disagree</b> if they do not; you can explain in the optional comment.</p>${st.mark==='unsure'?'<p class="review-needed" role="note">Your earlier “Unsure” answer needs review. Please choose Agree or Disagree.</p>':''}${choice('cat-'+eid+'-'+code,[['agree','Agree'],['disagree','Disagree']],st.mark,v=>`onCatMark('${eid}','${code}','${v}')`)}<textarea rows="2" placeholder="Optional comment — category, reason or evidence" oninput="onCatComment('${eid}','${code}',this.value)">${esc(st.comment||'')}</textarea></section>`}}
 function itemRow(c){return it=>{const eid=c.evaluation_id,iid=it.id,st=state[eid]?.items?.[iid]||{},label=it.clean_text??it.text;return `<section class="reviewblock"><div class="notes">${esc(iid)} ${(it.cats||[]).map(k=>`<span class="cchip ${catClass([k])}">${k}</span>`).join('')}</div><div class="target">${esc(label)}</div><div class="reading"><div class="lbl">${it.nonspoken?'Proposed treatment':'Proposed pronunciation'}</div><div class="proposed">${esc(it['Preferred reading']||'Not supplied')}</div>${it.IPA&&it.IPA!=='Not supplied'?`<div class="ipa">IPA: ${esc(it.IPA)}</div>`:''}${it['Sounds like']?`<div class="notes"><b>Sounds like:</b> ${esc(it['Sounds like'])}</div>`:''}${it['Acceptable alternatives']&&it['Acceptable alternatives']!=='None specified.'?`<div class="notes"><b>Acceptable alternatives:</b> ${esc(it['Acceptable alternatives'])}</div>`:''}</div><div class="reason">${esc(it.Explanation)}</div>${it.Reference?`<details class="notes"><summary>Reference source</summary>${linkify(it.Reference)}</details>`:''}<div class="lbl" style="margin-top:12px">Is this proposed reading acceptable in context?</div>${choice('it-'+eid+'-'+iid,[['approve','Approve'],['revise','Revise'],['reject','Reject'],['unsure','Unsure']],st.mark,v=>`onItemMark('${eid}','${iid}','${v}')`)}<textarea rows="2" placeholder="Optional comment for the linguistic reviewer" oninput="onItemComment('${eid}','${iid}',this.value)">${esc(st.comment||'')}</textarea></section>`}}
 function missing(c){const st=state[c.evaluation_id]||{};return c.not_supported.length?`<details class="missing"><summary>Flag a missing category (optional)</summary>${c.not_supported.map(n=>`<label><input type="checkbox" ${(st.missing||[]).includes(n.code)?'checked':''} onchange="onMissing('${c.evaluation_id}','${n.code}',this.checked)"> ${esc(n.code+' — '+n.name)}</label><div class="notes">${esc(n.reason)}</div>`).join('')}<textarea rows="2" placeholder="Optional additional evidence" oninput="stCase('${c.evaluation_id}').missing_comment=this.value;save()">${esc(st.missing_comment||'')}</textarea></details>`:''}
 function stCase(id){return state[id]??=( {cats:{},items:{}} );}
@@ -517,7 +536,7 @@ async function submitSurvey() {
 
 // ---------- init ----------
 document.getElementById('categoryDefinitions').innerHTML = CAT_ORDER.map(code =>
-  '<section class="reference-card" id="definition-' + code + '" aria-labelledby="definition-heading-' + code + '"><h3 id="definition-heading-' + code + '"><span class="cchip c-' + code + '">' + code + '</span>' + esc(TAX[code].name) + '</h3><p>' + esc(CATEGORY_DEFINITIONS[code]) + '</p><p><b>Agree when:</b> ' + esc(CATEGORY_RULES[code].yes) + '</p><p class="reference-limit"><b>Not enough on its own:</b> ' + esc(CATEGORY_RULES[code].no) + '</p></section>'
+  '<section class="reference-card" id="definition-' + code + '" aria-labelledby="definition-heading-' + code + '"><h3 id="definition-heading-' + code + '"><span class="cchip c-' + code + '">' + code + '</span>' + esc(TAX[code].name) + '</h3><p>' + esc(CATEGORY_DEFINITIONS[code]) + '</p>' + (CATEGORY_RULES[code].examples.length ? '<ul class="reference-examples">' + CATEGORY_RULES[code].examples.map(example => '<li>' + esc(example) + '</li>').join('') + '</ul>' : '') + '</section>'
 ).join('');
 document.getElementById('referenceNav').innerHTML = CAT_ORDER.map(code =>
   '<button type="button" class="c-' + code + '" aria-label="Show ' + code + ' definition" onclick="showDefinition(\'' + code + '\')">' + code + '</button>'
