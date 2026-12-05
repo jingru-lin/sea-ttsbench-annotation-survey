@@ -119,8 +119,9 @@ function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localS
 function blank(){ return { order:null, items:{}, started_at:new Date().toISOString(), finished_at:null }; }
 function it(r){ if(!state.items[r.rid]) state.items[r.rid] = {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}}; return state.items[r.rid]; }
 function rec(rid){ return DATA.recordings.find(r => r.rid === rid); }
-function done(r){ const s = state.items[r.rid]; if(!s || s.nat===null || s.acc===null || s.aq===null) return false;
-  return r.targets.length===0 || r.targets.every(t => (s.t[t.tid]||{}).score); }
+function done(r){ const s = state && state.items && state.items[r.rid];
+  if(!s || !['nat','acc','aq'].every(k=>SCALE.includes(s[k]))) return false;
+  return r.targets.every(t=>['1','2','3','4','5','miss','na'].includes(((s.t||{})[t.tid]||{}).score)); }
 function nDone(){ return DATA.recordings.filter(r => done(r)).length; }
 function save(){ ls(KEY+committedName, JSON.stringify(state)); }
 
@@ -138,7 +139,7 @@ function renderHome(){
 }
 function show(id){ for(const s of ['home','flow','finish']) $(s).classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0,0); }
 
-function loadAudio(el,r){ if(el.dataset.rid===r.rid)return; el.dataset.rid=r.rid; el.onerror=()=>{el.onerror=null;el.src='audio/'+r.rid+'.mp3';}; el.src='audio/'+r.rid+'.wav'; }
+function loadAudio(el,r){ if(el.dataset.rid===r.rid)return; el.dataset.rid=r.rid; el.onerror=()=>{el.onerror=null;el.src='audio/sg/'+r.rid+'.mp3';}; el.src='audio/sg/'+r.rid+'.wav'; }
 function stage1Render(){
   const r = rec(state.order[view]), s = it(r);
   loadAudio($('au1'),r);
@@ -234,17 +235,19 @@ function finishRender(){
   settleTime(); show('finish');
   const missing = DATA.recordings.filter(r=>!done(r));
   if(!state.finished_at && !missing.length) state.finished_at = new Date().toISOString();
+  save();
+  restoreSubmission();
   const totalMs = DATA.recordings.reduce((a,r)=>a+((state.items[r.rid]||{}).ms1||0)+((state.items[r.rid]||{}).ms2||0),0);
   $('finlist').innerHTML = 'Completed <b>'+nDone()+'/'+TOTAL+'</b> recordings &middot; time on task &asymp; '+Math.round(totalMs/60000)+' min.'+
     (missing.length?' Missing: '+missing.map(r=>fmt(state.order.indexOf(r.rid)+1)).join(', ')+'.':' Everything is complete - thank you!');
-  $('btnSubmit').disabled = missing.length>0 || submitting || (submissionRecord&&submissionRecord.status==='confirmed');
+  $('btnSubmit').disabled = missing.length>0 || submitting || Boolean(submissionRecord&&submissionRecord.status==='confirmed');
   $('btnSubmit').textContent = (submissionRecord&&submissionRecord.status==='confirmed') ? 'Submitted ✓' : 'Submit survey';
 }
 $('readInstructions').onchange = ()=>{ $('btnStart').disabled = !$('readInstructions').checked; };
 $('btnStart').onclick = ()=>{
   if(!$('readInstructions').checked) return;
   const name=$('annotator').value.trim();
-  if(!name){ $('introMsg').textContent='Please type your annotator name first.'; return; }
+  if(!name || name.length>200){ $('introMsg').textContent='Please enter an annotator name (maximum 200 characters).'; return; }
   if(name!==committedName && ls(KEY+name) && !confirm('Found previous progress for "'+name+'". OK to resume it?')) return;
   committedName=name;
   const raw = ls(KEY+name); state = raw ? JSON.parse(raw) : blank();
@@ -263,39 +266,78 @@ $('btnInstr').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); sa
 $('btnResumeList').onclick = ()=>{ let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } } goto(target); };
 $('btnSubmit').onclick = submitSurvey;
 
-// ---------- verified submission (same backend contract as the pronunciation survey) ----
-const SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbzv3Gt0t4HdH5zG2nSgz6Ets8CDlcGxt0KnGFJ9sLD26tk0_2yem-ZNxHUml2Gz6jmy9g/exec';
+// ---------- verified submission to the separate listening collector ----------
+const SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbxw9PdxOTK0lZmI3EqjbYi-m7N2Hy-Efu2WigD8MydyRK9y-Q5_tSjIKegx5zW4zKYI/exec';
 const SUBMISSION_TIMEOUT_MS = 30000;
 function canonical(v){ if(Array.isArray(v)) return '['+v.map(canonical).join(',')+']';
   if(v && typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
   return JSON.stringify(v); }
 function snapshot(){ return canonical({survey:DATA.meta.survey_key, survey_title:DATA.meta.title, annotator:committedName, version:DATA.meta.version, annotations:state}); }
+function answerSignature(){
+  const p=JSON.parse(snapshot());
+  // Revisiting a recording changes timing, but an unchanged answer set must retry
+  // the exact previously sent payload, including its original timing values.
+  delete p.annotations.finished_at;
+  for(const item of Object.values(p.annotations.items)){ delete item.ms1; delete item.ms2; }
+  return canonical(p);
+}
+function receiptKey(){ return KEY+committedName+':submission:'+SUBMISSION_URL; }
+function storeSubmission(){ ls(KEY+submissionRecord.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(submissionRecord)); }
+function restoreSubmission(){
+  const signature=answerSignature();
+  if(!submissionRecord || submissionRecord.signature!==signature){
+    try{ submissionRecord=JSON.parse(ls(receiptKey())||'null'); }catch(e){ submissionRecord=null; }
+  }
+  if(!submissionRecord || submissionRecord.signature!==signature || !submissionRecord.payload ||
+      submissionRecord.payload.submission_id!==submissionRecord.id){
+    submissionRecord=null;
+    if($('subStatus').className==='msg ok'){ $('subStatus').className='msg'; $('subStatus').textContent='These answers have not been submitted. Submit when ready.'; }
+    return;
+  }
+  if(submissionRecord.status==='confirmed'){
+    const st=$('subStatus'); st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+submissionRecord.id+'. Keep an export backup.';
+  }
+}
 async function submitSurvey(){
   if(submitting) return;
-  if(DATA.recordings.some(r=>!done(r))){ const st=$('subStatus'); st.classList.remove('hidden'); st.className='msg'; st.textContent='Some recordings are still incomplete.'; return; }
+  const st=$('subStatus'); st.className='msg';
+  if(!committedName.trim() || committedName.length>200){ st.textContent='Please enter your annotator name (maximum 200 characters) on the start page.'; return; }
+  if(!state || DATA.recordings.some(r=>!done(r))){ st.textContent='Some recordings are still incomplete.'; return; }
   submitting=true; $('btnSubmit').disabled=true; $('btnSubmit').textContent='Submitting…';
-  const st=$('subStatus'); st.classList.remove('hidden'); st.className='msg'; st.textContent='Sending… awaiting the server receipt…';
-  const snap = snapshot();
+  let timer;
   try{
-    const payload = JSON.parse(snap);
-    if(!state.finished_at) state.finished_at = new Date().toISOString();
-    payload.annotations.finished_at = state.finished_at;
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(snap));
-    payload.submission_id = 'sg-mos-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-    const ctrl = new AbortController(); const timer=setTimeout(()=>ctrl.abort(), SUBMISSION_TIMEOUT_MS);
-    const resp = await fetch(SUBMISSION_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
-      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),signal:ctrl.signal});
-    clearTimeout(timer);
-    const receipt = await resp.json();
-    if(!receipt || receipt.success!==true) throw new Error('no receipt');
-    submissionRecord = {status:'confirmed', id:payload.submission_id};
+    settleTime();
+    if(!state.finished_at) state.finished_at=new Date().toISOString();
+    save(); restoreSubmission();
+    if(submissionRecord && submissionRecord.status==='confirmed') return;
+    st.textContent='Sending… awaiting the server receipt…';
+    if(!submissionRecord){
+      const snap=snapshot(), payload=JSON.parse(snap), signature=answerSignature();
+      if(JSON.stringify(payload.annotations).length>45000) throw new Error('Response too large');
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(snap));
+      payload.submission_id='sg-mos-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      submissionRecord={status:'pending',id:payload.submission_id,signature,payload};
+      storeSubmission();
+    }
+    const record=submissionRecord, ctrl=new AbortController();
+    timer=setTimeout(()=>ctrl.abort(),SUBMISSION_TIMEOUT_MS);
+    const resp=await fetch(SUBMISSION_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(record.payload),signal:ctrl.signal});
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    const receipt=await resp.json();
+    if(!receipt || receipt.success!==true || receipt.submission_id!==record.id) throw new Error('Invalid confirmation');
+    record.status='confirmed';
+    // Use the captured annotator if the user navigated while waiting.
+    ls(KEY+record.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(record));
     st.className='msg ok';
-    st.textContent='Submission received. Confirmation ID '+payload.submission_id+'. Keep an export backup.';
+    st.textContent='Submission received. Confirmation ID '+record.id+'. Keep an export backup.';
   }catch(e){
-    submissionRecord=null; st.className='msg err';
-    st.textContent='Submission could not be confirmed (network or server). Your answers are saved locally; press Submit again to retry, or export a JSON/CSV backup.';
+    st.className='msg err';
+    st.textContent='Submission could not be confirmed. Your answers remain in this browser; retry Submit or export a JSON/CSV backup. If retries fail, send your export to the survey organiser.';
+  }finally{
+    clearTimeout(timer); submitting=false; finishRender();
   }
-  submitting=false; finishRender();
 }
 function download(name, text, type){ const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
