@@ -1,0 +1,14 @@
+sg_mos_refined.html
+  h_e51ab796b1da66 116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0044ff656a5dc2e0dca026195887175aea070088",
+  "prompts": {},
+  "humans": {
+    "h_e51ab796b1da66": {
+      "author": "Lin JingRu <jingru.lin@antgroup.com>"
+    }
+  }
+}
