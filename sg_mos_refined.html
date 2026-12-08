@@ -71,7 +71,7 @@ main{max-width:740px;padding:28px 16px 60px}.card{padding:24px;border-radius:16p
   <label class="acknowledge"><input type="checkbox" id="readInstructions" required><span>I have read and understood the annotator instructions and calibration examples. I will rate each dimension independently.</span></label>
   <button class="primary big" id="btnStart" disabled>Start / Resume</button>
   <details style="margin-top:20px"><summary>Continue from a previous result</summary>
-    <p class="sub">Choose the JSON result file supplied by the organiser. Answers for unchanged recordings will be kept; new recordings still need ratings.</p>
+    <p class="sub">Choose the JSON result file supplied by the organiser. Missing answers for unchanged recordings will be restored. Any ratings already entered in this survey will be kept.</p>
     <label class="sub" for="previousResultFile">Saved result file</label>
     <input id="previousResultFile" type="file" accept=".json,application/json">
     <p class="sub" id="importStatus" role="status" aria-live="polite"></p>
@@ -146,31 +146,48 @@ function importPreviousResult(payload){
   if(Object.keys(source.items).some(id=>!/^R(?:0[1-9]|[1-3][0-9]|4[0-6])$/.test(id)))
     throw new Error('The recording list does not match the previous survey.');
   const existing=ls(KEY+name);
-  if(existing){
-    const saved=JSON.parse(existing);
-    if(saved.items && Object.keys(saved.items).length)
-      throw new Error('Current-survey progress already exists for '+name+'. Enter that name and choose Start / Resume instead.');
+  let next;
+  try{next=existing?JSON.parse(existing):blank();}catch(e){throw new Error('Saved progress could not be read. Export a backup before trying again.');}
+  if(!next || !next.items || typeof next.items!=='object' || Array.isArray(next.items))
+    throw new Error('Saved progress could not be read. Export a backup before trying again.');
+  const ids=DATA.recordings.map(r=>r.rid);
+  if(!Array.isArray(next.order) || next.order.length!==TOTAL || new Set(next.order).size!==TOTAL || next.order.some(id=>!ids.includes(id))){
+    next.order=[...ids];
+    for(let i=next.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next.order[i],next.order[j]]=[next.order[j],next.order[i]];}
   }
-  const next=blank();
-  next.order=DATA.recordings.map(r=>r.rid);
-  for(let i=next.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next.order[i],next.order[j]]=[next.order[j],next.order[i]];}
-  const copied=[];
+  const copied=[];let added=0;
   for(const r of DATA.recordings){
     if(!RETAINED_RECORDINGS.includes(r.rid) || !Object.prototype.hasOwnProperty.call(source.items,r.rid)) continue;
     const old=source.items[r.rid];
     if(!old || typeof old!=='object') continue;
-    const item={nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}};
-    for(const key of ['nat','acc','aq']) if(SCALE.includes(old[key])) item[key]=old[key];
-    for(const key of ['ms1','ms2']) if(Number.isFinite(old[key]) && old[key]>=0) item[key]=old[key];
-    for(const t of r.targets){
-      const previous=old.t && old.t[t.tid];
-      if(previous && ['1','2','3','4','5','miss','na'].includes(previous.score))
-        item.t[t.tid]={score:previous.score,c:typeof previous.c==='string'?previous.c:''};
+    const present=next.items[r.rid];
+    if(present && (typeof present!=='object' || Array.isArray(present)))
+      throw new Error('Saved ratings could not be read for '+r.rid+'. Export a backup before trying again.');
+    const item=present || {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}};
+    if(!item.t || typeof item.t!=='object' || Array.isArray(item.t)) item.t={};
+    let filled=0;
+    for(const key of ['nat','acc','aq']){
+      if(!SCALE.includes(item[key]) && SCALE.includes(old[key])){item[key]=old[key];filled++;}
     }
-    next.items[r.rid]=item; copied.push(r.rid);
+    // Keep timing accumulated in this survey. Copy old timing only for a
+    // recording that has not yet been opened in the current survey.
+    if(!present) for(const key of ['ms1','ms2']) if(Number.isFinite(old[key]) && old[key]>=0) item[key]=old[key];
+    for(const t of r.targets){
+      const previous=old.t && old.t[t.tid], current=item.t[t.tid];
+      const valid=score=>['1','2','3','4','5','miss','na'].includes(score);
+      if(previous && valid(previous.score) && !(current && valid(current.score))){
+        item.t[t.tid]={score:previous.score,c:current && typeof current.c==='string'?current.c:(typeof previous.c==='string'?previous.c:'')};
+        filled++;
+      }
+    }
+    if(filled){next.items[r.rid]=item;copied.push(r.rid);added+=filled;}
   }
-  next.order=[...next.order.filter(id=>done(rec(id),next)),...next.order.filter(id=>!done(rec(id),next))];
-  next.migration={source_started_at:source.started_at||null,source_finished_at:source.finished_at||null,from_version:payload.version,source_submission_id:typeof payload.submission_id==='string'?payload.submission_id:null,imported_at:new Date().toISOString(),recording_ids:copied};
+  if(added){
+    next.finished_at=null;
+    next.order=[...next.order.filter(id=>done(rec(id),next)),...next.order.filter(id=>!done(rec(id),next))];
+    const prior=next.migration;
+    next.migration={source_started_at:source.started_at||null,source_finished_at:source.finished_at||null,from_version:payload.version,source_submission_id:typeof payload.submission_id==='string'?payload.submission_id:null,imported_at:prior && prior.imported_at || new Date().toISOString(),recording_ids:[...new Set([...(prior && Array.isArray(prior.recording_ids)?prior.recording_ids:[]),...copied])]};
+  }
   // Store under a new version-specific key; neither the old result nor its
   // confirmed receipt can be overwritten or mistaken for a new submission.
   const raw=JSON.stringify(next);
@@ -182,7 +199,7 @@ function importPreviousResult(payload){
   $('readInstructions').checked=false;$('btnStart').disabled=true;
   renderHome();
   const complete=nDone();
-  $('importStatus').textContent=complete+' of '+TOTAL+' recordings are complete. '+(TOTAL-complete)+' remain. Read the instructions, then choose Start / Resume.';
+  $('importStatus').textContent='Previous answers restored; any current ratings were kept. '+complete+' of '+TOTAL+' recordings are complete. '+(TOTAL-complete)+' remain. Read the instructions, then choose Start / Resume.';
   return {complete,remaining:TOTAL-complete};
 }
 $('previousResultFile').onchange=async event=>{
