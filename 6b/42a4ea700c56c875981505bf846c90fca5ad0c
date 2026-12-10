@@ -1,0 +1,19 @@
+sg_mos_refined.html
+  s_011eed980787a4::t_64398f50aa9f06 74,135,139-141,147-151,157-162,169,194-197,214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b42a4ea700c56c875981505bf846c90fca5ad0c",
+  "prompts": {},
+  "sessions": {
+    "s_011eed980787a4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23498-026d-7291-b696-e1863ee58148",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "Lin JingRu <jingru.lin@antgroup.com>"
+    }
+  }
+}
