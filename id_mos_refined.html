@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEA-TTSBench - Indonesian Listening Survey</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--muted:#5b6472;--line:#e3e7ee;--brand:#2456c9;--ok:#1c8a4e;--chip:#eef2fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.hidden{display:none}
+button{font:inherit;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.big{width:100%;padding:13px;font-size:16px;margin-top:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff;font-size:13px;cursor:pointer;user-select:none}
+.pill.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill.na.sel{background:#5b6472;border-color:#5b6472}
+.dim{margin-bottom:18px}
+.dim .desc{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.scalehead{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+.bar{height:8px;background:#e7ebf2;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.count{font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.dot.done{background:#e2f2e9;border-color:#bfe3cd;color:var(--ok)}
+.dot.cur{outline:2px solid var(--brand);color:var(--ink);font-weight:700}
+audio{width:100%;margin:10px 0 4px}
+.text{font-size:16.5px;line-height:1.7;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.t{background:#fdeaea;border-bottom:2px solid #d94343;border-radius:4px;padding:0 2px}
+.ns{color:#98a1af}
+.titem{border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;margin:10px 0}
+.titem .lab{font-weight:700}
+.chip{display:inline-block;font-size:11px;background:var(--chip);border:1px solid #d9e2f5;color:#33507e;border-radius:99px;padding:1px 8px;margin-left:6px}
+.ref{color:var(--muted);font-size:12.5px;margin-top:2px}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px;min-height:44px;resize:vertical}
+input[type=text]{font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#f2f5f9}
+.msg{border-radius:9px;padding:10px 13px;margin:10px 0;font-size:14px}
+.msg.ok{background:#e9f6ee;color:#125d36}.msg.err{background:#fbeeea;color:#7a2d12}
+nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+@media(max-width:520px){.card{padding:14px 12px}}
+
+:root{--bg:#f3f6f5;--ink:#223332;--muted:#657472;--line:#dce5e1;--brand:#28796e;--chip:#e9f2ef}
+main{max-width:740px;padding:28px 16px 60px}.card{padding:24px;border-radius:16px;margin:12px 0;box-shadow:0 2px 8px #203c3210}h1{font-size:26px;letter-spacing:-.5px}h2{font-size:22px;letter-spacing:-.4px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.step{padding:10px 8px;text-align:center;border-radius:9px;background:#f1f4f3;color:var(--muted);font-size:13px;font-weight:600}.step.active{background:#e0eee9;color:#205f55;box-shadow:inset 0 0 0 1px #9ac4b7}.step.completed{color:#28796e}.jump{margin-top:12px;color:var(--muted);font-size:12px}.player{background:#f1f5f3;border-radius:12px;padding:14px;margin:16px 0 12px}.player audio{display:block;margin:8px 0 0}.listenhint{color:var(--muted);font-size:13px;margin:0 0 12px}.dim{padding:16px 0;margin:0;border-bottom:1px solid var(--line)}.dim:last-of-type{border-bottom:0}.dim b{font-size:16px}.dim .pills{display:grid;grid-template-columns:repeat(5,1fr) 1.5fr;gap:7px;margin:10px 0}.dim .pill{border-radius:9px;padding:10px 4px;font-size:15px;font-weight:600}.dim .pill:last-child{font-size:12px;font-weight:400}.selectedhint{font-size:12px;color:var(--muted);min-height:18px}.scalehead{text-transform:none;letter-spacing:0}.titem{padding:16px;margin:14px 0}.titem .lab{font-size:17px}.titem .pills{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}.titem .pill{text-align:left;border-radius:8px;padding:9px 12px}.t{background:#e0eee9;border-color:#28796e}.text{background:#f4f8f6}.primary.big{margin-top:18px}button:focus-visible,summary:focus-visible{outline:3px solid #75b3a7;outline-offset:2px}button.sel:disabled{opacity:.8}@media(max-width:520px){main{padding:12px 10px 40px}.card{padding:16px}.step{font-size:11px}.dim .pills{gap:4px}.dim .pill{padding:9px 2px}}
+.instructions{margin:24px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.instructions h2{font-size:20px}.acknowledge{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}.acknowledge input{flex-shrink:0;margin-top:4px;width:18px;height:18px;accent-color:var(--brand)}
+.step{border:1px solid transparent;cursor:pointer}.step:disabled{cursor:not-allowed}.step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body><main>
+<section id="home" class="card">
+  <div class="eyebrow">SEA-TTSBench · Human evaluation</div><h1>Indonesian Listening Survey</h1>
+  <p class="sub">Overall listening quality and target pronunciation of short speech recordings. About 30-45 minutes.</p>
+  <section class="instructions" aria-labelledby="instructionsHeading"><h2 id="instructionsHeading">Annotator instructions &amp; calibration</h2>
+  <p><b>What you will do.</b> You will listen to 50 short recordings, one at a time, in a random order. Every recording is a different text - judge each recording on its own merits, and <b>do not try to guess which system or speaker produced it</b>.</p>
+  <p><b>Stage 1 - overall listening</b> is collected first, per recording, on three independent scales. Listen without a transcript or reference. The text and pronunciation references appear only in Stage 2:</p>
+  <table><tr><th>Score</th><th>Conversational naturalness</th><th>Accent nativeness</th><th>Audio quality</th></tr>
+  <tr><td>5</td><td>Very natural</td><td>Fully native-like</td><td>Clean and clear</td></tr>
+  <tr><td>4</td><td>Mostly natural</td><td>Mostly native-like</td><td>Minor artifacts</td></tr>
+  <tr><td>3</td><td>Somewhat natural</td><td>Mixed native/non-native features</td><td>Noticeable imperfections</td></tr>
+  <tr><td>2</td><td>Mostly unnatural</td><td>Clearly non-native</td><td>Significant degradation</td></tr>
+  <tr><td>1</td><td>Very unnatural</td><td>Strongly non-native</td><td>Severe degradation</td></tr></table>
+  <p><b>Naturalness</b> - rhythm, intonation, pauses and phrasing. <b>Accent nativeness</b> - authentic Indonesian speech (Bahasa Indonesia); accept legitimate local accent variations. <b>Audio quality</b> - noise, distortion and acoustic artifacts.</p>
+  <p><b>Calibration:</b> a clip that flows like real conversation with natural fillers and rhythm would be naturalness 5; a monotone, choppy, robotic read is 1-2. A clip that sounds like a typical local speaker on the street is accent 4-5; a clip whose vowels, stress or rhythm would be marked out as foreign in Indonesia is 1-2. A clean studio-style clip is audio quality 5; heavy hiss, buzzing or dropped syllables push it toward 1.</p>
+  <p><b>Stage 2 - target pronunciation</b> is accessible at any time. We recommend completing overall listening first, but you may switch tabs and revise either section. You will see the recording's text with highlighted targets, reference readings where available, and rate each target from 5 (completely correct or acceptable local variant) to 1 (completely incorrect), with <i>target word missing</i> and <i>unable to determine</i> options and an optional error description. Recordings without targets display a message that no pronunciation ratings are required.</p>
+  <p><b>Your progress autosaves</b> in this browser under your name. At the end, press <i>Submit survey</i> once; you can also export a JSON/CSV backup at any time.</p></section>
+  <div class="msg" id="introMsg">Enter your annotator name to start or resume.</div>
+  <label class="sub" for="annotator">Annotator name</label>
+  <input type="text" id="annotator" autocomplete="name" placeholder="e.g. jane.doe" style="margin-top:4px">
+  <label class="acknowledge"><input type="checkbox" id="readInstructions" required><span>I have read and understood the annotator instructions and calibration examples. I will rate each dimension independently.</span></label>
+  <button class="primary big" id="btnStart" disabled>Start / Resume</button>
+  <details style="margin-top:20px"><summary>Continue from a previous result</summary>
+    <p class="sub">Choose your exported JSON backup or the previous result file supplied by the organiser. Missing answers will be restored; ratings already entered in this browser will be kept. Previous-version results restore only unchanged recordings.</p>
+    <label class="sub" for="previousResultFile">Saved result file</label>
+    <input id="previousResultFile" type="file" accept=".json,application/json">
+    <p class="sub" id="importStatus" role="status" aria-live="polite"></p>
+  </details>
+
+
+</section>
+<section id="flow" class="hidden">
+  <section class="card">
+    <div class="top"><span class="count" id="pos">1/50</span><div class="bar" style="flex:1"><i id="barfill" style="width:0%"></i></div><button id="btnInstr" class="sub" style="border:none;color:var(--brand);background:none;padding:4px">Instructions</button></div>
+    <div class="steps"><button type="button" id="step1" class="step" aria-controls="stage1">1. Overall listening</button><button type="button" id="step2" class="step" aria-controls="stage2">2. Target pronunciation</button></div><details class="jump"><summary>Recording navigation</summary><div class="dots" id="dots"></div></details>
+  </section>
+  <section class="card" id="stage1">
+    <h2>Stage 1 - Overall listening</h2>
+    <div class="sub">Listen as many times as you like, then rate the three dimensions.</div>
+    <div class="player"><span class="eyebrow">Candidate audio</span><audio id="au1" controls preload="metadata"></audio></div>
+    <div class="listenhint">Listen to the entire recording. Rate each dimension independently.</div>
+    <div class="dim"><b>Conversational naturalness</b><div class="desc">Rhythm, intonation, pauses, phrasing.</div><div class="scalehead"><span>1 - very unnatural</span><span>5 - very natural</span></div><div class="pills" data-dim="nat"></div></div>
+    <div class="dim"><b>Accent nativeness</b><div class="desc">Authentic Indonesian speech (Bahasa Indonesia); accept legitimate local accent variation.</div><div class="scalehead"><span>1 - strongly non-native</span><span>5 - fully native-like</span></div><div class="pills" data-dim="acc"></div></div>
+    <div class="dim"><b>Audio quality</b><div class="desc">Noise, distortion, acoustic artifacts.</div><div class="scalehead"><span>1 - severe degradation</span><span>5 - clean and clear</span></div><div class="pills" data-dim="aq"></div></div>
+    <button class="primary big" id="btnTo2">Continue to Target Pronunciation</button>
+    <div class="sub" style="margin-top:6px">You can switch between both tabs at any time and revise your ratings.</div>
+  </section>
+  <section class="card hidden" id="stage2">
+    <h2>Stage 2 - Target pronunciation</h2>
+    <div class="sub">Highlighted spans in the text are the rating targets; grey spans are corpus annotations read as nothing.</div>
+    <div class="player"><span class="eyebrow">Candidate audio · replay</span><audio id="au2" controls preload="metadata"></audio></div>
+    <div id="s2body"></div>
+    <nav><button id="btnPrev2">&#8592; Previous recording</button><button id="btnNext" class="primary">Next recording &#8594;</button></nav>
+  </section>
+  <nav id="nav1"><button id="btnBackHome">Save &amp; exit</button><span></span></nav>
+</section>
+<section id="finish" class="card hidden">
+  <h1>Review &amp; submit</h1>
+  <div id="finlist" class="sub" style="margin:10px 0"></div>
+  <div class="pills" style="gap:8px"><button id="btnResumeList">Back to the recordings</button><button id="btnExportJson">Export JSON</button><button id="btnExportCsv">Export CSV</button></div>
+  <button class="primary big" id="btnSubmit">Submit survey</button>
+  <div class="msg hidden" id="subStatus" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const DATA = {"meta":{"title":"SEA-TTSBench - Indonesian Listening Survey","survey_key":"id-mos","version":"v1 / 40 recordings / 40 cases / 3 systems + human refs (50-recording pool no. 50, ming excluded: unsupported on id) / built 2026-12-10 13:32 / from convotts_id_hardest_500_filteredV3"},"recordings":[{"rid":"R01","text":"SAAT PIPIMU MERONA KULIT DI PERUTMU JUGA IKUT MEMERAH LOH TUBUH AKAN MENGALIRKAN LEBIH BANYAK DARAH SAAT KITA MERASA MALU UNTUK MENGANTISIPASI STRESS","nonspoken":[],"targets":[{"tid":"t001","label":"MEMERAH","span":[46,53],"reading":"mê-mé-rah","ipa":"/məmerah/","sounds":"muh-meh-rah (English approximation only.)","explain":"Here the skin becomes red. The red root has full e; do not use the schwa root of memerah meaning to milk or squeeze.","alts":"None specified.","cat":"C5"},{"tid":"t002","label":"LOH","span":[54,57],"reading":"loh","ipa":"/lɔh/","sounds":"one syllable, law with a short vowel and light final h (English approximation only.)","explain":"The particle is one syllable with an open o vowel. The written form is loh; it is not a sequence of letter names.","alts":"None specified.","cat":"C5"},{"tid":"t003","label":"STRESS","span":[143,149],"reading":"strés","ipa":"/stres/","sounds":"stress (Approximate.)","explain":"The spelling with double s represents a single final /s/. Use the locally familiar stres reading without adding a second syllable.","alts":"None specified.","cat":"C3"}]},{"rid":"R02","text":"Namun, persentase XDR-TB di seluruh kelompok penderita tuberkulosis tampaknya masih rendah; 6.000 dari total 330.000 orang yang terinfeksi pada jangka waktu tertentu di Afrika Selatan.","nonspoken":[],"targets":[{"tid":"t001","label":"XDR-TB","span":[18,24],"reading":"éks-dé-ér-té-bé","ipa":"/eks de er te be/","sounds":"eks — deh — er — teh — beh. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: extensively drug-resistant tuberculosis. The meaning is explanatory and is not substituted for the initials in the script.","alts":"[{\"pronunciation\": \"éks-di-ar-ti-bi\", \"context\": \"English letter names when using international medical terminology; the preferred form uses Indonesian names.\"}]","cat":"C2"},{"tid":"t002","label":"6.000","span":[92,97],"reading":"enam ribu","ipa":"/ənam ribu/","sounds":"uh-nahm ree-boo (English approximation is imperfect.)","explain":"The dot is a thousands separator: six thousand, not six point zero.","alts":"None specified.","cat":"C4"},{"tid":"t003","label":"330.000","span":[109,116],"reading":"tiga ratus tiga puluh ribu","ipa":"/tiɡa ratus tiɡa puluh ribu/","sounds":"tee-gah rah-toos tee-gah poo-looh ree-boo (English approximation is imperfect.)","explain":"The dot groups thousands: three hundred thirty thousand.","alts":"None specified.","cat":"C4"}]},{"rid":"R03","text":"KRITIK DALAM DEMOKRASI KATA KATA TEKNISNYA ADALAH OPOSISI LALU ORANG BILANG TAPI KAN OPOSISINYA TIDAK DIKENAL DI DI INDONESIA DI CULTURE KITA ITU","nonspoken":[],"targets":[{"tid":"t001","label":"CULTURE","span":[129,136],"reading":"kal-cêr","ipa":"/kaltʃər/","sounds":"kul-chuhr (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The English noun is code-switched here; t plus following letters gives a ch-like sound, not Indonesian kul-tu-re.","alts":"None specified.","cat":"C3"}]},{"rid":"R04","text":"OKE SAYA SEKARANG LANGSUNG KE M U I M U I INI KAN SEJAUH INI SUDAH DARI TANGGAL DELAPAN DIKELUARKAN KEMUDIAN IMPLEMENTASINYA TANGGAL SEPULUH","nonspoken":[],"targets":[{"tid":"t001","label":"M U I","span":[30,35],"reading":"ém-u-i","ipa":"/em u i/","sounds":"em — oo — ee. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Majelis Ulama Indonesia. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"M U I","span":[36,41],"reading":"ém-u-i","ipa":"/em u i/","sounds":"em — oo — ee. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Majelis Ulama Indonesia. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R05","text":"IDEOLOGI TERTUTUP ARTINYA DIA MEMBENARKAN DIRINYA SENDIRI DAN ITU NANTI SAYA URAIKAN BE EH SECARA AKADEMIS WORD","nonspoken":[],"targets":[{"tid":"t001","label":"WORD","span":[107,111],"reading":"wêrd","ipa":"/wərd/","sounds":"wurd (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The written English word has a reduced central vowel. The fragment does not establish a larger intended phrase; preserve the literal word.","alts":"None specified.","cat":"C3"}]},{"rid":"R06","text":"JADI KEHENDAKI KAMU KAMU LOGIKA BISA DIPELAJARI KENDATI EH KONTROL KOGNITIF BIAS ITU BISA DIPELAJARI","nonspoken":[],"targets":[{"tid":"t001","label":"BIAS","span":[76,80],"reading":"bi-as","ipa":"/bias/","sounds":"bee-ahss (English approximation only.)","explain":"The Indonesian noun for bias has the vowel sequence i-a; an English eye diphthong would change the local lexical reading.","alts":"None specified.","cat":"C3"}]},{"rid":"R07","text":"Yaitu seperti Pasar Kotagede, Masjid Agung Negara di Yogyakarta, Kompleks Makam Kerajaan Imogiri di Bantul Yogyakarta, hingga Masjid Agung Surakarta di Solo.","nonspoken":[],"targets":[{"tid":"t001","label":"Kotagede","span":[20,28],"reading":"ko-ta-gê-dé","ipa":"/kotaɡəde/","sounds":"koh-tah-guh-deh (Approximate.)","explain":"The place-name component gede has schwa followed by full e. This is an Indonesian-oriented reading, not a narrow Javanese transcription.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Yogyakarta","span":[53,63],"reading":"yog-ya-kar-ta","ipa":"/joɡjakarta/","sounds":"yog-yah-kar-tah (Approximate.)","explain":"A clear Indonesian reading retains the written g-y sequence. The established colloquial Jogja-based variant is also acceptable.","alts":"[{\"pronunciation\": \"jog-ja-kar-ta\", \"context\": \"Widely used colloquial local variant; the full name is retained rather than shortened to Jogja.\"}]","cat":"C3"},{"tid":"t003","label":"Yogyakarta","span":[107,117],"reading":"yog-ya-kar-ta","ipa":"/joɡjakarta/","sounds":"yog-yah-kar-tah (Approximate.)","explain":"A clear Indonesian reading retains the written g-y sequence. The established colloquial Jogja-based variant is also acceptable.","alts":"[{\"pronunciation\": \"jog-ja-kar-ta\", \"context\": \"Widely used colloquial local variant; the full name is retained rather than shortened to Jogja.\"}]","cat":"C3"}]},{"rid":"R08","text":"JADI KALAU KOMITMEN A P B N DI DALAM EH MENDUKUNG EH CLIMATE CHANGE INI TERUTAMA UNTUK MENURUNKAN C O TWO EMISSION","nonspoken":[],"targets":[{"tid":"t001","label":"A P B N","span":[20,27],"reading":"a-pé-bé-én","ipa":"/a pe be en/","sounds":"ah — peh — beh — en. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Anggaran Pendapatan dan Belanja Negara. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"CLIMATE CHANGE","span":[53,67],"reading":"klai-mêt céinj","ipa":"/klaimət tʃeindʒ/","sounds":"kly-muht change (Approximate; no unique regional accent is prescribed.)","explain":"Retain the English climate-policy phrase; climate has an ai diphthong and change ends in a voiced j-like consonant.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"C O TWO","span":[98,105],"reading":"si-o-tu","ipa":"/si o tu/","sounds":"see-oh-too (Approximate.)","explain":"The phrase continues into English EMISSION, and TWO is already written in English. Preserve that code-switch rather than silently changing it to Indonesian dua.","alts":"None specified.","cat":"C4"},{"tid":"t004","label":"EMISSION","span":[106,114],"reading":"i-mi-syên","ipa":"/imiʃən/","sounds":"ih-mish-uhn (Approximate.)","explain":"This is the English singular emission as written, not the Indonesian emisi or an inferred plural.","alts":"None specified.","cat":"C3"}]},{"rid":"R09","text":"TAPI ADA SATU PERKECUALIAN NIH SAAT TERLIBAT AKTIVITAS FISIK YANG SUDAH SERING KAMU LAKUKAN SEBELUMNYA KAMU BISA MELAKUKAN PEKERJAAN MENTAL BERSAMAAN DENGAN ITU","nonspoken":[],"targets":[{"tid":"t001","label":"MENTAL","span":[133,139],"reading":"mén-tal","ipa":"/mental/","sounds":"men-tahl (English approximation only.)","explain":"Mén-tal refers to psychological life here. Its first vowel is full e, unlike mêntal meaning to bounce off. Keep the final a vowel rather than English mental’s reduced final syllable.","alts":"None specified.","cat":"C3"}]},{"rid":"R10","text":"Ion hidrogen adalah proton yang elektronnya dilucuti (sebab atom Hidrogen memiliki satu proton dan satu elektron).","nonspoken":[],"targets":[{"tid":"t001","label":"Ion","span":[0,3],"reading":"i-on","ipa":"/ion/","sounds":"ee-on, in two vowel beats (English approximation only.)","explain":"The chemical noun starts with /i/, not the English eye sound.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"hidrogen","span":[4,12],"reading":"hi-dro-gén","ipa":"/hidrogen/","sounds":"hee-droh-ghen, with g as in go (English approximation only.)","explain":"Use hi-dro-gén: initial hi, hard g as in go, and a full final e vowel rather than schwa. This Indonesian technical borrowing is not English hydrogen with an eye-like first vowel and a j sound. Broad /e/ here allows ordinary [e~ɛ] variation.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Hidrogen","span":[65,73],"reading":"hi-dro-gén","ipa":"/hidrogen/","sounds":"hee-droh-ghen, with g as in go (English approximation only.)","explain":"Use hi-dro-gén: initial hi, hard g as in go, and a full final e vowel rather than schwa. This Indonesian technical borrowing is not English hydrogen with an eye-like first vowel and a j sound. Broad /e/ here allows ordinary [e~ɛ] variation.","alts":"None specified.","cat":"C3"}]},{"rid":"R11","text":"INI BUAT TEMAN TEMAN PEMULA CUKUP DIUPLOAD FILE I P K NYA KE FOLDER ROOT YA SEPERTI INI","nonspoken":[],"targets":[{"tid":"t001","label":"DIUPLOAD","span":[34,42],"reading":"di-ap-lod","ipa":"/diaplod/","sounds":"dee-up-lohd (Approximate.)","explain":"The Indonesian di- prefix is followed by English upload; do not read the stem as u-plo-ad.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"FILE","span":[43,47],"reading":"fail","ipa":"/fail/","sounds":"file, rhyming with mile (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"English file has one diphthongal syllable; do not read fi-le as two Indonesian syllables.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"I P K","span":[48,53],"reading":"i-pé-ka","ipa":"/i pe ka/","sounds":"ee — peh — kah. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: the .ipk software package extension, not an academic grade-point average here. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C4"},{"tid":"t004","label":"FOLDER","span":[61,67],"reading":"fol-dêr","ipa":"/foldər/","sounds":"fohl-duhr (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The computing loan has a reduced final vowel. It is not an acronym.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"ROOT","span":[68,72],"reading":"rut","ipa":"/rut/","sounds":"root (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"This is the English computing term/directory name; oo represents one /u/ vowel.","alts":"None specified.","cat":"C3"}]},{"rid":"R12","text":"Ruang vertikal di bawah jembatan panjangnya 15 meter. Konstruksinya rampung pada bulan Agustus 2011, baru dibuka untuk dilalui pada Maret 2017.","nonspoken":[],"targets":[{"tid":"t001","label":"2011","span":[95,99],"reading":"dua ribu sebelas","ipa":"/dua ribu səbəlas/","sounds":"doo-ah ree-boo suh-buh-lahs (English approximation is imperfect.)","explain":"The number following Agustus denotes a year.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"2017","span":[138,142],"reading":"dua ribu tujuh belas","ipa":"/dua ribu tudʒuh bəlas/","sounds":"doo-ah ree-boo too-jooh buh-lahs (English approximation is imperfect.)","explain":"The number following Maret denotes a year.","alts":"None specified.","cat":"C4"}]},{"rid":"R13","text":"YANG DIA KEMUDIAN TERKENA DAN DIA TIDAK PUNYA A P B D DIA A P B N NYA TERBATAS TERUS DIA TIDAK BISA MENDAPATKAN DARI MULAI EMERGENCY REHABILITASI","nonspoken":[],"targets":[{"tid":"t001","label":"A P B D","span":[46,53],"reading":"a-pé-bé-dé","ipa":"/a pe be de/","sounds":"ah — peh — beh — deh. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Anggaran Pendapatan dan Belanja Daerah. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"A P B N","span":[58,65],"reading":"a-pé-bé-én","ipa":"/a pe be en/","sounds":"ah — peh — beh — en. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Anggaran Pendapatan dan Belanja Negara. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"},{"tid":"t003","label":"EMERGENCY","span":[123,132],"reading":"i-mêr-jên-si","ipa":null,"sounds":"ih-MUR-juhn-see (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The English emergency has a j-like g; it should not be mechanically read as an Indonesian hard-g word.","alts":"None specified.","cat":"C3"}]},{"rid":"R14","text":"KARENA ITU EH MESKIPUN MENGKRITIK ITU PUN HARUS DENGAN LOGIKA DENGAN DATA KEMUDIAN ANALISA DAN SETERUSNYA JADI TIDAK SEKEDAR MENGKRITIK DAN INI MEMERLUKAN KNOWLEDGE MEMERLUKAN PENGETAHUAN JUGA","nonspoken":[],"targets":[{"tid":"t001","label":"KNOWLEDGE","span":[155,164],"reading":"no-lij","ipa":null,"sounds":"NOL-ij (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The English noun has a silent initial k and a j-like final sound; do not read it letter by letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R15","text":"Sebagai contoh, format fotografi yang paling umum di dunia adalah 35 mm, yang merupakan ukuran film dominan saat berakhirnya era film analog.","nonspoken":[],"targets":[{"tid":"t001","label":"35 mm","span":[66,71],"reading":"tiga puluh lima milimeter","ipa":"/tiɡa puluh lima milimetər/","sounds":"tee-gah poo-looh lee-mah mee-lee-meh-tuhr (English approximation is imperfect.)","explain":"Expand the unit mm to milimeter and read the film-format number as a cardinal.","alts":"None specified.","cat":"C4"}]},{"rid":"R16","text":"EH TARGETNYA EMPAT BELAS UNTUK E B T REALISASINYA DUA BELAS","nonspoken":[],"targets":[{"tid":"t001","label":"E B T","span":[31,36],"reading":"é-bé-té","ipa":"/e be te/","sounds":"eh — beh — teh. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Energi Baru Terbarukan. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R17","text":"KALAU ANDA PSIKOLOG MISALNYA ATAU BELAJAR PSIKOLOGI DI EROPA ANDA DITUNTUT OLEH PSIKOANALISIS","nonspoken":[],"targets":[{"tid":"t001","label":"PSIKOLOG","span":[11,19],"reading":"psi-ko-log","ipa":"/psikoloɡ/","sounds":"psee-koh-log; the opening p and s are both audible in this careful reading.","explain":"The Indonesian psi- sequence is not English psycho-. Retain /i/ and, where present, hard /g/. A clear cluster-preserving reading is selected; no unverified cluster reduction is prescribed.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"PSIKOLOGI","span":[42,51],"reading":"psi-ko-lo-gi","ipa":"/psikoloɡi/","sounds":"psee-koh-loh-ghee; the opening p and s are both audible in this careful reading.","explain":"The Indonesian psi- sequence is not English psycho-. Retain /i/ and, where present, hard /g/. A clear cluster-preserving reading is selected; no unverified cluster reduction is prescribed.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"PSIKOANALISIS","span":[80,93],"reading":"psi-ko-a-na-li-sis","ipa":"/psikoanalisis/","sounds":"psee-koh-ah-nah-lee-siss; the opening p and s are both audible in this careful reading.","explain":"The Indonesian psi- sequence is not English psycho-. Retain /i/ and, where present, hard /g/. A clear cluster-preserving reading is selected; no unverified cluster reduction is prescribed.","alts":"None specified.","cat":"C3"}]},{"rid":"R18","text":"DAN UNTUK INTERFACE NYA UNTUK MENYESUAIKAN SILAKAN TEMAN TEMAN UNTUK MENGEDIT FILE BOARD JSON YA","nonspoken":[],"targets":[{"tid":"t001","label":"INTERFACE","span":[10,19],"reading":"in-têr-féis","ipa":"/intərfeis/","sounds":"in-tuhr-face (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The English computing term ends in face, with an ei-like vowel, not fa-ce.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"MENGEDIT","span":[69,77],"reading":"mêng-é-dit","ipa":"/məŋedit/","sounds":"muhng-eh-deet (English approximation only; it does not prescribe an English accent.)","explain":"The Indonesian prefix has schwa while édit begins with full e. Retain the boundary rather than reducing both written e vowels alike.","alts":"None specified.","cat":"C2"},{"tid":"t003","label":"FILE","span":[78,82],"reading":"fail","ipa":"/fail/","sounds":"file, rhyming with mile (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"English file has one diphthongal syllable; do not read fi-le as two Indonesian syllables.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"BOARD","span":[83,88],"reading":"bord","ipa":"/bord/","sounds":"board (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The filename component uses the English word board; oa is a single vowel nucleus.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"JSON","span":[89,93],"reading":"jéi-sên","ipa":"/dʒeisən/","sounds":"jay-suhn (Approximate.)","explain":"This is JavaScript Object Notation. The selected reading reflects a recognizable spoken naming option; English versus Indonesian letter names can vary by speaker.","alts":"[{\"pronunciation\": \"jé-és-o-én\", \"context\": \"Explicit Indonesian letter-by-letter spelling when clarity is needed.\"}]","cat":"C2"}]},{"rid":"R19","text":"KECERDASAN BUATAN HIDUP DI INTERNET KOMPUTER DAN DALAM REALITAS DIGITAL TAPI BAGAIMANA JIKA KITA JUGA HIDUP DALAM KOMPUTER YANG SANGAT KUAT","nonspoken":[],"targets":[{"tid":"t001","label":"DIGITAL","span":[64,71],"reading":"di-gi-tal","ipa":"/diɡital/","sounds":"dee-ghee-tahl, with g as in go (English approximation only.)","explain":"Shared English spelling invites an English soft-g reading; the Indonesian word uses hard g and full vowels.","alts":"None specified.","cat":"C3"}]},{"rid":"R20","text":"Bom fisi bekerja berdasarkan prinsip bahwa energi diperlukan untuk membentuk sebuah inti atom dengan banyak proton dan neutron.","nonspoken":[],"targets":[{"tid":"t001","label":"energi","span":[43,49],"reading":"é-nêr-gi","ipa":"/enərɡi/","sounds":"eh-nuhr-ghee; g as in go (English approximation only; it does not prescribe an English accent.)","explain":"The spelling leaves both e vowels unspecified, and the local word keeps hard g. This guide follows current KBBI /enêrgi/; the earlier dictionary’s full second e is also acceptable. Do not switch to English energy.","alts":"[{\"pronunciation\": \"é-nér-gi\", \"context\": \"A full second e, documented in an earlier Indonesian dictionary and also used in speech.\"}]","cat":"C3"},{"tid":"t002","label":"neutron","span":[119,126],"reading":"néu-tron","ipa":null,"sounds":"neh-oo-tron; the first two vowels may form a close glide (English approximation only; it does not prescribe an English accent.)","explain":"The Indonesian scientific borrowing has eu rather than automatically adopting English new-tron. The exact eu realization varies, so no narrow IPA or mandatory syllable count is imposed.","alts":"None specified.","cat":"C3"}]},{"rid":"R21","text":"MEMANDANG BAHWA FATWA EH ATAU REKOMENDASI YANG DIKELUARKAN OLEH KOMISI FATWA M U I ADALAH SUATU BENTUK HIMBAUAN","nonspoken":[],"targets":[{"tid":"t001","label":"M U I","span":[77,82],"reading":"ém-u-i","ipa":"/em u i/","sounds":"em — oo — ee. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Majelis Ulama Indonesia. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R22","text":"INI KAN TADI KITA SUDAH MELIHAT YA EH PERTAMA EM FATWA M U I YANG SUDAH DIKELUARKAN DARI TANGGAL DELAPAN KEMUDIAN DIIMPLEMENTASIKAN PADA TANGGAL SEPULUH","nonspoken":[],"targets":[{"tid":"t001","label":"M U I","span":[55,60],"reading":"ém-u-i","ipa":"/em u i/","sounds":"em — oo — ee. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Majelis Ulama Indonesia. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R23","text":"MAKANYA UNSUR UNSUR AKTIF DAN ANTIOKSIDAN YANG ADA DI DALAMNYA TETAP TERJAGA DAN BERKHASIAT UNTUK MENURUNKAN KOLESTEROL JAHAT","nonspoken":[],"targets":[{"tid":"t001","label":"ANTIOKSIDAN","span":[30,41],"reading":"an-ti-ok-si-dan","ipa":"/antioksidan/","sounds":"ahn-tee-ok-see-dahn (English approximation only.)","explain":"Read an-ti-ok-si-dan: keep the i-o boundary and the k-s sequence, ending in dan. Do not switch to English antioxidant, which changes both the vowel pattern and the final consonants.","alts":"None specified.","cat":"C3"}]},{"rid":"R24","text":"PADA AGUSTUS 2 0 1 7 ADA KEBIJAKAN SINERGI ANTARA ONE BELT ONE ROAD TIONGKOK DENGAN STRATEGI POROS MARITIM DUNIA INDONESIA","nonspoken":[],"targets":[{"tid":"t001","label":"2 0 1 7","span":[13,20],"reading":"dua ribu tujuh belas","ipa":"/dua ribu tudʒuh bəlas/","sounds":"doo-ah ree-boo too-jooh buh-lahs (English approximation is imperfect.)","explain":"After Agustus this separated digit sequence denotes the year 2017; spacing is not a request for digit-by-digit reading.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"ONE BELT ONE ROAD","span":[50,67],"reading":"wan bélt wan rod","ipa":"/wan belt wan rod/","sounds":"wun belt wun rohd (Approximate; no unique regional accent is prescribed.)","explain":"The English initiative name contains one pronounced wan, not Indonesian o-ne.","alts":"None specified.","cat":"C3"}]},{"rid":"R25","text":"ITU BUKAN BUKAN EH BUKAN URUSAN EH LOGIKA ITU ITU URUSAN BIAS KOGNISI DI DALAM TEORI DISEBUT EH KOGNITIF BIAS ITU","nonspoken":[],"targets":[{"tid":"t001","label":"BIAS","span":[57,61],"reading":"bi-as","ipa":"/bias/","sounds":"bee-ahss (English approximation only.)","explain":"The Indonesian noun for bias has the vowel sequence i-a; an English eye diphthong would change the local lexical reading.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"BIAS","span":[105,109],"reading":"bi-as","ipa":"/bias/","sounds":"bee-ahss (English approximation only.)","explain":"The Indonesian noun for bias has the vowel sequence i-a; an English eye diphthong would change the local lexical reading.","alts":"None specified.","cat":"C3"}]},{"rid":"R26","text":"GERAK BATUK DAN BERSIN DI UDARA MEMANG SUPER NGEBUT YA KECEPATAN BATUK BISA MENCAPAI DELAPAN PULUH SETENGAH KILOMETER PER JAM NAH","nonspoken":[],"targets":[{"tid":"t001","label":"NGEBUT","span":[45,51],"reading":"ngê-but","ipa":"/ŋəbut/","sounds":"nguh-boot (Approximate.)","explain":"The informal nge- prefix uses schwa. Preserve this spoken form instead of changing it to a formal verb.","alts":"None specified.","cat":"C1"}]},{"rid":"R27","text":"KEMUDIAN TADI SOAL BAGAIMANA MENJADIKAN EH ISU TRANSISI ENERGI SECARA KHUSUS MENJADI AGENDA UTAMA YANG TERLANTANGKAN","nonspoken":[],"targets":[{"tid":"t001","label":"ENERGI","span":[56,62],"reading":"é-nêr-gi","ipa":"/enərɡi/","sounds":"eh-nuhr-ghee; g as in go (English approximation only; it does not prescribe an English accent.)","explain":"The spelling leaves both e vowels unspecified, and the local word keeps hard g. This guide follows current KBBI /enêrgi/; the earlier dictionary’s full second e is also acceptable. Do not switch to English energy.","alts":"[{\"pronunciation\": \"é-nér-gi\", \"context\": \"A full second e, documented in an earlier Indonesian dictionary and also used in speech.\"}]","cat":"C3"}]},{"rid":"R28","text":"ALHAMDULILLAH KITA BERSYUKUR SEMUA PROSES BERJALAN LANCAR DAN KITA MENYAKSIKAN K P U BEKERJA SECARA PROFESIONAL TEPUK TANGAN UNTUK K P U","nonspoken":[],"targets":[{"tid":"t001","label":"K P U","span":[79,84],"reading":"ka-pé-u","ipa":"/ka pe u/","sounds":"kah — peh — oo. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Komisi Pemilihan Umum. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"K P U","span":[131,136],"reading":"ka-pé-u","ipa":"/ka pe u/","sounds":"kah — peh — oo. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Komisi Pemilihan Umum. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R29","text":"Nah seperti apa TV yang sudah support penerimaan sinyal TV Digital..?","nonspoken":[],"targets":[{"tid":"t001","label":"TV","span":[16,18],"reading":"té-vé","ipa":"/te ve/","sounds":"teh-veh (Approximate.)","explain":"This is televisi. The selected reading reflects a recognizable spoken naming option; English versus Indonesian letter names can vary by speaker.","alts":"[{\"pronunciation\": \"té-fé\", \"context\": \"Also common with Indonesian /v/ realized as /f/.\"}]","cat":"C2"},{"tid":"t002","label":"support","span":[30,37],"reading":"sê-port","ipa":"/səport/","sounds":"suh-port (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"The English verb is used in Indonesian speech; its first vowel is reduced.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"TV","span":[56,58],"reading":"té-vé","ipa":"/te ve/","sounds":"teh-veh (Approximate.)","explain":"This is televisi. The selected reading reflects a recognizable spoken naming option; English versus Indonesian letter names can vary by speaker.","alts":"[{\"pronunciation\": \"té-fé\", \"context\": \"Also common with Indonesian /v/ realized as /f/.\"}]","cat":"C2"},{"tid":"t004","label":"Digital","span":[59,66],"reading":"di-gi-tal","ipa":"/diɡital/","sounds":"dee-ghee-tahl, with g as in go (English approximation only.)","explain":"Shared English spelling invites an English soft-g reading; the Indonesian word uses hard g and full vowels.","alts":"None specified.","cat":"C3"}]},{"rid":"R30","text":"INI SEKALIGUS MENGUPDATE SEKALIGUS MENGINSTAL YA O P K G UPDATE SPASI O P K G UPDATE YA","nonspoken":[],"targets":[{"tid":"t001","label":"MENGUPDATE","span":[14,24],"reading":"mêng-ap-déit","ipa":"/məŋapdeit/","sounds":"muhng-up-date (Approximate.)","explain":"Keep the Indonesian meng- prefix and the English-derived update vowel pattern.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"O P K G","span":[49,56],"reading":"o-pé-ka-gé","ipa":"/o pe ka ɡe/","sounds":"oh — peh — kah — gheh. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: literal command name opkg. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C4"},{"tid":"t003","label":"UPDATE","span":[57,63],"reading":"ap-déit","ipa":"/apdeit/","sounds":"up-date (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"English update in the software context; do not pronounce its written u as Indonesian /u/.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"O P K G","span":[70,77],"reading":"o-pé-ka-gé","ipa":"/o pe ka ɡe/","sounds":"oh — peh — kah — gheh. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: literal command name opkg. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C4"},{"tid":"t005","label":"UPDATE","span":[78,84],"reading":"ap-déit","ipa":"/apdeit/","sounds":"up-date (Approximate Indonesian adaptation; English-accented realizations can vary.)","explain":"English update in the software context; do not pronounce its written u as Indonesian /u/.","alts":"None specified.","cat":"C3"}]},{"rid":"R31","text":"LEMAK MEMBANTU TUBUH KITA MENGONSUMSI VITAMIN VITAMIN SEPERTI A D K DAN E HANYA DAPAT DISERAP DENGAN BAIK SAAT DILARUTKAN LEMAK","nonspoken":[],"targets":[{"tid":"t001","label":"A","span":[62,63],"reading":"a","ipa":"/a/","sounds":"ah (English approximation only; it does not prescribe an English accent.)","explain":"This is an individual vitamin letter. Use its Indonesian alphabet name, not an English name or a combined acronym.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"D","span":[64,65],"reading":"dé","ipa":"/de/","sounds":"deh (English approximation only; it does not prescribe an English accent.)","explain":"This is an individual vitamin letter. Use its Indonesian alphabet name, not an English name or a combined acronym.","alts":"None specified.","cat":"C2"},{"tid":"t003","label":"K","span":[66,67],"reading":"ka","ipa":"/ka/","sounds":"kah (English approximation only; it does not prescribe an English accent.)","explain":"This is an individual vitamin letter. Use its Indonesian alphabet name, not an English name or a combined acronym.","alts":"None specified.","cat":"C2"},{"tid":"t004","label":"E","span":[72,73],"reading":"é","ipa":"/e/","sounds":"eh (Approximate.)","explain":"This is vitamin E; use the Indonesian letter name.","alts":"None specified.","cat":"C4"}]},{"rid":"R32","text":"AIR LIUR MENGANDUNG ENZIM YAITU MOLEKUL PROTEIN KOMPLEKS YANG MULAI MENGHANCURKAN MAKANAN BEGITU MASUK KE MULUTMU","nonspoken":[],"targets":[{"tid":"t001","label":"PROTEIN","span":[40,47],"reading":"pro-té-in","ipa":"/protein/","sounds":"proh-teh-een; keep eh and ee as successive vowels (English approximation only.)","explain":"The Indonesian reading preserves the e-i sequence rather than automatically substituting the English protein vowel.","alts":"None specified.","cat":"C3"}]},{"rid":"R33","text":"ATMOSFER URANUS SEBAGIAN BESAR TERDIRI DARI HIDROGEN DAN HELIUM WARNANYA SEBAGIAN BESAR BIRU KEHIJAUAN KARENA GAS METANA MENYERAP CAHAYA MERAH","nonspoken":[],"targets":[{"tid":"t001","label":"URANUS","span":[9,15],"reading":"u-ra-nus","ipa":"/uranus/","sounds":"oo-rah-noos (English approximation only; it does not prescribe an English accent.)","explain":"The planet name has a conventional Indonesian u-ra-nus reading. English you-ray-nus or your-uh-nus does not follow that local name form.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"HIDROGEN","span":[44,52],"reading":"hi-dro-gén","ipa":"/hidrogen/","sounds":"hee-droh-ghen, with g as in go (English approximation only.)","explain":"Use hi-dro-gén: initial hi, hard g as in go, and a full final e vowel rather than schwa. This Indonesian technical borrowing is not English hydrogen with an eye-like first vowel and a j sound. Broad /e/ here allows ordinary [e~ɛ] variation.","alts":"None specified.","cat":"C3"}]},{"rid":"R34","text":"HIGIENIS KALAU TIDAK DIKONTENIN TIDAK KAYAK BEGITU SIH HAHAHA KAYAKNYA YA","nonspoken":[],"targets":[{"tid":"t001","label":"HIGIENIS","span":[0,8],"reading":"hi-gi-é-nis","ipa":null,"sounds":"hee-ghee-eh-niss (English approximation only; it does not prescribe an English accent.)","explain":"The Indonesian hygiene adjective keeps hi and hard g, with a vowel sequence before nis. It should not be switched to an English hygiene-like high-jeen reading.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"DIKONTENIN","span":[21,31],"reading":"di-kon-tén-in","ipa":"/dikontenin/","sounds":"dee-kon-ten-een (Approximate.)","explain":"The informal verb contains konten plus -in. Keep the colloquial suffix; do not turn it into English content or a formal paraphrase.","alts":"None specified.","cat":"C1"},{"tid":"t003","label":"KAYAK","span":[38,43],"reading":"ka-yak","ipa":"/kajaʔ/","sounds":"kah-yah, with a brief glottal closure at the end (English approximation only.)","explain":"Here kayak is the colloquial comparison meaning like/such as. Use two syllables, with y as in yes. Preserve the colloquial word. Do not use English KYE-ak for the boat.","alts":"None specified.","cat":"C1"},{"tid":"t004","label":"KAYAKNYA","span":[62,70],"reading":"ka-yak-nya","ipa":"/kajaʔɲa/","sounds":"kah-yahk-nyah, with a brief glottal closure before ny (English approximation only; it does not prescribe an English accent.)","explain":"The colloquial comparison kayak takes -nya without becoming the English boat word kayak. Keep the glottal-final conversational stem and the palatal nasal suffix; do not expand it into a formal paraphrase.","alts":"None specified.","cat":"C1"}]},{"rid":"R35","text":"NAH YANG KEDUA SEJAK AWAL MEMANG ANIES BASWEDAN ITU MENGKRITIK SOAL I K N DAN BAGAIMANA PROSPEK DEMOKRASI DI INDONESIA YANG","nonspoken":[],"targets":[{"tid":"t001","label":"I K N","span":[68,73],"reading":"i-ka-én","ipa":"/i ka en/","sounds":"ee — kah — en. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Ibu Kota Nusantara. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R36","text":"DI ACARA DIALOG TERBUKA MUHAMMADIYAH BERSAMA CALON PEMIMPIN BANGSA YANG DIGELAR DI AUDITORIUM UNIVERSITAS MUHAMMADIYAH SURAKARTA U M S SOLO JAWA TENGAH","nonspoken":[],"targets":[{"tid":"t001","label":"U M S","span":[129,134],"reading":"u-ém-és","ipa":"/u em es/","sounds":"oo — em — ess. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Universitas Muhammadiyah Surakarta. The meaning is explanatory and is not substituted for the initials in the script.","alts":"None specified.","cat":"C2"}]},{"rid":"R37","text":"Komposisi kristal ini cocok dengan yang ditemukan dalam air seni hewan peliharaan yang terkena saat dibandingkan dengan spektroskopi inframerah (FTIR).","nonspoken":[],"targets":[{"tid":"t001","label":"FTIR","span":[145,149],"reading":"éf-té-i-ér","ipa":"/ef te i er/","sounds":"ef — teh — ee — er. These approximate Indonesian letter names, not English alphabet names.","explain":"Read the written letters in Indonesian. Reference: Fourier-transform infrared spectroscopy. The meaning is explanatory and is not substituted for the initials in the script.","alts":"[{\"pronunciation\": \"éf-ti-ai-ar\", \"context\": \"English letter names in an English-oriented laboratory or spectroscopy discussion.\"}]","cat":"C2"}]},{"rid":"R38","text":"Menurut lembaga nuklir Jepang, yodin dan sesium radioaktif telah diidentifikasi pada pembangkit listrik tersebut.","nonspoken":[],"targets":[{"tid":"t001","label":"yodin","span":[31,36],"reading":"yo-din","ipa":"/jodin/","sounds":"yoh-deen (English approximation only; it does not prescribe an English accent.)","explain":"This element name uses initial y as in yes and ends in din. English iodine with eye-dine vowels is a different reading from the Indonesian loan.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"sesium","span":[41,47],"reading":"sé-si-um","ipa":null,"sounds":"seh-see-oom (English approximation only; it does not prescribe an English accent.)","explain":"The Indonesian element name keeps s and a separate i-u vowel sequence. Do not substitute the English caesium pronunciation with a z sound and a reduced final syllable.","alts":"None specified.","cat":"C3"}]},{"rid":"R39","text":"tapi tahu enggak air kayak hidrogen juga antioksidan yang paten loh","nonspoken":[],"targets":[{"tid":"t001","label":"enggak","span":[10,16],"reading":"êng-gak","ipa":"/əŋɡaʔ/","sounds":"uhng-gah, ending with a glottal stop (Approximate.)","explain":"The colloquial negative has schwa followed by /ŋɡ/; do not expand it to formal tidak.","alts":"None specified.","cat":"C1"},{"tid":"t002","label":"kayak","span":[21,26],"reading":"ka-yak","ipa":"/kajaʔ/","sounds":"kah-yah, with a brief glottal closure at the end (English approximation only.)","explain":"Here kayak is the colloquial comparison meaning like/such as. Use two syllables, with y as in yes. Preserve the colloquial word. Do not use English KYE-ak for the boat.","alts":"None specified.","cat":"C1"},{"tid":"t003","label":"hidrogen","span":[27,35],"reading":"hi-dro-gén","ipa":"/hidrogen/","sounds":"hee-droh-ghen, with g as in go (English approximation only.)","explain":"Use hi-dro-gén: initial hi, hard g as in go, and a full final e vowel rather than schwa. This Indonesian technical borrowing is not English hydrogen with an eye-like first vowel and a j sound. Broad /e/ here allows ordinary [e~ɛ] variation.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"antioksidan","span":[41,52],"reading":"an-ti-ok-si-dan","ipa":"/antioksidan/","sounds":"ahn-tee-ok-see-dahn (English approximation only.)","explain":"Read an-ti-ok-si-dan: keep the i-o boundary and the k-s sequence, ending in dan. Do not switch to English antioxidant, which changes both the vowel pattern and the final consonants.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"loh","span":[64,67],"reading":"loh","ipa":"/lɔh/","sounds":"one syllable, law with a short vowel and light final h (English approximation only.)","explain":"The particle is one syllable with an open o vowel. The written form is loh; it is not a sequence of letter names.","alts":"None specified.","cat":"C5"}]},{"rid":"R40","text":"MEMANG AWALNYA KITA MAU DESAIN ITU MENJADI DEKLARASI SEMINGGU SEBELUMNYA YA KITA AWALNYA TETAPI SETELAH KITA KONSULTASI KE LEGAL","nonspoken":[],"targets":[{"tid":"t001","label":"DESAIN","span":[24,30],"reading":"dé-sain","ipa":"/desain/","sounds":"deh-sine (English approximation only; it does not prescribe an English accent.)","explain":"The localized design borrowing has a full initial e and an ai glide; do not silently replace it with English design and its voiced z.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"LEGAL","span":[123,128],"reading":"lé-gal","ipa":"/leɡal/","sounds":"leh-gahl (Approximate.)","explain":"The Indonesian-oriented reading of legal is selected for the department reference; English lee-guhl is also possible in a stronger code-switch.","alts":"[{\"pronunciation\": \"li-gêl\", \"context\": \"English-oriented pronunciation when explicitly code-switching to the English department label.\"}]","cat":"C3"}]}]};
+const TOTAL = DATA.recordings.length;
+const KEY = "id-mos-survey:2026-12-10:80fe85a7:"; const SCALE = ['1','2','3','4','5','na'];
+const ANCHORS={nat:["Very unnatural","Mostly unnatural","Somewhat natural","Mostly natural","Very natural"],acc:["Strongly non-native","Clearly non-native","Mixed features","Mostly native-like","Fully native-like"],aq:["Severe degradation","Significant degradation","Noticeable imperfections","Minor artifacts","Clean and clear"]};
+const TS = { 5:'5 - completely correct / acceptable variant', 4:'4 - minor deviation', 3:'3 - noticeable error', 2:'2 - major error', 1:'1 - completely incorrect' };
+let state = null, committedName = '', submitting = false, submissionRecord = null;
+let view = -1, enteredAt = 0, enteredStage = 1, viewTouched = false;
+
+const $ = id => document.getElementById(id);
+function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
+function blank(){ return { order:null, items:{}, started_at:new Date().toISOString(), finished_at:null }; }
+function it(r){ if(!state.items[r.rid]) state.items[r.rid] = {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}}; return state.items[r.rid]; }
+function rec(rid){ return DATA.recordings.find(r => r.rid === rid); }
+function done(r, answers=state){ const s = answers && answers.items && answers.items[r.rid];
+  if(!s || !['nat','acc','aq'].every(k=>SCALE.includes(s[k]))) return false;
+  return r.targets.every(t=>['1','2','3','4','5','miss','na'].includes(((s.t||{})[t.tid]||{}).score)); }
+function nDone(){ return DATA.recordings.filter(r => done(r)).length; }
+function save(){ ls(KEY+committedName, JSON.stringify(state)); }
+
+// Restore an exact current-version backup, or migrate the verified old survey.
+const PREVIOUS_VERSION = "v4 unrestricted tabs UI / 46 recordings / 46 cases / 5 systems + human refs / built 2026-12-05 18:59";
+const RETAINED_RECORDINGS = ["R01", "R02", "R03", "R04", "R05", "R06", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R16", "R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29", "R31", "R32", "R33", "R34", "R36", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "R44", "R45"];
+function importPreviousResult(payload){
+  const sameVersion=payload && payload.version===DATA.meta.version;
+  if(!payload || payload.survey!==DATA.meta.survey_key || (!sameVersion && payload.version!==PREVIOUS_VERSION))
+    throw new Error('Choose a JSON backup from this survey version or the supported previous 46-recording survey.');
+  const name=typeof payload.annotator==='string' ? payload.annotator.trim() : '';
+  if(!name || name.length>200) throw new Error('The result must include the annotator name.');
+  const source=payload.annotations;
+  if(!source || !source.items || typeof source.items!=='object' || Array.isArray(source.items))
+    throw new Error('The result does not contain saved ratings.');
+  const currentIds=DATA.recordings.map(r=>r.rid);
+  if(Object.keys(source.items).some(id=>sameVersion?!currentIds.includes(id):!/^R(?:0[1-9]|[1-3][0-9]|4[0-6])$/.test(id)))
+    throw new Error('The recording list does not match the saved survey version.');
+  if(sameVersion && (!Array.isArray(source.order) || source.order.length!==TOTAL || new Set(source.order).size!==TOTAL || source.order.some(id=>!currentIds.includes(id))))
+    throw new Error('The backup has an invalid recording order. Please use the original exported JSON file.');
+  const existing=ls(KEY+name);
+  let next;
+  try{next=existing?JSON.parse(existing):blank();}catch(e){throw new Error('Saved progress could not be read. Export a backup before trying again.');}
+  if(!next || !next.items || typeof next.items!=='object' || Array.isArray(next.items))
+    throw new Error('Saved progress could not be read. Export a backup before trying again.');
+  if(!existing && sameVersion){
+    next.order=[...source.order];
+    if(typeof source.started_at==='string' && Number.isFinite(Date.parse(source.started_at))) next.started_at=source.started_at;
+    if(source.migration && typeof source.migration==='object' && !Array.isArray(source.migration)) next.migration=JSON.parse(JSON.stringify(source.migration));
+  }
+  const ids=currentIds;
+  if(!Array.isArray(next.order) || next.order.length!==TOTAL || new Set(next.order).size!==TOTAL || next.order.some(id=>!ids.includes(id))){
+    next.order=[...ids];
+    for(let i=next.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next.order[i],next.order[j]]=[next.order[j],next.order[i]];}
+  }
+  const copied=[];let added=0;
+  for(const r of DATA.recordings){
+    if((!sameVersion && !RETAINED_RECORDINGS.includes(r.rid)) || !Object.prototype.hasOwnProperty.call(source.items,r.rid)) continue;
+    const old=source.items[r.rid];
+    if(!old || typeof old!=='object') continue;
+    const present=next.items[r.rid];
+    if(present && (typeof present!=='object' || Array.isArray(present)))
+      throw new Error('Saved ratings could not be read for '+r.rid+'. Export a backup before trying again.');
+    const item=present || {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}};
+    if(!item.t || typeof item.t!=='object' || Array.isArray(item.t)) item.t={};
+    let filled=0;
+    for(const key of ['nat','acc','aq']){
+      if(!SCALE.includes(item[key]) && SCALE.includes(old[key])){item[key]=old[key];filled++;}
+    }
+    // Keep timing accumulated in this survey. Copy old timing only for a
+    // recording that has not yet been opened in the current survey.
+    if(!present) for(const key of ['ms1','ms2']) if(Number.isFinite(old[key]) && old[key]>=0) item[key]=old[key];
+    for(const t of r.targets){
+      const previous=old.t && old.t[t.tid], current=item.t[t.tid];
+      const valid=score=>['1','2','3','4','5','miss','na'].includes(score);
+      if(previous && valid(previous.score) && !(current && valid(current.score))){
+        item.t[t.tid]={score:previous.score,c:current && typeof current.c==='string'?current.c:(typeof previous.c==='string'?previous.c:'')};
+        filled++;
+      }
+    }
+    if(filled){next.items[r.rid]=item;copied.push(r.rid);added+=filled;}
+  }
+  if(added && !existing && sameVersion){
+    // A fresh restore keeps the export's ordering, timing and provenance.
+    next.finished_at=DATA.recordings.every(r=>done(r,next)) && typeof source.finished_at==='string' && Number.isFinite(Date.parse(source.finished_at))?source.finished_at:null;
+  }else if(added){
+    next.finished_at=null;
+    next.order=[...next.order.filter(id=>done(rec(id),next)),...next.order.filter(id=>!done(rec(id),next))];
+    const prior=next.migration;
+    next.migration={source_started_at:source.started_at||null,source_finished_at:source.finished_at||null,from_version:payload.version,source_submission_id:typeof payload.submission_id==='string'?payload.submission_id:null,imported_at:prior && prior.imported_at || new Date().toISOString(),recording_ids:[...new Set([...(prior && Array.isArray(prior.recording_ids)?prior.recording_ids:[]),...copied])]};
+  }
+  // Store under a new version-specific key; neither the old result nor its
+  // confirmed receipt can be overwritten or mistaken for a new submission.
+  const raw=JSON.stringify(next);
+  ls(KEY+name,raw);
+  if(ls(KEY+name)!==raw) throw new Error('This browser could not save the imported answers. Allow browser storage and try again.');
+  ls('id-mos:last-annotator',name);
+  committedName=name;state=next;submissionRecord=null;view=-1;viewTouched=false;
+  $('annotator').value=name;
+  $('readInstructions').checked=false;$('btnStart').disabled=true;
+  renderHome();
+  const complete=nDone();
+  $('importStatus').textContent='Answers restored for '+name+'; any current ratings were kept. '+complete+' of '+TOTAL+' recordings are complete. '+(TOTAL-complete)+' remain. Read the instructions, then choose Start / Resume.'+(complete===TOTAL?' To review or edit, choose Back to the recordings on the next screen.':'');
+  return {complete,remaining:TOTAL-complete};
+}
+$('previousResultFile').onchange=async event=>{
+  const file=event.target.files && event.target.files[0];if(!file)return;
+  try{
+    if(submitting) throw new Error('Please wait for the current submission to finish.');
+    if(file.size>1000000) throw new Error('Please choose a survey JSON result file smaller than 1 MB.');
+    importPreviousResult(JSON.parse(await file.text()));
+  }catch(error){$('importStatus').textContent=error.message || 'The saved result could not be imported.';}
+  finally{event.target.value='';}
+};
+
+function fmt(n){ return String(n).padStart(2,'0'); }
+function escapeHtml(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderHome(){
+  show('home');
+  const previous = ls('id-mos:last-annotator') || '';
+  if(previous){ $('annotator').value = previous;
+    const raw = ls(KEY+previous);
+    if(raw){ const st = JSON.parse(raw);
+      let complete = 0; DATA.recordings.forEach(r=>{ const s=st.items[r.rid]; if(s && s.nat!==null && s.acc!==null && s.aq!==null && (r.targets.length===0 || r.targets.every(t=>((s.t||{})[t.tid]||{}).score))) complete++; });
+      $('introMsg').textContent = 'Welcome back, ' + previous + '. You have completed ' + complete + ' of ' + TOTAL + ' recordings; progress autosaves in this browser.'; } }
+}
+function show(id){ for(const s of ['home','flow','finish']) $(s).classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0,0); }
+
+function loadAudio(el,r){ if(el.dataset.rid===r.rid)return; el.dataset.rid=r.rid; el.onerror=()=>{el.onerror=null;el.src='audio/id/'+r.rid+'.mp3';}; el.src='audio/id/'+r.rid+'.wav'; }
+function stage1Render(){
+  const r = rec(state.order[view]), s = it(r);
+  loadAudio($('au1'),r);
+  ['nat','acc','aq'].forEach(dim=>{
+    const el = document.querySelector('.pills[data-dim='+dim+']');
+    el.innerHTML = '';
+    SCALE.forEach(v=>{ const b=document.createElement('button');
+      b.className='pill'+(s[dim]===v?' sel':'');
+      b.textContent = v==='na'?'Unsure':v; b.title=v==='na'?'Unable to determine':ANCHORS[dim][Number(v)-1]; b.setAttribute('aria-label',v==='na'?'Unable to determine':v+' — '+b.title); b.setAttribute('aria-pressed',String(s[dim]===v));
+      b.disabled = false;
+      b.onclick = ()=>{ s[dim]=v; stage1Render(); save(); };
+      el.appendChild(b); });
+    let hint=el.nextElementSibling; if(!hint || !hint.classList.contains('selectedhint')){hint=document.createElement('div');hint.className='selectedhint';el.after(hint);} hint.textContent=s[dim]?(s[dim]==='na'?'Selected: Unable to determine':'Selected: '+ANCHORS[dim][Number(s[dim])-1]):'Select a rating';
+  });
+  $('btnTo2').disabled = !r.targets.length && !done(r); $('step2').disabled = false; $('step1').classList.toggle('completed',s.nat!==null && s.acc!==null && s.aq!==null);
+}
+function highlight(r){
+  const marks = [];
+  r.targets.forEach(t=>{ if(t.span) marks.push({s:t.span[0],e:t.span[1]}); });
+  r.nonspoken.forEach(x=>marks.push({s:x.s,e:x.e,ns:true}));
+  marks.sort((a,b)=>a.s-b.s);
+  let out='', pos=0;
+  for(const m of marks){
+    if(m.s<pos){ if(m.e>pos){ out+=escapeHtml(r.text.slice(pos,m.e)); pos=m.e; } continue; }
+    out += escapeHtml(r.text.slice(pos,m.s));
+    out += m.ns ? '<span class="ns">'+escapeHtml(r.text.slice(m.s,m.e))+'</span>'
+                : '<span class="t">'+escapeHtml(r.text.slice(m.s,m.e))+'</span>';
+    pos=m.e; }
+  return out + escapeHtml(r.text.slice(pos));
+}
+function alternatives(raw){try{const a=JSON.parse(raw);return Array.isArray(a)?a.map(x=>x.pronunciation+(x.context?' — '+x.context:'')).join('; '):raw;}catch(e){return raw;}}
+function stage2Render(){
+  const r = rec(state.order[view]), s = it(r);
+  loadAudio($('au2'),r);
+  const body = $('s2body'); body.innerHTML = '';
+  const text = document.createElement('div'); text.className='text'; text.innerHTML = highlight(r); body.appendChild(text);
+  if(!r.targets.length){ const d=document.createElement('div'); d.className='sub'; d.style.margin='10px 0';
+    d.textContent='No pronunciation targets for this recording.'; body.appendChild(d); }
+  r.targets.forEach(t=>{
+    const st = s.t[t.tid] || (s.t[t.tid]={score:null,c:''});
+    const d = document.createElement('div'); d.className='titem';
+    d.innerHTML = '<div class="lab">'+escapeHtml(t.label)+'<span class="chip">'+t.cat+'</span></div>'
+      + (t.reading?'<div class="ref">Reference reading: <b>'+escapeHtml(t.reading)+'</b>'+(t.ipa?' &middot; IPA '+escapeHtml(t.ipa):'')+'</div>':'')
+      + (t.sounds?'<div class="ref">Sounds like: '+escapeHtml(t.sounds)+'</div>':'')
+      + (t.explain?'<div class="ref">'+escapeHtml(t.explain)+'</div>':'')
+      + (t.alts && !/^none/i.test(t.alts)?'<div class="ref">Acceptable alternatives: '+escapeHtml(alternatives(t.alts))+'</div>':'');
+    const p = document.createElement('div'); p.className='pills';
+    [['5',TS[5]],['4',TS[4]],['3',TS[3]],['2',TS[2]],['1',TS[1]],['miss','Target word missing'],['na','Unable to determine']].forEach(o=>{
+      const b=document.createElement('button'); b.className='pill'+(st.score===o[0]?' sel':''); b.textContent=o[1];
+      b.setAttribute('aria-pressed',String(st.score===o[0])); b.onclick=()=>{ st.score=o[0]; for(const x of p.querySelectorAll('button')){x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b));} $('btnNext').disabled=!done(r); save(); }; p.appendChild(b); });
+    d.appendChild(p);
+    const ta = document.createElement('textarea'); ta.placeholder='Optional: describe the pronunciation error';
+    ta.value = st.c; ta.oninput=()=>{ st.c = ta.value; save(); }; d.appendChild(ta);
+    body.appendChild(d);
+  });
+  $('btnNext').disabled=!done(r);
+  $('btnPrev2').disabled=view===0;
+  $('btnNext').textContent = view<TOTAL-1 ? 'Next recording →' : 'Finish → review & submit';
+}
+function settleTime(){
+  if(view>=0 && viewTouched){ const r=rec(state.order[view]), s=it(r); const dt=Date.now()-enteredAt;
+    if(enteredStage===1) s.ms1+=dt; else s.ms2+=dt; }
+  viewTouched=false;
+}
+function goto(i){
+  settleTime();
+  view=i; viewTouched=true; enteredAt=Date.now();
+  const r = rec(state.order[view]);
+  show('flow');
+  $('pos').textContent=(view+1)+'/'+TOTAL; $('barfill').style.width=(100*nDone()/TOTAL)+'%';
+  const dots=$('dots'); dots.innerHTML='';
+  state.order.forEach((rid,k)=>{ const d=document.createElement('div'); d.className='dot'+(done(rec(rid))?' done':'')+(k===view?' cur':'');
+    d.textContent=fmt(k+1); d.onclick=()=>goto(k); dots.appendChild(d); });
+  $('au1').pause(); $('au2').pause();
+  enteredStage = 1; showStage(1);
+}
+function showStage(n){
+  const r=rec(state.order[view]), s=it(r);
+  $('stage1').classList.toggle('hidden',n!==1); $('stage2').classList.toggle('hidden',n!==2);
+  $('step1').classList.toggle('active',n===1); $('step2').classList.toggle('active',n===2);
+  $('step1').classList.toggle('completed',s.nat!==null && s.acc!==null && s.aq!==null);
+  $('step1').setAttribute('aria-pressed',String(n===1)); $('step2').setAttribute('aria-pressed',String(n===2));
+  $('step2').disabled=false;
+  if(n===1){$('au2').pause();stage1Render();$('btnTo2').textContent=r.targets.length?'Continue to Target Pronunciation':'Next recording →';}
+  else{$('au1').pause();stage2Render();} window.scrollTo(0,0);
+}
+function switchStage(n){if(n===enteredStage)return;settleTime();enteredStage=n;enteredAt=Date.now();viewTouched=true;showStage(n);save();}
+$('step1').onclick=()=>{if(view>=0)switchStage(1);};
+$('step2').onclick=()=>{if(view>=0)switchStage(2);};
+
+function finishRender(){
+  $('au1').pause();$('au2').pause();
+  settleTime(); show('finish');
+  const missing = DATA.recordings.filter(r=>!done(r));
+  if(!state.finished_at && !missing.length) state.finished_at = new Date().toISOString();
+  save();
+  restoreSubmission();
+  const totalMs = DATA.recordings.reduce((a,r)=>a+((state.items[r.rid]||{}).ms1||0)+((state.items[r.rid]||{}).ms2||0),0);
+  $('finlist').innerHTML = 'Completed <b>'+nDone()+'/'+TOTAL+'</b> recordings &middot; time on task &asymp; '+Math.round(totalMs/60000)+' min.'+
+    (missing.length?' Missing: '+missing.map(r=>fmt(state.order.indexOf(r.rid)+1)).join(', ')+'.':' Everything is complete - thank you!');
+  $('btnSubmit').disabled = missing.length>0 || submitting || Boolean(submissionRecord&&submissionRecord.status==='confirmed');
+  $('btnSubmit').textContent = (submissionRecord&&submissionRecord.status==='confirmed') ? 'Submitted ✓' : 'Submit survey';
+}
+$('readInstructions').onchange = ()=>{ $('btnStart').disabled = !$('readInstructions').checked; };
+$('btnStart').onclick = ()=>{
+  if(!$('readInstructions').checked) return;
+  const name=$('annotator').value.trim();
+  if(!name || name.length>200){ $('introMsg').textContent='Please enter an annotator name (maximum 200 characters).'; return; }
+  if(name!==committedName && ls(KEY+name) && !confirm('Found previous progress for "'+name+'". OK to resume it?')) return;
+  committedName=name;
+  const raw = ls(KEY+name); state = raw ? JSON.parse(raw) : blank();
+  if(!state.order || state.order.length!==TOTAL){
+    state.order = DATA.recordings.map(r=>r.rid);
+    for(let i=state.order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [state.order[i],state.order[j]]=[state.order[j],state.order[i]]; } }
+  ls('id-mos:last-annotator', name); save();
+  let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } }
+  if(nDone()===TOTAL) finishRender(); else goto(target);
+};
+$('btnTo2').onclick = ()=>{ const r=rec(state.order[view]); if(r.targets.length){switchStage(2);return;} if(!done(r))return; if(view<TOTAL-1)goto(view+1);else finishRender(); };
+$('btnNext').onclick = ()=>{ if(!done(rec(state.order[view])))return; if(view<TOTAL-1) goto(view+1); else finishRender(); };
+$('btnPrev2').onclick = ()=>{ if(view>0) goto(view-1); };
+$('btnBackHome').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); save(); renderHome(); };
+$('btnInstr').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); save(); renderHome(); };
+$('btnResumeList').onclick = ()=>{ let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } } goto(target); };
+$('btnSubmit').onclick = submitSurvey;
+
+// ---------- verified submission to the separate listening collector ----------
+const SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbxw9PdxOTK0lZmI3EqjbYi-m7N2Hy-Efu2WigD8MydyRK9y-Q5_tSjIKegx5zW4zKYI/exec';
+const SUBMISSION_TIMEOUT_MS = 30000;
+function canonical(v){ if(Array.isArray(v)) return '['+v.map(canonical).join(',')+']';
+  if(v && typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+  return JSON.stringify(v); }
+function snapshot(){ return canonical({survey:DATA.meta.survey_key, survey_title:DATA.meta.title, annotator:committedName, version:DATA.meta.version, annotations:state}); }
+function answerSignature(){
+  const p=JSON.parse(snapshot());
+  // Revisiting a recording changes timing, but an unchanged answer set must retry
+  // the exact previously sent payload, including its original timing values.
+  delete p.annotations.finished_at;
+  for(const item of Object.values(p.annotations.items)){ delete item.ms1; delete item.ms2; }
+  return canonical(p);
+}
+function receiptKey(){ return KEY+committedName+':submission:'+SUBMISSION_URL; }
+function storeSubmission(){ ls(KEY+submissionRecord.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(submissionRecord)); }
+function restoreSubmission(){
+  const signature=answerSignature();
+  if(!submissionRecord || submissionRecord.signature!==signature){
+    try{ submissionRecord=JSON.parse(ls(receiptKey())||'null'); }catch(e){ submissionRecord=null; }
+  }
+  if(!submissionRecord || submissionRecord.signature!==signature || !submissionRecord.payload ||
+      submissionRecord.payload.submission_id!==submissionRecord.id){
+    submissionRecord=null;
+    if($('subStatus').className==='msg ok'){ $('subStatus').className='msg'; $('subStatus').textContent='These answers have not been submitted. Submit when ready.'; }
+    return;
+  }
+  if(submissionRecord.status==='confirmed'){
+    const st=$('subStatus'); st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+submissionRecord.id+'. Keep an export backup.';
+  }
+}
+async function submitSurvey(){
+  if(submitting) return;
+  const st=$('subStatus'); st.className='msg';
+  if(!committedName.trim() || committedName.length>200){ st.textContent='Please enter your annotator name (maximum 200 characters) on the start page.'; return; }
+  if(!state || DATA.recordings.some(r=>!done(r))){ st.textContent='Some recordings are still incomplete.'; return; }
+  submitting=true; $('btnSubmit').disabled=true; $('btnSubmit').textContent='Submitting…';
+  let timer;
+  try{
+    settleTime();
+    if(!state.finished_at) state.finished_at=new Date().toISOString();
+    save(); restoreSubmission();
+    if(submissionRecord && submissionRecord.status==='confirmed') return;
+    st.textContent='Sending… awaiting the server receipt…';
+    if(!submissionRecord){
+      const snap=snapshot(), payload=JSON.parse(snap), signature=answerSignature();
+      if(JSON.stringify(payload.annotations).length>45000) throw new Error('Response too large');
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(snap));
+      payload.submission_id='id-mos-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      submissionRecord={status:'pending',id:payload.submission_id,signature,payload};
+      storeSubmission();
+    }
+    const record=submissionRecord, ctrl=new AbortController();
+    timer=setTimeout(()=>ctrl.abort(),SUBMISSION_TIMEOUT_MS);
+    const resp=await fetch(SUBMISSION_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(record.payload),signal:ctrl.signal});
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    const receipt=await resp.json();
+    if(!receipt || receipt.success!==true || receipt.submission_id!==record.id) throw new Error('Invalid confirmation');
+    record.status='confirmed';
+    // Use the captured annotator if the user navigated while waiting.
+    ls(KEY+record.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(record));
+    st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+record.id+'. Keep an export backup.';
+  }catch(e){
+    st.className='msg err';
+    st.textContent='Submission could not be confirmed. Your answers remain in this browser; retry Submit or export a JSON/CSV backup. If retries fail, send your export to the survey organiser.';
+  }finally{
+    clearTimeout(timer); submitting=false; finishRender();
+  }
+}
+function download(name, text, type){ const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
+$('btnExportJson').onclick = ()=>{ download('id_mos_'+committedName+'.json', JSON.stringify({survey:DATA.meta.survey_key,version:DATA.meta.version,annotator:committedName,annotations:state},null,1),'application/json'); };
+$('btnExportCsv').onclick = ()=>{
+  const rows=[['position','recording','naturalness','accent','quality','target','score','comment','ms_stage1','ms_stage2','done']];
+  state.order.forEach((rid,k)=>{ const r=rec(rid), s=state.items[rid]||{t:{}};
+    const base=[fmt(k+1), rid, s.nat||'', s.acc||'', s.aq||''];
+    if(!r.targets.length) rows.push([...base,'(none)','','',s.ms1||0,s.ms2||0,done(r)?'yes':'no']);
+    r.targets.forEach(t=>{ const x=(s.t||{})[t.tid]||{score:'',c:''};
+      rows.push([...base, t.tid+' '+t.label, x.score, x.c, s.ms1||0, s.ms2||0, done(r)?'yes':'no']); });});
+  download('sg_mos_'+committedName+'.csv', rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+};
+window.addEventListener('beforeunload', ()=>{ settleTime(); if(committedName) save(); });
+renderHome();
+</script></body></html>

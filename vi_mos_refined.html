@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEA-TTSBench - Vietnamese Listening Survey</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--muted:#5b6472;--line:#e3e7ee;--brand:#2456c9;--ok:#1c8a4e;--chip:#eef2fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.hidden{display:none}
+button{font:inherit;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.big{width:100%;padding:13px;font-size:16px;margin-top:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff;font-size:13px;cursor:pointer;user-select:none}
+.pill.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill.na.sel{background:#5b6472;border-color:#5b6472}
+.dim{margin-bottom:18px}
+.dim .desc{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.scalehead{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+.bar{height:8px;background:#e7ebf2;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.count{font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.dot.done{background:#e2f2e9;border-color:#bfe3cd;color:var(--ok)}
+.dot.cur{outline:2px solid var(--brand);color:var(--ink);font-weight:700}
+audio{width:100%;margin:10px 0 4px}
+.text{font-size:16.5px;line-height:1.7;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.t{background:#fdeaea;border-bottom:2px solid #d94343;border-radius:4px;padding:0 2px}
+.ns{color:#98a1af}
+.titem{border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;margin:10px 0}
+.titem .lab{font-weight:700}
+.chip{display:inline-block;font-size:11px;background:var(--chip);border:1px solid #d9e2f5;color:#33507e;border-radius:99px;padding:1px 8px;margin-left:6px}
+.ref{color:var(--muted);font-size:12.5px;margin-top:2px}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px;min-height:44px;resize:vertical}
+input[type=text]{font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#f2f5f9}
+.msg{border-radius:9px;padding:10px 13px;margin:10px 0;font-size:14px}
+.msg.ok{background:#e9f6ee;color:#125d36}.msg.err{background:#fbeeea;color:#7a2d12}
+nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+@media(max-width:520px){.card{padding:14px 12px}}
+
+:root{--bg:#f3f6f5;--ink:#223332;--muted:#657472;--line:#dce5e1;--brand:#28796e;--chip:#e9f2ef}
+main{max-width:740px;padding:28px 16px 60px}.card{padding:24px;border-radius:16px;margin:12px 0;box-shadow:0 2px 8px #203c3210}h1{font-size:26px;letter-spacing:-.5px}h2{font-size:22px;letter-spacing:-.4px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.step{padding:10px 8px;text-align:center;border-radius:9px;background:#f1f4f3;color:var(--muted);font-size:13px;font-weight:600}.step.active{background:#e0eee9;color:#205f55;box-shadow:inset 0 0 0 1px #9ac4b7}.step.completed{color:#28796e}.jump{margin-top:12px;color:var(--muted);font-size:12px}.player{background:#f1f5f3;border-radius:12px;padding:14px;margin:16px 0 12px}.player audio{display:block;margin:8px 0 0}.listenhint{color:var(--muted);font-size:13px;margin:0 0 12px}.dim{padding:16px 0;margin:0;border-bottom:1px solid var(--line)}.dim:last-of-type{border-bottom:0}.dim b{font-size:16px}.dim .pills{display:grid;grid-template-columns:repeat(5,1fr) 1.5fr;gap:7px;margin:10px 0}.dim .pill{border-radius:9px;padding:10px 4px;font-size:15px;font-weight:600}.dim .pill:last-child{font-size:12px;font-weight:400}.selectedhint{font-size:12px;color:var(--muted);min-height:18px}.scalehead{text-transform:none;letter-spacing:0}.titem{padding:16px;margin:14px 0}.titem .lab{font-size:17px}.titem .pills{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}.titem .pill{text-align:left;border-radius:8px;padding:9px 12px}.t{background:#e0eee9;border-color:#28796e}.text{background:#f4f8f6}.primary.big{margin-top:18px}button:focus-visible,summary:focus-visible{outline:3px solid #75b3a7;outline-offset:2px}button.sel:disabled{opacity:.8}@media(max-width:520px){main{padding:12px 10px 40px}.card{padding:16px}.step{font-size:11px}.dim .pills{gap:4px}.dim .pill{padding:9px 2px}}
+.instructions{margin:24px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.instructions h2{font-size:20px}.acknowledge{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}.acknowledge input{flex-shrink:0;margin-top:4px;width:18px;height:18px;accent-color:var(--brand)}
+.step{border:1px solid transparent;cursor:pointer}.step:disabled{cursor:not-allowed}.step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body><main>
+<section id="home" class="card">
+  <div class="eyebrow">SEA-TTSBench · Human evaluation</div><h1>Vietnamese Listening Survey</h1>
+  <p class="sub">Overall listening quality and target pronunciation of short speech recordings. About 30-45 minutes.</p>
+  <section class="instructions" aria-labelledby="instructionsHeading"><h2 id="instructionsHeading">Annotator instructions &amp; calibration</h2>
+  <p><b>What you will do.</b> You will listen to 50 short recordings, one at a time, in a random order. Every recording is a different text - judge each recording on its own merits, and <b>do not try to guess which system or speaker produced it</b>.</p>
+  <p><b>Stage 1 - overall listening</b> is collected first, per recording, on three independent scales. Listen without a transcript or reference. The text and pronunciation references appear only in Stage 2:</p>
+  <table><tr><th>Score</th><th>Conversational naturalness</th><th>Accent nativeness</th><th>Audio quality</th></tr>
+  <tr><td>5</td><td>Very natural</td><td>Fully native-like</td><td>Clean and clear</td></tr>
+  <tr><td>4</td><td>Mostly natural</td><td>Mostly native-like</td><td>Minor artifacts</td></tr>
+  <tr><td>3</td><td>Somewhat natural</td><td>Mixed native/non-native features</td><td>Noticeable imperfections</td></tr>
+  <tr><td>2</td><td>Mostly unnatural</td><td>Clearly non-native</td><td>Significant degradation</td></tr>
+  <tr><td>1</td><td>Very unnatural</td><td>Strongly non-native</td><td>Severe degradation</td></tr></table>
+  <p><b>Naturalness</b> - rhythm, intonation, pauses and phrasing. <b>Accent nativeness</b> - authentic Vietnamese speech; accept legitimate local accent variations. <b>Audio quality</b> - noise, distortion and acoustic artifacts.</p>
+  <p><b>Calibration:</b> a clip that flows like real conversation with natural fillers and rhythm would be naturalness 5; a monotone, choppy, robotic read is 1-2. A clip that sounds like a typical local speaker on the street is accent 4-5; a clip whose vowels, stress or rhythm would be marked out as foreign in Vietnam is 1-2. A clean studio-style clip is audio quality 5; heavy hiss, buzzing or dropped syllables push it toward 1.</p>
+  <p><b>Stage 2 - target pronunciation</b> is accessible at any time. We recommend completing overall listening first, but you may switch tabs and revise either section. You will see the recording's text with highlighted targets, reference readings where available, and rate each target from 5 (completely correct or acceptable local variant) to 1 (completely incorrect), with <i>target word missing</i> and <i>unable to determine</i> options and an optional error description. Recordings without targets display a message that no pronunciation ratings are required.</p>
+  <p><b>Your progress autosaves</b> in this browser under your name. At the end, press <i>Submit survey</i> once; you can also export a JSON/CSV backup at any time.</p></section>
+  <div class="msg" id="introMsg">Enter your annotator name to start or resume.</div>
+  <label class="sub" for="annotator">Annotator name</label>
+  <input type="text" id="annotator" autocomplete="name" placeholder="e.g. jane.doe" style="margin-top:4px">
+  <label class="acknowledge"><input type="checkbox" id="readInstructions" required><span>I have read and understood the annotator instructions and calibration examples. I will rate each dimension independently.</span></label>
+  <button class="primary big" id="btnStart" disabled>Start / Resume</button>
+  <details style="margin-top:20px"><summary>Continue from a previous result</summary>
+    <p class="sub">Choose your exported JSON backup or the previous result file supplied by the organiser. Missing answers will be restored; ratings already entered in this browser will be kept. Previous-version results restore only unchanged recordings.</p>
+    <label class="sub" for="previousResultFile">Saved result file</label>
+    <input id="previousResultFile" type="file" accept=".json,application/json">
+    <p class="sub" id="importStatus" role="status" aria-live="polite"></p>
+  </details>
+
+
+</section>
+<section id="flow" class="hidden">
+  <section class="card">
+    <div class="top"><span class="count" id="pos">1/50</span><div class="bar" style="flex:1"><i id="barfill" style="width:0%"></i></div><button id="btnInstr" class="sub" style="border:none;color:var(--brand);background:none;padding:4px">Instructions</button></div>
+    <div class="steps"><button type="button" id="step1" class="step" aria-controls="stage1">1. Overall listening</button><button type="button" id="step2" class="step" aria-controls="stage2">2. Target pronunciation</button></div><details class="jump"><summary>Recording navigation</summary><div class="dots" id="dots"></div></details>
+  </section>
+  <section class="card" id="stage1">
+    <h2>Stage 1 - Overall listening</h2>
+    <div class="sub">Listen as many times as you like, then rate the three dimensions.</div>
+    <div class="player"><span class="eyebrow">Candidate audio</span><audio id="au1" controls preload="metadata"></audio></div>
+    <div class="listenhint">Listen to the entire recording. Rate each dimension independently.</div>
+    <div class="dim"><b>Conversational naturalness</b><div class="desc">Rhythm, intonation, pauses, phrasing.</div><div class="scalehead"><span>1 - very unnatural</span><span>5 - very natural</span></div><div class="pills" data-dim="nat"></div></div>
+    <div class="dim"><b>Accent nativeness</b><div class="desc">Authentic Vietnamese speech; accept legitimate local accent variation.</div><div class="scalehead"><span>1 - strongly non-native</span><span>5 - fully native-like</span></div><div class="pills" data-dim="acc"></div></div>
+    <div class="dim"><b>Audio quality</b><div class="desc">Noise, distortion, acoustic artifacts.</div><div class="scalehead"><span>1 - severe degradation</span><span>5 - clean and clear</span></div><div class="pills" data-dim="aq"></div></div>
+    <button class="primary big" id="btnTo2">Continue to Target Pronunciation</button>
+    <div class="sub" style="margin-top:6px">You can switch between both tabs at any time and revise your ratings.</div>
+  </section>
+  <section class="card hidden" id="stage2">
+    <h2>Stage 2 - Target pronunciation</h2>
+    <div class="sub">Highlighted spans in the text are the rating targets; grey spans are corpus annotations read as nothing.</div>
+    <div class="player"><span class="eyebrow">Candidate audio · replay</span><audio id="au2" controls preload="metadata"></audio></div>
+    <div id="s2body"></div>
+    <nav><button id="btnPrev2">&#8592; Previous recording</button><button id="btnNext" class="primary">Next recording &#8594;</button></nav>
+  </section>
+  <nav id="nav1"><button id="btnBackHome">Save &amp; exit</button><span></span></nav>
+</section>
+<section id="finish" class="card hidden">
+  <h1>Review &amp; submit</h1>
+  <div id="finlist" class="sub" style="margin:10px 0"></div>
+  <div class="pills" style="gap:8px"><button id="btnResumeList">Back to the recordings</button><button id="btnExportJson">Export JSON</button><button id="btnExportCsv">Export CSV</button></div>
+  <button class="primary big" id="btnSubmit">Submit survey</button>
+  <div class="msg hidden" id="subStatus" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const DATA = {"meta":{"title":"SEA-TTSBench - Vietnamese Listening Survey","survey_key":"vi-mos","version":"v1 / 40 recordings / 40 cases / 3 systems + human refs (50-recording pool no. 50, ming excluded: unsupported on vi) / built 2026-12-10 13:32 / from convotts_vi_hardest_500_filteredV3"},"recordings":[{"rid":"R01","text":"mình để âm thanh vào dạn replay. Có nghĩa là, đoạn công thức bánh này, lập đi và lập lại","nonspoken":[],"targets":[{"tid":"t001","label":"replay","span":[25,31],"reading":"ri-plây","ipa":null,"sounds":"ree-play English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is the English playback command embedded in Vietnamese. The two-syllable reading identifies the command; do not read the letters as Vietnamese words.","alts":"None specified.","cat":"C3"}]},{"rid":"R02","text":"lên chỉ thị 15 hốt liền không nói nhiều","nonspoken":[],"targets":[{"tid":"t001","label":"15","span":[12,14],"reading":"mười lăm","ipa":null,"sounds":"muoy lam English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is the directive number fifteen, not a date or a quantity of directives.","alts":"None specified.","cat":"C4"}]},{"rid":"R03","text":"muốn chắc ăn 100% thì công bố ngay và","nonspoken":[],"targets":[{"tid":"t001","label":"100%","span":[13,17],"reading":"một trăm phần trăm","ipa":null,"sounds":"moht tram fun tram English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The percent sign denotes certainty expressed as a percentage. Read the complete amount, not the symbol name or a decimal.","alts":"None specified.","cat":"C4"}]},{"rid":"R04","text":"giữa tài sản và nợ là 2/1 đồng nghĩa là","nonspoken":[],"targets":[{"tid":"t001","label":"2/1","span":[22,25],"reading":"hai trên một","ipa":null,"sounds":"high tren moht English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The surrounding comparison of assets and debt identifies a ratio of two to one, not a calendar date.","alts":"[{\"pronunciation\": \"hai so với một\", \"context\": \"An explicit ratio reading in explanatory speech.\"}]","cat":"C4"}]},{"rid":"R05","text":"À ĐO LÚC MƯỜI CHÍN GIỜ LÀ BẢY GIỜ TỐI LÀ HAI MƯƠI HAI ĐỘ C THÌ CÁC EM HÃY TÍNH NHIỆT ĐỘ TRUNG BÌNH CỦA NGÀY HÔM ĐÓ LÀ BAO NHIÊU CÁC EM TÍNH ĐƯỢC KHÔNG NÈ","nonspoken":[],"targets":[{"tid":"t001","label":"ĐỘ C","span":[54,58],"reading":"độ xê","ipa":"[ɗo˨˩ʔ se˧˧]","sounds":"doh seh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"C denotes Celsius after độ. Use the Vietnamese letter name xê; do not read English see or pronounce the letter as cờ.","alts":"None specified.","cat":"C4"}]},{"rid":"R06","text":"Độ pH được chỉ thị bằng số lượng ion Hydro (H trong pH) trong hóa chất thí nghiệm.","nonspoken":[],"targets":[{"tid":"t001","label":"pH","span":[3,5],"reading":"pê hát","ipa":null,"sounds":"peh haht English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The chemical acidity notation is read as the two Vietnamese letter names. Preserve lower-case p and upper-case H in the source; do not read it as a word.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"Hydro","span":[37,42],"reading":"hi-đrô","ipa":null,"sounds":"hee-droh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"In this chemistry passage Hydro denotes hydrogen. Use the locally conventional chemical-term reading rather than English high-dro.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"H","span":[44,45],"reading":"hát","ipa":null,"sounds":"haht English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The parenthetical H explicitly names the chemical symbol. Read its Vietnamese letter name; do not use English aitch by default.","alts":"None specified.","cat":"C2"},{"tid":"t004","label":"pH","span":[52,54],"reading":"pê hát","ipa":null,"sounds":"peh haht English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The chemical acidity notation is read as the two Vietnamese letter names. Preserve lower-case p and upper-case H in the source; do not read it as a word.","alts":"None specified.","cat":"C4"}]},{"rid":"R07","text":"Nếu bạn không có tiền thuê PT thì hãy ...","nonspoken":[],"targets":[{"tid":"t001","label":"PT","span":[27,29],"reading":"pi-ti","ipa":null,"sounds":"pee-tee English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"In this fitness context PT means personal trainer. English letter names are natural; do not guess a Vietnamese word from the capitals.","alts":"[{\"pronunciation\": \"pê-tê\", \"context\": \"Vietnamese letter names, when this is the speaker's established abbreviation-reading style.\"}]","cat":"C2"}]},{"rid":"R08","text":"Em yêu à Mới đó mà đã hơn 40 năm rồi em","nonspoken":[],"targets":[{"tid":"t001","label":"40","span":[26,28],"reading":"bốn mươi","ipa":null,"sounds":"bohn muoy English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is forty years, a cardinal quantity rather than the digit sequence four-zero.","alts":"None specified.","cat":"C4"}]},{"rid":"R09","text":"Ừ LÚC ĐÓ LÀ TÔI ĐÃ BỪNG TỈNH RA LÀ LÀ TỔ CHỨC NÀY ĐÚNG LÀ LỪA ĐẢO RỒI VÀ TÔI ĐÃ CHAT THÔNG BÁO CHO TẤT CẢ NHỮNG NHÀ ĐẦU TƯ MÀ ĐANG A ĐANG A KẾT NỐI VỚI TÔI","nonspoken":[],"targets":[{"tid":"t001","label":"CHAT","span":[80,84],"reading":"chát","ipa":null,"sounds":"chaht English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The online-message verb has a local stopped-syllable reading. It is not the French word chat with a silent t.","alts":"None specified.","cat":"C3"}]},{"rid":"R10","text":"VÀ TỤI MÌNH VỪA MỚI GỌI MỘT LY BẠC XỈU Ở TRÊN CÀ PHÊ SÂN THƯỢNG CỦA BUFFET VÂN SƠN CÁC BẠN CÓ THỂ ĐI LÊN CỨ MOM MEN THEO CẦU THANG LÀ SẼ THẤY MỘT CÁI KHU SÂN THƯỢNG","nonspoken":[],"targets":[{"tid":"t001","label":"BUFFET","span":[68,74],"reading":"bu-phê","ipa":null,"sounds":"boo-feh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The local French-derived restaurant term has a silent final t. An English spelling-based reading would give an inappropriate final consonant.","alts":"None specified.","cat":"C3"}]},{"rid":"R11","text":"THÌ Ờ EM CÓ MỘT CÂU HỎI LÀ NHƯ VẬY THÌ NHỮNG CÔNG TY LÀM BLOCKCHAIN ỨNG DỤNG CÔNG NGHỆ BLOCKCHAIN CÓ NGHĨA LÀ HỌ SẼ THAM GIA VÀO THẾ GIỚI METAVERSE","nonspoken":[],"targets":[{"tid":"t001","label":"BLOCKCHAIN","span":[57,67],"reading":"blốc-chên","ipa":null,"sounds":"blok-chayn English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The technology compound is read as a borrowed word sequence, not expanded into a Vietnamese definition. The ch onset begins the second component.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"BLOCKCHAIN","span":[87,97],"reading":"blốc-chên","ipa":null,"sounds":"blok-chayn English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The technology compound is read as a borrowed word sequence, not expanded into a Vietnamese definition. The ch onset begins the second component.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"METAVERSE","span":[138,147],"reading":"mê-ta-vơs","ipa":null,"sounds":"meh-tah-vurs English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Read the technology term as three connected syllables. Final s is shown as a foreign consonant; Vietnamese orthography cannot encode it exactly.","alts":"None specified.","cat":"C3"}]},{"rid":"R12","text":"Khu vực này được cai trị bởi Chính phủ Pháp \"Vichy\". Đây là những người Pháp đã làm hòa với người Đức vào năm 1940 và bắt tay với quân xâm lược thay vì chiến đấu chống lại chúng.","nonspoken":[],"targets":[{"tid":"t001","label":"Vichy","span":[45,50],"reading":"Vi-si","ipa":null,"sounds":"vee-see English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The French name has a sh-like source consonant often adapted as s in Vietnamese; do not read ch as English ch or sound the final y as a letter.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"1940","span":[110,114],"reading":"một nghìn chín trăm bốn mươi","ipa":null,"sounds":"moht ngheen cheen tram bohn muoy English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This historical date is a year, not four separate identifier digits.","alts":"None specified.","cat":"C4"}]},{"rid":"R13","text":"Thời gian di chuyển của tàu Saint Petersburg bao gồm cả thời gian trong thành phố. Hành khách trên tàu được miễn thị thực (kiểm tra các điều khoản).","nonspoken":[],"targets":[{"tid":"t001","label":"Saint Petersburg","span":[28,44],"reading":"Xanh Pê-téc-bua","ipa":null,"sounds":"sanh peh-tek-boo-ah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is an established Vietnamese adaptation of the Russian city name. The English-looking spelling need not impose an English saint reading.","alts":"None specified.","cat":"C3"}]},{"rid":"R14","text":"À CÓ THỂ MUA ĐƯỢC CÁC HÃNG TRUNG QUỐC MÀ ONLINE ẤY THÌ CÂN NHẮC POCO M BỐN PRO BỐN G HA HOẶC LÀ CÁI CON LÀ POCO M NĂM S","nonspoken":[],"targets":[{"tid":"t001","label":"ONLINE","span":[41,47],"reading":"on-lai","ipa":null,"sounds":"on-lie English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The English online borrowing is commonly adapted into two syllables; do not translate it or read the letters separately.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"POCO","span":[64,68],"reading":"Pô-cô","ipa":null,"sounds":"poh-koh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The phone brand is a two-syllable name, not a four-letter initialism.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"M","span":[69,70],"reading":"em","ipa":null,"sounds":"em English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This standalone letter is part of a product-series, network-generation or generation-name label. Read its letter name, retaining the surrounding already-spoken numbers.","alts":"None specified.","cat":"C2"},{"tid":"t004","label":"PRO","span":[75,78],"reading":"prô","ipa":null,"sounds":"proh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This product-tier label is read as a word; it is not three letter names or the Vietnamese word 'phở'.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"G","span":[83,84],"reading":"gi","ipa":null,"sounds":"jee English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This standalone letter is part of a product-series, network-generation or generation-name label. Read its letter name, retaining the surrounding already-spoken numbers.","alts":"None specified.","cat":"C2"},{"tid":"t006","label":"POCO","span":[107,111],"reading":"Pô-cô","ipa":null,"sounds":"poh-koh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The phone brand is a two-syllable name, not a four-letter initialism.","alts":"None specified.","cat":"C3"},{"tid":"t007","label":"M","span":[112,113],"reading":"em","ipa":null,"sounds":"em English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This standalone letter is part of a product-series, network-generation or generation-name label. Read its letter name, retaining the surrounding already-spoken numbers.","alts":"None specified.","cat":"C2"},{"tid":"t008","label":"S","span":[118,119],"reading":"ét","ipa":null,"sounds":"ess English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This standalone letter is part of a product-series, network-generation or generation-name label. Read its letter name, retaining the surrounding already-spoken numbers.","alts":"None specified.","cat":"C2"}]},{"rid":"R15","text":"hay bán nano vàng để trị ung thư là những câu chuyện điển hình về “tin đồn”, đưa lên mạng xã hội nhằm câu like để bán hàng.","nonspoken":[],"targets":[{"tid":"t001","label":"nano","span":[8,12],"reading":"na-nô","ipa":null,"sounds":"nah-noh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The nanotechnology prefix has a local two-syllable reading. It is not an acronym or a Vietnamese numeral.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"like","span":[106,110],"reading":"lai","ipa":null,"sounds":"lie English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"In the social-media context this is the borrowed action 'like'. Use its familiar Vietnamese adaptation, not the English word 'lick' or individual letters.","alts":"None specified.","cat":"C3"}]},{"rid":"R16","text":"NHÌN CHUNG THÌ Ờ MÌNH SẼ PHÂN HOẠT ĐỘNG ĐẦU TƯ CHỨNG KHOÁN THÀNH HAI KIỂU MỘT LÀ TRADING TỨC LÀ GIAO DỊCH LƯỚT SÓNG VÀ HAI LÀ ĐẦU TƯ DÀI HẠN","nonspoken":[],"targets":[{"tid":"t001","label":"TRADING","span":[81,88],"reading":"trây-đing","ipa":null,"sounds":"tray-ding English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is the English trading term used in investment conversation. The ing ending belongs to the word, not a separate English letter-name sequence.","alts":"None specified.","cat":"C3"}]},{"rid":"R17","text":"VÀ LÀ MỘT CÁI TỪ KHÓA THỜI THƯỢNG THÔI ĐỂ MÀ LÀM PR LÀM MARKETING CÂU KHÁCH THÔI CHỨ THỰC SỰ KHÔNG PHẢI KHÔNG THỰC SỰ ĐANG LÀM VỀ METAVERSE THÌ CÓ CÁCH NÀO ĐỂ NHÌN","nonspoken":[],"targets":[{"tid":"t001","label":"PR","span":[49,51],"reading":"pi-a","ipa":null,"sounds":"pee-ah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"PR means public relations or publicity in this context. Use familiar English-derived letter names; do not read it as a single Vietnamese syllable.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"MARKETING","span":[56,65],"reading":"ma-két-ting","ipa":null,"sounds":"mah-ket-ting English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The business borrowing is read in connected syllables. The guide gives a Vietnamese-adapted form rather than requiring English stress and final consonants throughout.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"METAVERSE","span":[130,139],"reading":"mê-ta-vơs","ipa":null,"sounds":"meh-tah-vurs English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Read the technology term as three connected syllables. Final s is shown as a foreign consonant; Vietnamese orthography cannot encode it exactly.","alts":"None specified.","cat":"C3"}]},{"rid":"R18","text":"CÁC NƯỚC NGOÀI OPEC Ờ TRONG ĐÓ CÓ NGA SẼ CAM KẾT CẮT GIẢM KHOẢNG SÁU TRĂM THÙNG MỘT NGÀY VÀ RIÊNG NƯỚC NGA THÌ CẮT GIẢM KHOẢNG BA TRĂM THÙNG MỘT NGÀY","nonspoken":[],"targets":[{"tid":"t001","label":"OPEC","span":[15,19],"reading":"Ô-pếch","ipa":null,"sounds":"oh-peck English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The petroleum organization is normally read as a word acronym in Vietnamese, not four separate letter names.","alts":"None specified.","cat":"C2"}]},{"rid":"R19","text":"Chân của chúng có vảy và móng vuốt. Chúng đẻ trứng và đi lại bằng hai chân sau như những con T-Rex.","nonspoken":[],"targets":[{"tid":"t001","label":"T-Rex","span":[93,98],"reading":"ti réch-x","ipa":null,"sounds":"tee reks English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This shortened dinosaur name is read as the letter T followed by rex. Do not speak the punctuation or invent a different species name.","alts":"[{\"pronunciation\": \"tê réch-x\", \"context\": \"Vietnamese T letter name instead of English tee.\"}]","cat":"C2"}]},{"rid":"R20","text":"WOW CÁI NÀY CHẮC CHẮN LÀ HÌNH BA D RỒI Á CHẮC LÀ HIỆU ỨNG ÁNH SÁNG BA D RỒI CHỨ LÀ KHÔNG THỂ NÀO MÀ CÁI TƯỜNG NÓ CÓ THỂ NHƯ VẬY ĐƯỢC HẾT WOW WOW","nonspoken":[],"targets":[{"tid":"t001","label":"WOW","span":[0,3],"reading":"quao","ipa":null,"sounds":"wow English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This borrowed exclamation is one syllable. Do not spell W-O-W or turn it into a Vietnamese lexical word; expressive pitch remains context-dependent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"BA D","span":[30,34],"reading":"ba đê","ipa":null,"sounds":"bah deh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The number is already spoken in Vietnamese; only the dimensional letter D needs its local letter name. Do not replace the spoken number with a different value.","alts":"None specified.","cat":"C4"},{"tid":"t003","label":"BA D","span":[67,71],"reading":"ba đê","ipa":null,"sounds":"bah deh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The number is already spoken in Vietnamese; only the dimensional letter D needs its local letter name. Do not replace the spoken number with a different value.","alts":"None specified.","cat":"C4"},{"tid":"t004","label":"WOW","span":[137,140],"reading":"quao","ipa":null,"sounds":"wow English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This borrowed exclamation is one syllable. Do not spell W-O-W or turn it into a Vietnamese lexical word; expressive pitch remains context-dependent.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"WOW","span":[141,144],"reading":"quao","ipa":null,"sounds":"wow English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This borrowed exclamation is one syllable. Do not spell W-O-W or turn it into a Vietnamese lexical word; expressive pitch remains context-dependent.","alts":"None specified.","cat":"C3"}]},{"rid":"R21","text":"VÀ CHỈ SAU KHI CÁI QUYẾT ĐỊNH CỦA CÁC NƯỚC Ờ OPEC VÀ CÁC CÁI NƯỚC NGOÀI OPEC THÌ GIÁ DẦU ĐÃ LÊN TỚI MỨC Ờ GẦN SÁU MƯƠI ĐÔ LA MỘT THÙNG NĂM MƯƠI BẢY NĂM MỘT THÙNG","nonspoken":[],"targets":[{"tid":"t001","label":"OPEC","span":[45,49],"reading":"Ô-pếch","ipa":null,"sounds":"oh-peck English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The petroleum organization is normally read as a word acronym in Vietnamese, not four separate letter names.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"OPEC","span":[72,76],"reading":"Ô-pếch","ipa":null,"sounds":"oh-peck English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The petroleum organization is normally read as a word acronym in Vietnamese, not four separate letter names.","alts":"None specified.","cat":"C2"}]},{"rid":"R22","text":"THEO GHI NHẬN CỦA TÔI THÌ Ờ TRƯỚC KHI FED HỌP BÁO HẦU HẾT CÁC CỔ PHIẾU ĐƯỢC GIAO DỊCH Ở MỨC THẤP TRỪ NHÓM NGÀNH TÀI CHÍNH Y TẾ DÂN DỤNG BẤT ĐỘNG SẢN LÀ LUÔN CAO","nonspoken":[],"targets":[{"tid":"t001","label":"FED","span":[38,41],"reading":"phét","ipa":null,"sounds":"fet, short and stopped English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Fed is the shortened name of the US Federal Reserve, normally read as a word rather than F-E-D in Vietnamese financial discussion.","alts":"None specified.","cat":"C2"}]},{"rid":"R23","text":"xe điện vf8 của vinfast được trưng bày ở","nonspoken":[],"targets":[{"tid":"t001","label":"vf8","span":[8,11],"reading":"vê ép tám","ipa":null,"sounds":"veh ep tahm English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is the VinFast VF8 model identifier. Read its letters and model number, not a word or an eight-unit quantity.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"vinfast","span":[16,23],"reading":"Vin-phát","ipa":null,"sounds":"vin-faht, with a short stopped final t English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Use the Vietnamese brand reading. The written st cluster is commonly adapted to a final stop, rather than spelled out.","alts":"None specified.","cat":"C3"}]},{"rid":"R24","text":"CÀ RỐT THÌ MÌNH CÓ NHIỀU VITAMIN A LẮM NÊN MẤY BẠN ĂN MÌNH THÌ MẤY BẠN SẼ CÓ MỘT ĐÔI MẮT THIỆT SÁNG NHƯ LÀ NGÔI SAO LUÔN","nonspoken":[],"targets":[{"tid":"t001","label":"VITAMIN","span":[25,32],"reading":"vi-ta-min","ipa":null,"sounds":"vee-tah-min English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The locally established Vietnamese reading has three syllables with initial vi, rather than imposing the English variant beginning with vai.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"A","span":[33,34],"reading":"a","ipa":"[ʔaː˧˧]","sounds":"ah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is the vitamin letter label, read with the Vietnamese letter name a, not English ay.","alts":"None specified.","cat":"C2"}]},{"rid":"R25","text":"CỤ THỂ REAL MADRID GIÀNH CHIẾN THẮNG TRƯỚC LIVERPOOL Ở CÁC TRẬN CHUNG KẾT CHAMPIONS LEAGUE MÙA HAI KHÔNG MƯỜI BẢY HAI KHÔNG MƯỜI TÁM VÀ HAI KHÔNG HAI MỐT HAI KHÔNG HAI HAI","nonspoken":[],"targets":[{"tid":"t001","label":"REAL MADRID","span":[7,18],"reading":"Rê-an Ma-đrít","ipa":null,"sounds":"reh-an mah-drit English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is a common Vietnamese football-name adaptation. Real is the Spanish club-name element, not the English adjective 'real'.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"LIVERPOOL","span":[43,52],"reading":"Li-vơ-pun","ipa":null,"sounds":"lee-vuh-poon English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This established Vietnamese football-name adaptation does not preserve English final l in the same way as an English reading.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"CHAMPIONS LEAGUE","span":[74,90],"reading":"cham-pi-ần lích","ipa":null,"sounds":"cham-pee-un leek English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Read the English competition name as connected borrowed words. Vietnamese adaptation simplifies final clusters; it is not a set of initials.","alts":"None specified.","cat":"C3"}]},{"rid":"R26","text":"động một ấn like bạn nhé tôi luôn vui mừng bạn sẽ trở lại để nghe tiếp theo về chương 12.4 cho","nonspoken":[],"targets":[{"tid":"t001","label":"like","span":[12,16],"reading":"lai","ipa":null,"sounds":"lie English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"In the social-media context this is the borrowed action 'like'. Use its familiar Vietnamese adaptation, not the English word 'lick' or individual letters.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"12.4","span":[86,90],"reading":"mười hai chấm bốn","ipa":null,"sounds":"muoy high chum bohn English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"After chương this is a section identifier. The dot separates levels; do not read it as a decimal amount.","alts":"None specified.","cat":"C4"}]},{"rid":"R27","text":"Ngôn ngữ chính thức của Barcelona là tiếng Catalan và tiếng Tây Ban Nha. Khoảng một nửa dân số thích nói tiếng Catalan hơn và đại đa số người dân hiểu thứ tiếng này. Hầu như ai cũng biết tiếng Tây Ba Nha.","nonspoken":[],"targets":[{"tid":"t001","label":"Barcelona","span":[24,33],"reading":"Bác-xê-lô-na","ipa":null,"sounds":"bahk-seh-loh-nah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This is a familiar Vietnamese rendering of the Spanish city name, rather than an English spelling-by-spelling reading.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Catalan","span":[43,50],"reading":"Ca-ta-lan","ipa":null,"sounds":"kah-tah-lahn English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Read the language name as a three-syllable foreign name; it is not an abbreviation.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Catalan","span":[111,118],"reading":"Ca-ta-lan","ipa":null,"sounds":"kah-tah-lahn English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Read the language name as a three-syllable foreign name; it is not an abbreviation.","alts":"None specified.","cat":"C3"}]},{"rid":"R28","text":"đồng và có khi nhiều f0 thì sẽ nhiều F1","nonspoken":[],"targets":[{"tid":"t001","label":"f0","span":[21,23],"reading":"ép không","ipa":null,"sounds":"ep khong English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The health-contact label F0 is read as the letter F plus zero, not an ordinary word or a quantity.","alts":"[{\"pronunciation\": \"ép số không\", \"context\": \"An explicit label reading when distinguishing the numeric suffix.\"}]","cat":"C4"},{"tid":"t002","label":"F1","span":[37,39],"reading":"ép một","ipa":null,"sounds":"ep moht English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"In the health context this is the contact-category label F1. Read F plus one; do not substitute the motorsport meaning.","alts":"None specified.","cat":"C4"}]},{"rid":"R29","text":"4D các bạn nha 4D chứ không phải là 3D","nonspoken":[],"targets":[{"tid":"t001","label":"4D","span":[0,2],"reading":"bốn đê","ipa":null,"sounds":"bohn deh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The dimensional label combines a Vietnamese number with the letter D. It is not a decimal or a multiplication expression.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"4D","span":[15,17],"reading":"bốn đê","ipa":null,"sounds":"bohn deh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The dimensional label combines a Vietnamese number with the letter D. It is not a decimal or a multiplication expression.","alts":"None specified.","cat":"C4"},{"tid":"t003","label":"3D","span":[36,38],"reading":"ba đê","ipa":null,"sounds":"bah deh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The dimensional label combines a Vietnamese number with the letter D. It is not a decimal or a multiplication expression.","alts":"None specified.","cat":"C4"}]},{"rid":"R30","text":"phạm về ma túy, (PC04), Công an, TP.HCM đã tiếp nhận người, cùng tang vật, để mở rộng điều tra.","nonspoken":[],"targets":[{"tid":"t001","label":"PC04","span":[17,21],"reading":"pê xê không bốn","ipa":null,"sounds":"peh seh khong bohn English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This police-unit identifier retains the P-C prefix and the leading zero. It is not the personal-computer acronym PC or a date.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"TP.HCM","span":[33,39],"reading":"thành phố Hồ Chí Minh","ipa":null,"sounds":"tahn foh hoh chee min English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Expand the place-name abbreviation into Thành phố Hồ Chí Minh, not individual letters or spoken punctuation.","alts":"None specified.","cat":"C2"}]},{"rid":"R31","text":"CỤC DỰ TRỮ LIÊN BANG MỸ FED Ờ MỚI ĐÂY THÔNG BÁO SẼ SỚM BẮT ĐẦU THU HẸP CHƯƠNG TRÌNH MUA TRÁI PHIẾU HÀNG THÁNG VÀO CUỐI THÁNG NÀY ĐỒNG THỜI TIẾP TỤC GIỮ NGUYÊN LÃI SUẤT Ở MỨC GẦN BẰNG KHÔNG","nonspoken":[],"targets":[{"tid":"t001","label":"FED","span":[24,27],"reading":"phét","ipa":null,"sounds":"fet, short and stopped English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Fed is the shortened name of the US Federal Reserve, normally read as a word rather than F-E-D in Vietnamese financial discussion.","alts":"None specified.","cat":"C2"}]},{"rid":"R32","text":"được không ạ thời gian là 15 phút nha","nonspoken":[],"targets":[{"tid":"t001","label":"15","span":[26,28],"reading":"mười lăm","ipa":null,"sounds":"muoy lam English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Read the duration as fifteen minutes. The units digit is lăm after mười, not a sequence of digits.","alts":"None specified.","cat":"C4"}]},{"rid":"R33","text":"Nó cũng tấn công mọi thứ trong nước; ngay cả khủng long khổng lồ như T. rex cũng không phải là đối thủ với nó.","nonspoken":[],"targets":[{"tid":"t001","label":"T. rex","span":[69,75],"reading":"ti réch-x","ipa":null,"sounds":"tee reks English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This shortened dinosaur name is read as the letter T followed by rex. Do not speak the punctuation or invent a different species name.","alts":"[{\"pronunciation\": \"tê réch-x\", \"context\": \"Vietnamese T letter name instead of English tee.\"}]","cat":"C2"}]},{"rid":"R34","text":"(thì tôi sẽ thức cả đêm), và đây là một ly Matcha Latte với sự lựa chọn hoàn hảo.","nonspoken":[],"targets":[{"tid":"t001","label":"Matcha","span":[43,49],"reading":"mát-cha","ipa":null,"sounds":"maht-chah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The Japanese tea name has a local two-syllable reading. The consonant sequence tch belongs to the tea name, not separate English letter names.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Latte","span":[50,55],"reading":"la-tê","ipa":null,"sounds":"lah-teh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The coffee name is read in two syllables; the written final e is not silent as in many English words.","alts":"None specified.","cat":"C3"}]},{"rid":"R35","text":"Ví dụ, định dạng chụp ảnh tĩnh phổ biến nhất trên thế giới là 35mm, kích cỡ phim thịnh hành trước khi kết thúc thời đại phim analog.","nonspoken":[],"targets":[{"tid":"t001","label":"35mm","span":[62,66],"reading":"ba mươi lăm mi-li-mét","ipa":null,"sounds":"bah muoy lam mee-lee-met English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The attached unit mm means millimetres and describes film format. Read the measurement rather than the letters m-m.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"analog","span":[125,131],"reading":"a-na-lốc","ipa":null,"sounds":"ah-nah-lok English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The film-technology adjective is a borrowing. The final g is adapted as a stopped k, not pronounced as a separate letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R36","text":"thì Tiramisu trà xanh, (Tiramisu Matcha), lại làm trái tim bao người xốn xang, bởi một","nonspoken":[],"targets":[{"tid":"t001","label":"Tiramisu","span":[4,12],"reading":"ti-ra-mi-su","ipa":null,"sounds":"tee-rah-mee-soo English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This Italian dessert name is read in four syllables in Vietnamese food discourse, rather than applying English spelling rules.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Tiramisu","span":[24,32],"reading":"ti-ra-mi-su","ipa":null,"sounds":"tee-rah-mee-soo English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This Italian dessert name is read in four syllables in Vietnamese food discourse, rather than applying English spelling rules.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Matcha","span":[33,39],"reading":"mát-cha","ipa":null,"sounds":"maht-chah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The Japanese tea name has a local two-syllable reading. The consonant sequence tch belongs to the tea name, not separate English letter names.","alts":"None specified.","cat":"C3"}]},{"rid":"R37","text":"2/3 cái dự toán kế hoạch của chúng ta","nonspoken":[],"targets":[{"tid":"t001","label":"2/3","span":[0,3],"reading":"hai phần ba","ipa":null,"sounds":"high fun bah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The fraction refers to two thirds of the plan. The slash is a fraction bar, not a date separator.","alts":"[{\"pronunciation\": \"hai trên ba\", \"context\": \"A more explicitly mathematical fraction reading.\"}]","cat":"C4"}]},{"rid":"R38","text":"À ĐÚNG RỒI MỘT SỐ CÁI CÔNG TY MÀ MÌNH ĐẦU TƯ THÌ CÓ NHỮNG CÔNG TY NHƯ SAU THỨ NHẤT LÀ CÓ MỘT CÔNG TY ISRAEL HỌ CÓ ĐƯỢC MỘT CÁI SẢN PHẨM À VÀ À THAY THẾ CHO PLASTIC","nonspoken":[],"targets":[{"tid":"t001","label":"ISRAEL","span":[101,107],"reading":"I-xra-en","ipa":null,"sounds":"ee-srah-en English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The country/people name has a locally established adaptation; do not interpret the capitals as an initialism.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"PLASTIC","span":[156,163],"reading":"plát-tích","ipa":null,"sounds":"plat-tik English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"This English material word is used in code-switching. Read it as a borrowed word, keeping its meaning and word position.","alts":"None specified.","cat":"C3"}]},{"rid":"R39","text":"Thành phần của các tinh thể này khớp với những gì được tìm thấy trong nước tiểu của thú cưng bị mắc bệnh khi so sánh bằng quang phổ hồng ngoại (FTIR).","nonspoken":[],"targets":[{"tid":"t001","label":"FTIR","span":[144,148],"reading":"ép-ti-ai-a","ipa":null,"sounds":"ef-tee-eye-ah English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"FTIR denotes Fourier-transform infrared spectroscopy. Read four English letter names rather than trying to pronounce it as a word.","alts":"None specified.","cat":"C2"}]},{"rid":"R40","text":"TIẾP THEO SẠC NHANH KHỎI PHẢI BÀN CỰC KÌ LÀ LÀ LÀ LÀ LÀ NGON HA MÌNH ĐÃ LÀM VIDEO TEST SẠC NHANH TRÊN CON MÁY NÀY RỒI","nonspoken":[],"targets":[{"tid":"t001","label":"VIDEO","span":[76,81],"reading":"vi-đê-ô","ipa":null,"sounds":"vee-deh-oh English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"The local media borrowing is normally a connected three-syllable word. Avoid spelling the letters; vowel realization varies with English-oriented code-switching.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"TEST","span":[82,86],"reading":"tét","ipa":null,"sounds":"tet, short and stopped English approximations do not fully represent Vietnamese vowels, consonant endings or lexical tones.","explain":"Vietnamese technology conversation commonly adapts test as a short syllable. An English-oriented final st cluster is possible, but do not read the four letters separately.","alts":"None specified.","cat":"C3"}]}]};
+const TOTAL = DATA.recordings.length;
+const KEY = "vi-mos-survey:2026-12-10:d70eceea:"; const SCALE = ['1','2','3','4','5','na'];
+const ANCHORS={nat:["Very unnatural","Mostly unnatural","Somewhat natural","Mostly natural","Very natural"],acc:["Strongly non-native","Clearly non-native","Mixed features","Mostly native-like","Fully native-like"],aq:["Severe degradation","Significant degradation","Noticeable imperfections","Minor artifacts","Clean and clear"]};
+const TS = { 5:'5 - completely correct / acceptable variant', 4:'4 - minor deviation', 3:'3 - noticeable error', 2:'2 - major error', 1:'1 - completely incorrect' };
+let state = null, committedName = '', submitting = false, submissionRecord = null;
+let view = -1, enteredAt = 0, enteredStage = 1, viewTouched = false;
+
+const $ = id => document.getElementById(id);
+function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
+function blank(){ return { order:null, items:{}, started_at:new Date().toISOString(), finished_at:null }; }
+function it(r){ if(!state.items[r.rid]) state.items[r.rid] = {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}}; return state.items[r.rid]; }
+function rec(rid){ return DATA.recordings.find(r => r.rid === rid); }
+function done(r, answers=state){ const s = answers && answers.items && answers.items[r.rid];
+  if(!s || !['nat','acc','aq'].every(k=>SCALE.includes(s[k]))) return false;
+  return r.targets.every(t=>['1','2','3','4','5','miss','na'].includes(((s.t||{})[t.tid]||{}).score)); }
+function nDone(){ return DATA.recordings.filter(r => done(r)).length; }
+function save(){ ls(KEY+committedName, JSON.stringify(state)); }
+
+// Restore an exact current-version backup, or migrate the verified old survey.
+const PREVIOUS_VERSION = "v4 unrestricted tabs UI / 46 recordings / 46 cases / 5 systems + human refs / built 2026-12-05 18:59";
+const RETAINED_RECORDINGS = ["R01", "R02", "R03", "R04", "R05", "R06", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R16", "R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29", "R31", "R32", "R33", "R34", "R36", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "R44", "R45"];
+function importPreviousResult(payload){
+  const sameVersion=payload && payload.version===DATA.meta.version;
+  if(!payload || payload.survey!==DATA.meta.survey_key || (!sameVersion && payload.version!==PREVIOUS_VERSION))
+    throw new Error('Choose a JSON backup from this survey version or the supported previous 46-recording survey.');
+  const name=typeof payload.annotator==='string' ? payload.annotator.trim() : '';
+  if(!name || name.length>200) throw new Error('The result must include the annotator name.');
+  const source=payload.annotations;
+  if(!source || !source.items || typeof source.items!=='object' || Array.isArray(source.items))
+    throw new Error('The result does not contain saved ratings.');
+  const currentIds=DATA.recordings.map(r=>r.rid);
+  if(Object.keys(source.items).some(id=>sameVersion?!currentIds.includes(id):!/^R(?:0[1-9]|[1-3][0-9]|4[0-6])$/.test(id)))
+    throw new Error('The recording list does not match the saved survey version.');
+  if(sameVersion && (!Array.isArray(source.order) || source.order.length!==TOTAL || new Set(source.order).size!==TOTAL || source.order.some(id=>!currentIds.includes(id))))
+    throw new Error('The backup has an invalid recording order. Please use the original exported JSON file.');
+  const existing=ls(KEY+name);
+  let next;
+  try{next=existing?JSON.parse(existing):blank();}catch(e){throw new Error('Saved progress could not be read. Export a backup before trying again.');}
+  if(!next || !next.items || typeof next.items!=='object' || Array.isArray(next.items))
+    throw new Error('Saved progress could not be read. Export a backup before trying again.');
+  if(!existing && sameVersion){
+    next.order=[...source.order];
+    if(typeof source.started_at==='string' && Number.isFinite(Date.parse(source.started_at))) next.started_at=source.started_at;
+    if(source.migration && typeof source.migration==='object' && !Array.isArray(source.migration)) next.migration=JSON.parse(JSON.stringify(source.migration));
+  }
+  const ids=currentIds;
+  if(!Array.isArray(next.order) || next.order.length!==TOTAL || new Set(next.order).size!==TOTAL || next.order.some(id=>!ids.includes(id))){
+    next.order=[...ids];
+    for(let i=next.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next.order[i],next.order[j]]=[next.order[j],next.order[i]];}
+  }
+  const copied=[];let added=0;
+  for(const r of DATA.recordings){
+    if((!sameVersion && !RETAINED_RECORDINGS.includes(r.rid)) || !Object.prototype.hasOwnProperty.call(source.items,r.rid)) continue;
+    const old=source.items[r.rid];
+    if(!old || typeof old!=='object') continue;
+    const present=next.items[r.rid];
+    if(present && (typeof present!=='object' || Array.isArray(present)))
+      throw new Error('Saved ratings could not be read for '+r.rid+'. Export a backup before trying again.');
+    const item=present || {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}};
+    if(!item.t || typeof item.t!=='object' || Array.isArray(item.t)) item.t={};
+    let filled=0;
+    for(const key of ['nat','acc','aq']){
+      if(!SCALE.includes(item[key]) && SCALE.includes(old[key])){item[key]=old[key];filled++;}
+    }
+    // Keep timing accumulated in this survey. Copy old timing only for a
+    // recording that has not yet been opened in the current survey.
+    if(!present) for(const key of ['ms1','ms2']) if(Number.isFinite(old[key]) && old[key]>=0) item[key]=old[key];
+    for(const t of r.targets){
+      const previous=old.t && old.t[t.tid], current=item.t[t.tid];
+      const valid=score=>['1','2','3','4','5','miss','na'].includes(score);
+      if(previous && valid(previous.score) && !(current && valid(current.score))){
+        item.t[t.tid]={score:previous.score,c:current && typeof current.c==='string'?current.c:(typeof previous.c==='string'?previous.c:'')};
+        filled++;
+      }
+    }
+    if(filled){next.items[r.rid]=item;copied.push(r.rid);added+=filled;}
+  }
+  if(added && !existing && sameVersion){
+    // A fresh restore keeps the export's ordering, timing and provenance.
+    next.finished_at=DATA.recordings.every(r=>done(r,next)) && typeof source.finished_at==='string' && Number.isFinite(Date.parse(source.finished_at))?source.finished_at:null;
+  }else if(added){
+    next.finished_at=null;
+    next.order=[...next.order.filter(id=>done(rec(id),next)),...next.order.filter(id=>!done(rec(id),next))];
+    const prior=next.migration;
+    next.migration={source_started_at:source.started_at||null,source_finished_at:source.finished_at||null,from_version:payload.version,source_submission_id:typeof payload.submission_id==='string'?payload.submission_id:null,imported_at:prior && prior.imported_at || new Date().toISOString(),recording_ids:[...new Set([...(prior && Array.isArray(prior.recording_ids)?prior.recording_ids:[]),...copied])]};
+  }
+  // Store under a new version-specific key; neither the old result nor its
+  // confirmed receipt can be overwritten or mistaken for a new submission.
+  const raw=JSON.stringify(next);
+  ls(KEY+name,raw);
+  if(ls(KEY+name)!==raw) throw new Error('This browser could not save the imported answers. Allow browser storage and try again.');
+  ls('vi-mos:last-annotator',name);
+  committedName=name;state=next;submissionRecord=null;view=-1;viewTouched=false;
+  $('annotator').value=name;
+  $('readInstructions').checked=false;$('btnStart').disabled=true;
+  renderHome();
+  const complete=nDone();
+  $('importStatus').textContent='Answers restored for '+name+'; any current ratings were kept. '+complete+' of '+TOTAL+' recordings are complete. '+(TOTAL-complete)+' remain. Read the instructions, then choose Start / Resume.'+(complete===TOTAL?' To review or edit, choose Back to the recordings on the next screen.':'');
+  return {complete,remaining:TOTAL-complete};
+}
+$('previousResultFile').onchange=async event=>{
+  const file=event.target.files && event.target.files[0];if(!file)return;
+  try{
+    if(submitting) throw new Error('Please wait for the current submission to finish.');
+    if(file.size>1000000) throw new Error('Please choose a survey JSON result file smaller than 1 MB.');
+    importPreviousResult(JSON.parse(await file.text()));
+  }catch(error){$('importStatus').textContent=error.message || 'The saved result could not be imported.';}
+  finally{event.target.value='';}
+};
+
+function fmt(n){ return String(n).padStart(2,'0'); }
+function escapeHtml(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderHome(){
+  show('home');
+  const previous = ls('vi-mos:last-annotator') || '';
+  if(previous){ $('annotator').value = previous;
+    const raw = ls(KEY+previous);
+    if(raw){ const st = JSON.parse(raw);
+      let complete = 0; DATA.recordings.forEach(r=>{ const s=st.items[r.rid]; if(s && s.nat!==null && s.acc!==null && s.aq!==null && (r.targets.length===0 || r.targets.every(t=>((s.t||{})[t.tid]||{}).score))) complete++; });
+      $('introMsg').textContent = 'Welcome back, ' + previous + '. You have completed ' + complete + ' of ' + TOTAL + ' recordings; progress autosaves in this browser.'; } }
+}
+function show(id){ for(const s of ['home','flow','finish']) $(s).classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0,0); }
+
+function loadAudio(el,r){ if(el.dataset.rid===r.rid)return; el.dataset.rid=r.rid; el.onerror=()=>{el.onerror=null;el.src='audio/vi/'+r.rid+'.mp3';}; el.src='audio/vi/'+r.rid+'.wav'; }
+function stage1Render(){
+  const r = rec(state.order[view]), s = it(r);
+  loadAudio($('au1'),r);
+  ['nat','acc','aq'].forEach(dim=>{
+    const el = document.querySelector('.pills[data-dim='+dim+']');
+    el.innerHTML = '';
+    SCALE.forEach(v=>{ const b=document.createElement('button');
+      b.className='pill'+(s[dim]===v?' sel':'');
+      b.textContent = v==='na'?'Unsure':v; b.title=v==='na'?'Unable to determine':ANCHORS[dim][Number(v)-1]; b.setAttribute('aria-label',v==='na'?'Unable to determine':v+' — '+b.title); b.setAttribute('aria-pressed',String(s[dim]===v));
+      b.disabled = false;
+      b.onclick = ()=>{ s[dim]=v; stage1Render(); save(); };
+      el.appendChild(b); });
+    let hint=el.nextElementSibling; if(!hint || !hint.classList.contains('selectedhint')){hint=document.createElement('div');hint.className='selectedhint';el.after(hint);} hint.textContent=s[dim]?(s[dim]==='na'?'Selected: Unable to determine':'Selected: '+ANCHORS[dim][Number(s[dim])-1]):'Select a rating';
+  });
+  $('btnTo2').disabled = !r.targets.length && !done(r); $('step2').disabled = false; $('step1').classList.toggle('completed',s.nat!==null && s.acc!==null && s.aq!==null);
+}
+function highlight(r){
+  const marks = [];
+  r.targets.forEach(t=>{ if(t.span) marks.push({s:t.span[0],e:t.span[1]}); });
+  r.nonspoken.forEach(x=>marks.push({s:x.s,e:x.e,ns:true}));
+  marks.sort((a,b)=>a.s-b.s);
+  let out='', pos=0;
+  for(const m of marks){
+    if(m.s<pos){ if(m.e>pos){ out+=escapeHtml(r.text.slice(pos,m.e)); pos=m.e; } continue; }
+    out += escapeHtml(r.text.slice(pos,m.s));
+    out += m.ns ? '<span class="ns">'+escapeHtml(r.text.slice(m.s,m.e))+'</span>'
+                : '<span class="t">'+escapeHtml(r.text.slice(m.s,m.e))+'</span>';
+    pos=m.e; }
+  return out + escapeHtml(r.text.slice(pos));
+}
+function alternatives(raw){try{const a=JSON.parse(raw);return Array.isArray(a)?a.map(x=>x.pronunciation+(x.context?' — '+x.context:'')).join('; '):raw;}catch(e){return raw;}}
+function stage2Render(){
+  const r = rec(state.order[view]), s = it(r);
+  loadAudio($('au2'),r);
+  const body = $('s2body'); body.innerHTML = '';
+  const text = document.createElement('div'); text.className='text'; text.innerHTML = highlight(r); body.appendChild(text);
+  if(!r.targets.length){ const d=document.createElement('div'); d.className='sub'; d.style.margin='10px 0';
+    d.textContent='No pronunciation targets for this recording.'; body.appendChild(d); }
+  r.targets.forEach(t=>{
+    const st = s.t[t.tid] || (s.t[t.tid]={score:null,c:''});
+    const d = document.createElement('div'); d.className='titem';
+    d.innerHTML = '<div class="lab">'+escapeHtml(t.label)+'<span class="chip">'+t.cat+'</span></div>'
+      + (t.reading?'<div class="ref">Reference reading: <b>'+escapeHtml(t.reading)+'</b>'+(t.ipa?' &middot; IPA '+escapeHtml(t.ipa):'')+'</div>':'')
+      + (t.sounds?'<div class="ref">Sounds like: '+escapeHtml(t.sounds)+'</div>':'')
+      + (t.explain?'<div class="ref">'+escapeHtml(t.explain)+'</div>':'')
+      + (t.alts && !/^none/i.test(t.alts)?'<div class="ref">Acceptable alternatives: '+escapeHtml(alternatives(t.alts))+'</div>':'');
+    const p = document.createElement('div'); p.className='pills';
+    [['5',TS[5]],['4',TS[4]],['3',TS[3]],['2',TS[2]],['1',TS[1]],['miss','Target word missing'],['na','Unable to determine']].forEach(o=>{
+      const b=document.createElement('button'); b.className='pill'+(st.score===o[0]?' sel':''); b.textContent=o[1];
+      b.setAttribute('aria-pressed',String(st.score===o[0])); b.onclick=()=>{ st.score=o[0]; for(const x of p.querySelectorAll('button')){x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b));} $('btnNext').disabled=!done(r); save(); }; p.appendChild(b); });
+    d.appendChild(p);
+    const ta = document.createElement('textarea'); ta.placeholder='Optional: describe the pronunciation error';
+    ta.value = st.c; ta.oninput=()=>{ st.c = ta.value; save(); }; d.appendChild(ta);
+    body.appendChild(d);
+  });
+  $('btnNext').disabled=!done(r);
+  $('btnPrev2').disabled=view===0;
+  $('btnNext').textContent = view<TOTAL-1 ? 'Next recording →' : 'Finish → review & submit';
+}
+function settleTime(){
+  if(view>=0 && viewTouched){ const r=rec(state.order[view]), s=it(r); const dt=Date.now()-enteredAt;
+    if(enteredStage===1) s.ms1+=dt; else s.ms2+=dt; }
+  viewTouched=false;
+}
+function goto(i){
+  settleTime();
+  view=i; viewTouched=true; enteredAt=Date.now();
+  const r = rec(state.order[view]);
+  show('flow');
+  $('pos').textContent=(view+1)+'/'+TOTAL; $('barfill').style.width=(100*nDone()/TOTAL)+'%';
+  const dots=$('dots'); dots.innerHTML='';
+  state.order.forEach((rid,k)=>{ const d=document.createElement('div'); d.className='dot'+(done(rec(rid))?' done':'')+(k===view?' cur':'');
+    d.textContent=fmt(k+1); d.onclick=()=>goto(k); dots.appendChild(d); });
+  $('au1').pause(); $('au2').pause();
+  enteredStage = 1; showStage(1);
+}
+function showStage(n){
+  const r=rec(state.order[view]), s=it(r);
+  $('stage1').classList.toggle('hidden',n!==1); $('stage2').classList.toggle('hidden',n!==2);
+  $('step1').classList.toggle('active',n===1); $('step2').classList.toggle('active',n===2);
+  $('step1').classList.toggle('completed',s.nat!==null && s.acc!==null && s.aq!==null);
+  $('step1').setAttribute('aria-pressed',String(n===1)); $('step2').setAttribute('aria-pressed',String(n===2));
+  $('step2').disabled=false;
+  if(n===1){$('au2').pause();stage1Render();$('btnTo2').textContent=r.targets.length?'Continue to Target Pronunciation':'Next recording →';}
+  else{$('au1').pause();stage2Render();} window.scrollTo(0,0);
+}
+function switchStage(n){if(n===enteredStage)return;settleTime();enteredStage=n;enteredAt=Date.now();viewTouched=true;showStage(n);save();}
+$('step1').onclick=()=>{if(view>=0)switchStage(1);};
+$('step2').onclick=()=>{if(view>=0)switchStage(2);};
+
+function finishRender(){
+  $('au1').pause();$('au2').pause();
+  settleTime(); show('finish');
+  const missing = DATA.recordings.filter(r=>!done(r));
+  if(!state.finished_at && !missing.length) state.finished_at = new Date().toISOString();
+  save();
+  restoreSubmission();
+  const totalMs = DATA.recordings.reduce((a,r)=>a+((state.items[r.rid]||{}).ms1||0)+((state.items[r.rid]||{}).ms2||0),0);
+  $('finlist').innerHTML = 'Completed <b>'+nDone()+'/'+TOTAL+'</b> recordings &middot; time on task &asymp; '+Math.round(totalMs/60000)+' min.'+
+    (missing.length?' Missing: '+missing.map(r=>fmt(state.order.indexOf(r.rid)+1)).join(', ')+'.':' Everything is complete - thank you!');
+  $('btnSubmit').disabled = missing.length>0 || submitting || Boolean(submissionRecord&&submissionRecord.status==='confirmed');
+  $('btnSubmit').textContent = (submissionRecord&&submissionRecord.status==='confirmed') ? 'Submitted ✓' : 'Submit survey';
+}
+$('readInstructions').onchange = ()=>{ $('btnStart').disabled = !$('readInstructions').checked; };
+$('btnStart').onclick = ()=>{
+  if(!$('readInstructions').checked) return;
+  const name=$('annotator').value.trim();
+  if(!name || name.length>200){ $('introMsg').textContent='Please enter an annotator name (maximum 200 characters).'; return; }
+  if(name!==committedName && ls(KEY+name) && !confirm('Found previous progress for "'+name+'". OK to resume it?')) return;
+  committedName=name;
+  const raw = ls(KEY+name); state = raw ? JSON.parse(raw) : blank();
+  if(!state.order || state.order.length!==TOTAL){
+    state.order = DATA.recordings.map(r=>r.rid);
+    for(let i=state.order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [state.order[i],state.order[j]]=[state.order[j],state.order[i]]; } }
+  ls('vi-mos:last-annotator', name); save();
+  let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } }
+  if(nDone()===TOTAL) finishRender(); else goto(target);
+};
+$('btnTo2').onclick = ()=>{ const r=rec(state.order[view]); if(r.targets.length){switchStage(2);return;} if(!done(r))return; if(view<TOTAL-1)goto(view+1);else finishRender(); };
+$('btnNext').onclick = ()=>{ if(!done(rec(state.order[view])))return; if(view<TOTAL-1) goto(view+1); else finishRender(); };
+$('btnPrev2').onclick = ()=>{ if(view>0) goto(view-1); };
+$('btnBackHome').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); save(); renderHome(); };
+$('btnInstr').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); save(); renderHome(); };
+$('btnResumeList').onclick = ()=>{ let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } } goto(target); };
+$('btnSubmit').onclick = submitSurvey;
+
+// ---------- verified submission to the separate listening collector ----------
+const SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbxw9PdxOTK0lZmI3EqjbYi-m7N2Hy-Efu2WigD8MydyRK9y-Q5_tSjIKegx5zW4zKYI/exec';
+const SUBMISSION_TIMEOUT_MS = 30000;
+function canonical(v){ if(Array.isArray(v)) return '['+v.map(canonical).join(',')+']';
+  if(v && typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+  return JSON.stringify(v); }
+function snapshot(){ return canonical({survey:DATA.meta.survey_key, survey_title:DATA.meta.title, annotator:committedName, version:DATA.meta.version, annotations:state}); }
+function answerSignature(){
+  const p=JSON.parse(snapshot());
+  // Revisiting a recording changes timing, but an unchanged answer set must retry
+  // the exact previously sent payload, including its original timing values.
+  delete p.annotations.finished_at;
+  for(const item of Object.values(p.annotations.items)){ delete item.ms1; delete item.ms2; }
+  return canonical(p);
+}
+function receiptKey(){ return KEY+committedName+':submission:'+SUBMISSION_URL; }
+function storeSubmission(){ ls(KEY+submissionRecord.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(submissionRecord)); }
+function restoreSubmission(){
+  const signature=answerSignature();
+  if(!submissionRecord || submissionRecord.signature!==signature){
+    try{ submissionRecord=JSON.parse(ls(receiptKey())||'null'); }catch(e){ submissionRecord=null; }
+  }
+  if(!submissionRecord || submissionRecord.signature!==signature || !submissionRecord.payload ||
+      submissionRecord.payload.submission_id!==submissionRecord.id){
+    submissionRecord=null;
+    if($('subStatus').className==='msg ok'){ $('subStatus').className='msg'; $('subStatus').textContent='These answers have not been submitted. Submit when ready.'; }
+    return;
+  }
+  if(submissionRecord.status==='confirmed'){
+    const st=$('subStatus'); st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+submissionRecord.id+'. Keep an export backup.';
+  }
+}
+async function submitSurvey(){
+  if(submitting) return;
+  const st=$('subStatus'); st.className='msg';
+  if(!committedName.trim() || committedName.length>200){ st.textContent='Please enter your annotator name (maximum 200 characters) on the start page.'; return; }
+  if(!state || DATA.recordings.some(r=>!done(r))){ st.textContent='Some recordings are still incomplete.'; return; }
+  submitting=true; $('btnSubmit').disabled=true; $('btnSubmit').textContent='Submitting…';
+  let timer;
+  try{
+    settleTime();
+    if(!state.finished_at) state.finished_at=new Date().toISOString();
+    save(); restoreSubmission();
+    if(submissionRecord && submissionRecord.status==='confirmed') return;
+    st.textContent='Sending… awaiting the server receipt…';
+    if(!submissionRecord){
+      const snap=snapshot(), payload=JSON.parse(snap), signature=answerSignature();
+      if(JSON.stringify(payload.annotations).length>45000) throw new Error('Response too large');
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(snap));
+      payload.submission_id='vi-mos-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      submissionRecord={status:'pending',id:payload.submission_id,signature,payload};
+      storeSubmission();
+    }
+    const record=submissionRecord, ctrl=new AbortController();
+    timer=setTimeout(()=>ctrl.abort(),SUBMISSION_TIMEOUT_MS);
+    const resp=await fetch(SUBMISSION_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(record.payload),signal:ctrl.signal});
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    const receipt=await resp.json();
+    if(!receipt || receipt.success!==true || receipt.submission_id!==record.id) throw new Error('Invalid confirmation');
+    record.status='confirmed';
+    // Use the captured annotator if the user navigated while waiting.
+    ls(KEY+record.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(record));
+    st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+record.id+'. Keep an export backup.';
+  }catch(e){
+    st.className='msg err';
+    st.textContent='Submission could not be confirmed. Your answers remain in this browser; retry Submit or export a JSON/CSV backup. If retries fail, send your export to the survey organiser.';
+  }finally{
+    clearTimeout(timer); submitting=false; finishRender();
+  }
+}
+function download(name, text, type){ const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
+$('btnExportJson').onclick = ()=>{ download('vi_mos_'+committedName+'.json', JSON.stringify({survey:DATA.meta.survey_key,version:DATA.meta.version,annotator:committedName,annotations:state},null,1),'application/json'); };
+$('btnExportCsv').onclick = ()=>{
+  const rows=[['position','recording','naturalness','accent','quality','target','score','comment','ms_stage1','ms_stage2','done']];
+  state.order.forEach((rid,k)=>{ const r=rec(rid), s=state.items[rid]||{t:{}};
+    const base=[fmt(k+1), rid, s.nat||'', s.acc||'', s.aq||''];
+    if(!r.targets.length) rows.push([...base,'(none)','','',s.ms1||0,s.ms2||0,done(r)?'yes':'no']);
+    r.targets.forEach(t=>{ const x=(s.t||{})[t.tid]||{score:'',c:''};
+      rows.push([...base, t.tid+' '+t.label, x.score, x.c, s.ms1||0, s.ms2||0, done(r)?'yes':'no']); });});
+  download('sg_mos_'+committedName+'.csv', rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+};
+window.addEventListener('beforeunload', ()=>{ settleTime(); if(committedName) save(); });
+renderHome();
+</script></body></html>
