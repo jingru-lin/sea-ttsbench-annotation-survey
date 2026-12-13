@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEA-TTSBench - Malay Listening Survey</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--muted:#5b6472;--line:#e3e7ee;--brand:#2456c9;--ok:#1c8a4e;--chip:#eef2fa}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:10px 0 4px}h2{font-size:17px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.hidden{display:none}
+button{font:inherit;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.big{width:100%;padding:13px;font-size:16px;margin-top:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff;font-size:13px;cursor:pointer;user-select:none}
+.pill.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill.na.sel{background:#5b6472;border-color:#5b6472}
+.dim{margin-bottom:18px}
+.dim .desc{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.scalehead{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+.bar{height:8px;background:#e7ebf2;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.count{font-weight:700;color:var(--muted);font-size:13px;white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.dot{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.dot.done{background:#e2f2e9;border-color:#bfe3cd;color:var(--ok)}
+.dot.cur{outline:2px solid var(--brand);color:var(--ink);font-weight:700}
+audio{width:100%;margin:10px 0 4px}
+.text{font-size:16.5px;line-height:1.7;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.t{background:#fdeaea;border-bottom:2px solid #d94343;border-radius:4px;padding:0 2px}
+.ns{color:#98a1af}
+.titem{border:1px solid var(--line);border-radius:10px;padding:12px 12px 10px;margin:10px 0}
+.titem .lab{font-weight:700}
+.chip{display:inline-block;font-size:11px;background:var(--chip);border:1px solid #d9e2f5;color:#33507e;border-radius:99px;padding:1px 8px;margin-left:6px}
+.ref{color:var(--muted);font-size:12.5px;margin-top:2px}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px;min-height:44px;resize:vertical}
+input[type=text]{font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#f2f5f9}
+.msg{border-radius:9px;padding:10px 13px;margin:10px 0;font-size:14px}
+.msg.ok{background:#e9f6ee;color:#125d36}.msg.err{background:#fbeeea;color:#7a2d12}
+nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+@media(max-width:520px){.card{padding:14px 12px}}
+
+:root{--bg:#f3f6f5;--ink:#223332;--muted:#657472;--line:#dce5e1;--brand:#28796e;--chip:#e9f2ef}
+main{max-width:740px;padding:28px 16px 60px}.card{padding:24px;border-radius:16px;margin:12px 0;box-shadow:0 2px 8px #203c3210}h1{font-size:26px;letter-spacing:-.5px}h2{font-size:22px;letter-spacing:-.4px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.step{padding:10px 8px;text-align:center;border-radius:9px;background:#f1f4f3;color:var(--muted);font-size:13px;font-weight:600}.step.active{background:#e0eee9;color:#205f55;box-shadow:inset 0 0 0 1px #9ac4b7}.step.completed{color:#28796e}.jump{margin-top:12px;color:var(--muted);font-size:12px}.player{background:#f1f5f3;border-radius:12px;padding:14px;margin:16px 0 12px}.player audio{display:block;margin:8px 0 0}.listenhint{color:var(--muted);font-size:13px;margin:0 0 12px}.dim{padding:16px 0;margin:0;border-bottom:1px solid var(--line)}.dim:last-of-type{border-bottom:0}.dim b{font-size:16px}.dim .pills{display:grid;grid-template-columns:repeat(5,1fr) 1.5fr;gap:7px;margin:10px 0}.dim .pill{border-radius:9px;padding:10px 4px;font-size:15px;font-weight:600}.dim .pill:last-child{font-size:12px;font-weight:400}.selectedhint{font-size:12px;color:var(--muted);min-height:18px}.scalehead{text-transform:none;letter-spacing:0}.titem{padding:16px;margin:14px 0}.titem .lab{font-size:17px}.titem .pills{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}.titem .pill{text-align:left;border-radius:8px;padding:9px 12px}.t{background:#e0eee9;border-color:#28796e}.text{background:#f4f8f6}.primary.big{margin-top:18px}button:focus-visible,summary:focus-visible{outline:3px solid #75b3a7;outline-offset:2px}button.sel:disabled{opacity:.8}@media(max-width:520px){main{padding:12px 10px 40px}.card{padding:16px}.step{font-size:11px}.dim .pills{gap:4px}.dim .pill{padding:9px 2px}}
+.instructions{margin:24px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.instructions h2{font-size:20px}.acknowledge{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}.acknowledge input{flex-shrink:0;margin-top:4px;width:18px;height:18px;accent-color:var(--brand)}
+.step{border:1px solid transparent;cursor:pointer}.step:disabled{cursor:not-allowed}.step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body><main>
+<section id="home" class="card">
+  <div class="eyebrow">SEA-TTSBench · Human evaluation</div><h1>Malay Listening Survey</h1>
+  <p class="sub">Overall listening quality and target pronunciation of short speech recordings. About 30-45 minutes.</p>
+  <section class="instructions" aria-labelledby="instructionsHeading"><h2 id="instructionsHeading">Annotator instructions &amp; calibration</h2>
+  <p><b>What you will do.</b> You will listen to 50 short recordings, one at a time, in a random order. Every recording is a different text - judge each recording on its own merits, and <b>do not try to guess which system or speaker produced it</b>.</p>
+  <p><b>Stage 1 - overall listening</b> is collected first, per recording, on three independent scales. Listen without a transcript or reference. The text and pronunciation references appear only in Stage 2:</p>
+  <table><tr><th>Score</th><th>Conversational naturalness</th><th>Accent nativeness</th><th>Audio quality</th></tr>
+  <tr><td>5</td><td>Very natural</td><td>Fully native-like</td><td>Clean and clear</td></tr>
+  <tr><td>4</td><td>Mostly natural</td><td>Mostly native-like</td><td>Minor artifacts</td></tr>
+  <tr><td>3</td><td>Somewhat natural</td><td>Mixed native/non-native features</td><td>Noticeable imperfections</td></tr>
+  <tr><td>2</td><td>Mostly unnatural</td><td>Clearly non-native</td><td>Significant degradation</td></tr>
+  <tr><td>1</td><td>Very unnatural</td><td>Strongly non-native</td><td>Severe degradation</td></tr></table>
+  <p><b>Naturalness</b> - rhythm, intonation, pauses and phrasing. <b>Accent nativeness</b> - authentic Malay speech (Bahasa Melayu); accept legitimate local accent variations. <b>Audio quality</b> - noise, distortion and acoustic artifacts.</p>
+  <p><b>Calibration:</b> a clip that flows like real conversation with natural fillers and rhythm would be naturalness 5; a monotone, choppy, robotic read is 1-2. A clip that sounds like a typical local speaker on the street is accent 4-5; a clip whose vowels, stress or rhythm would be marked out as foreign in Malaysia is 1-2. A clean studio-style clip is audio quality 5; heavy hiss, buzzing or dropped syllables push it toward 1.</p>
+  <p><b>Stage 2 - target pronunciation</b> is accessible at any time. We recommend completing overall listening first, but you may switch tabs and revise either section. You will see the recording's text with highlighted targets, reference readings where available, and rate each target from 5 (completely correct or acceptable local variant) to 1 (completely incorrect), with <i>target word missing</i> and <i>unable to determine</i> options and an optional error description. Recordings without targets display a message that no pronunciation ratings are required.</p>
+  <p><b>Your progress autosaves</b> in this browser under your name. At the end, press <i>Submit survey</i> once; you can also export a JSON/CSV backup at any time.</p></section>
+  <div class="msg" id="introMsg">Enter your annotator name to start or resume.</div>
+  <label class="sub" for="annotator">Annotator name</label>
+  <input type="text" id="annotator" autocomplete="name" placeholder="e.g. jane.doe" style="margin-top:4px">
+  <label class="acknowledge"><input type="checkbox" id="readInstructions" required><span>I have read and understood the annotator instructions and calibration examples. I will rate each dimension independently.</span></label>
+  <button class="primary big" id="btnStart" disabled>Start / Resume</button>
+  <details style="margin-top:20px"><summary>Continue from a previous result</summary>
+    <p class="sub">Choose your exported JSON backup or the previous result file supplied by the organiser. Missing answers will be restored; ratings already entered in this browser will be kept. Previous-version results restore only unchanged recordings.</p>
+    <label class="sub" for="previousResultFile">Saved result file</label>
+    <input id="previousResultFile" type="file" accept=".json,application/json">
+    <p class="sub" id="importStatus" role="status" aria-live="polite"></p>
+  </details>
+
+
+</section>
+<section id="flow" class="hidden">
+  <section class="card">
+    <div class="top"><span class="count" id="pos">1/50</span><div class="bar" style="flex:1"><i id="barfill" style="width:0%"></i></div><button id="btnInstr" class="sub" style="border:none;color:var(--brand);background:none;padding:4px">Instructions</button></div>
+    <div class="steps"><button type="button" id="step1" class="step" aria-controls="stage1">1. Overall listening</button><button type="button" id="step2" class="step" aria-controls="stage2">2. Target pronunciation</button></div><details class="jump"><summary>Recording navigation</summary><div class="dots" id="dots"></div></details>
+  </section>
+  <section class="card" id="stage1">
+    <h2>Stage 1 - Overall listening</h2>
+    <div class="sub">Listen as many times as you like, then rate the three dimensions.</div>
+    <div class="player"><span class="eyebrow">Candidate audio</span><audio id="au1" controls preload="metadata"></audio></div>
+    <div class="listenhint">Listen to the entire recording. Rate each dimension independently.</div>
+    <div class="dim"><b>Conversational naturalness</b><div class="desc">Rhythm, intonation, pauses, phrasing.</div><div class="scalehead"><span>1 - very unnatural</span><span>5 - very natural</span></div><div class="pills" data-dim="nat"></div></div>
+    <div class="dim"><b>Accent nativeness</b><div class="desc">Authentic Malay speech (Bahasa Melayu); accept legitimate local accent variation.</div><div class="scalehead"><span>1 - strongly non-native</span><span>5 - fully native-like</span></div><div class="pills" data-dim="acc"></div></div>
+    <div class="dim"><b>Audio quality</b><div class="desc">Noise, distortion, acoustic artifacts.</div><div class="scalehead"><span>1 - severe degradation</span><span>5 - clean and clear</span></div><div class="pills" data-dim="aq"></div></div>
+    <button class="primary big" id="btnTo2">Continue to Target Pronunciation</button>
+    <div class="sub" style="margin-top:6px">You can switch between both tabs at any time and revise your ratings.</div>
+  </section>
+  <section class="card hidden" id="stage2">
+    <h2>Stage 2 - Target pronunciation</h2>
+    <div class="sub">Highlighted spans in the text are the rating targets; grey spans are corpus annotations read as nothing.</div>
+    <div class="player"><span class="eyebrow">Candidate audio · replay</span><audio id="au2" controls preload="metadata"></audio></div>
+    <div id="s2body"></div>
+    <nav><button id="btnPrev2">&#8592; Previous recording</button><button id="btnNext" class="primary">Next recording &#8594;</button></nav>
+  </section>
+  <nav id="nav1"><button id="btnBackHome">Save &amp; exit</button><span></span></nav>
+</section>
+<section id="finish" class="card hidden">
+  <h1>Review &amp; submit</h1>
+  <div id="finlist" class="sub" style="margin:10px 0"></div>
+  <div class="pills" style="gap:8px"><button id="btnResumeList">Back to the recordings</button><button id="btnExportJson">Export JSON</button><button id="btnExportCsv">Export CSV</button></div>
+  <button class="primary big" id="btnSubmit">Submit survey</button>
+  <div class="msg hidden" id="subStatus" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const DATA = {"meta":{"title":"SEA-TTSBench - Malay Listening Survey","survey_key":"ms-mos","version":"v1 / 40 recordings / 40 cases / 3 systems + human refs (50-recording pool no. 50, ming not run, TTS audio from output_wavs_zeroshot) / built 2026-12-13 11:57 / from convotts_ms_hardest_500_filteredV3"},"recordings":[{"rid":"R01","text":"Sukan popular termasuk bola sepak, bola keranjang, bola tampar, polo air, lawan pedang, ragbi, berbasikal, hoki ais, hoki kasut roda dan perlumbaan motor F1.","nonspoken":[],"targets":[{"tid":"t001","label":"F1","span":[154,156],"reading":"ef wan","ipa":null,"sounds":"ef wun (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The motor-racing label is conventionally F one. The digit is part of a name, not a generic native-language count.","alts":"None specified.","cat":"C2"}]},{"rid":"R02","text":"Kongres mula membiayai inisiatif bahan lucah dalam tahun fiskal 2005 dan menyatakan bahawa FBI mesti menugaskan 10 ejen terhadap pornografi dewasa.","nonspoken":[],"targets":[{"tid":"t001","label":"FBI","span":[91,94],"reading":"ef-bi-ai","ipa":null,"sounds":"ef-bee-eye (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for Federal Bureau of Investigation. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"}]},{"rid":"R03","text":"Senator semasa dan Wanita Pertama Argentina Cristina Fernandez de Kirchner mengumumkan pencalonannya sebagai presiden petang semalam di La Plata, sebuah kota 50 kilometer (31 batu) dari Buenos Aires.","nonspoken":[],"targets":[{"tid":"t001","label":"Cristina Fernandez de Kirchner","span":[44,74],"reading":"kris-ti-na fer-nan-des de kirsy-ner","ipa":null,"sounds":"kris-TEE-nah fer-NAN-des deh KEERSH-ner (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Cristina Fernandez de Kirchner' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"La Plata","span":[136,144],"reading":"la pla-ta","ipa":null,"sounds":"lah PLAH-tah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'La Plata' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Buenos Aires","span":[186,198],"reading":"bwe-nos ai-res","ipa":null,"sounds":"BWEH-nos EYE-res (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Buenos Aires' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R04","text":"Pada minggu lalu, METI mengumumkan bahawa Apple telah mengumumkan penambahan sebanyak 34 kejadian pemanasan melampau, tetapi syarikat menganggapnya “tidak serius.”","nonspoken":[],"targets":[{"tid":"t001","label":"METI","span":[18,22],"reading":"me-ti","ipa":null,"sounds":"MEH-tee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The Japanese ministry acronym is commonly read as a word, METI, rather than four English letter names.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"Apple","span":[42,47],"reading":"a-pol","ipa":null,"sounds":"AP-ul (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Apple' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R05","text":"Sepanjang malam di antara 150 hingga 200 salinan telah dibuat, kini dikenali sebagai “Dunlap broadsides”.","nonspoken":[],"targets":[{"tid":"t001","label":"Dunlap","span":[86,92],"reading":"dan-lap","ipa":null,"sounds":"DUN-lap (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Dunlap' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"broadsides","span":[93,103],"reading":"brod-saidz","ipa":null,"sounds":"BROHD-sides (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'broadsides' within the Malay passage: use the syllable sequence 'brod-saidz'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R06","text":"Nisbah aspek format ini (terbahagi kepada dua belas bagi mendapatkan nisbah keseluruhan yang paling mudah) yang dikatakan 3:2.","nonspoken":[],"targets":[{"tid":"t001","label":"3:2","span":[122,125],"reading":"tiga nisbah dua","ipa":null,"sounds":"tee-gah nis-bah doo-ah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Aspect ratio. The colon is a ratio relation, not a clock-time separator.","alts":"None specified.","cat":"C4"}]},{"rid":"R07","text":"tapi ada sebab sebab yang saya tak boleh nak explain kenapa saya masih bertahan","nonspoken":[],"targets":[{"tid":"t001","label":"explain","span":[45,52],"reading":"eks-plein","ipa":null,"sounds":"eks-PLAYN (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'explain' within the Malay passage: use the syllable sequence 'eks-plein'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R08","text":"Three Kingdoms adalah satu era pertumpahan darah dalam sejarah Ancient China beribu orang mati bergaduh untuk duduk atas kerusi tertinggi dalam istana besar di Xi’an.","nonspoken":[],"targets":[{"tid":"t001","label":"Kingdoms","span":[6,14],"reading":"king-domz","ipa":null,"sounds":"KING-dumz (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Kingdoms' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Ancient","span":[63,70],"reading":"ein-syent","ipa":null,"sounds":"AYN-shunt (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Ancient' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"China","span":[71,76],"reading":"cai-na","ipa":null,"sounds":"CHYE-nuh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'China' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"Xi’an","span":[160,165],"reading":"syi-an","ipa":null,"sounds":"shee-AHN, two syllables (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Xi’an' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R09","text":"Walau bagaimanapun, peratusan XDR-TB dalam kesemua kumpulan penghidap tuberkulosis masih rendah; 6,000 dari kesemua 330,000 orang yang terjejas di dalam pada satu-satu masa Afrika Selatan.","nonspoken":[],"targets":[{"tid":"t001","label":"XDR-TB","span":[30,36],"reading":"eks-di-ar-ti-bi","ipa":null,"sounds":"eks-dee-ar-tee-bee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for extensively drug-resistant tuberculosis. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"6,000","span":[97,102],"reading":"enam ribu","ipa":null,"sounds":"eh-nam ree-boo (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The comma groups thousands, not a decimal separator.","alts":"None specified.","cat":"C4"},{"tid":"t003","label":"330,000","span":[116,123],"reading":"tiga ratus tiga puluh ribu","ipa":null,"sounds":"tee-gah rah-toos tee-gah poo-looh ree-boo (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Grouped population count; keep the thousands scale.","alts":"None specified.","cat":"C4"}]},{"rid":"R10","text":"NextGen adalah sistem tuntutan FAA yang akan membolehkan pesawat untuk terbang ke laluan yang lebih pendek dan menyelamatkan berjuta-juta gelen bahan api setiap tahun dan pelepasan karbon.","nonspoken":[],"targets":[{"tid":"t001","label":"NextGen","span":[0,7],"reading":"nekst-jen","ipa":null,"sounds":"NEKST-jen (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name is clipped from next generation; retain the two recognizable English elements.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"FAA","span":[31,34],"reading":"ef-ei-ei","ipa":null,"sounds":"ef-ay-ay (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for Federal Aviation Administration. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"}]},{"rid":"R11","text":"sis macam terpanggil pulak untuk share pendapat","nonspoken":[],"targets":[{"tid":"t001","label":"share","span":[33,38],"reading":"syer","ipa":null,"sounds":"shair (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'share' within the Malay passage: use the syllable sequence 'syer'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R12","text":"Pada 1920-an, sikap lazim bagi kebanyakan rakyat dan negara adalah sikap pasifisme dan pengasingan.","nonspoken":[],"targets":[{"tid":"t001","label":"1920-an","span":[5,12],"reading":"sembilan belas dua puluhan","ipa":null,"sounds":"sem-bee-lan buh-lahs doo-ah poo-looh-han (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Decade label for the 1920s; the suffix an indicates the decade, not subtraction.","alts":"None specified.","cat":"C4"}]},{"rid":"R13","text":"MS ialah penyakit yang mempengaruhi sistem saraf pusat yang dibentuk daripada otak, saraf tunjang dan saraf optik.","nonspoken":[],"targets":[{"tid":"t001","label":"MS","span":[0,2],"reading":"em-es","ipa":null,"sounds":"em-es (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for multiple sclerosis. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"}]},{"rid":"R14","text":"Beliau disambut oleh Timbalan Perdana Menteri Singapura Wong Kan Seng dan membincangkan isu perdagangan dan keganasan dengan Lee Hsien Loong, Perdana Menteri Singapura.","nonspoken":[],"targets":[{"tid":"t001","label":"Wong Kan Seng","span":[56,69],"reading":"wong kan seng","ipa":null,"sounds":"wong kahn seng (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Wong Kan Seng' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Lee Hsien Loong","span":[125,140],"reading":"li syyen lung","ipa":null,"sounds":"lee shyen loong (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Lee Hsien Loong' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R15","text":"bila demam anak perlukan perhatian lebih ibu bapa lah yg kna jaga","nonspoken":[],"targets":[{"tid":"t001","label":"yg","span":[54,56],"reading":"yang","ipa":"[jaŋ]","sounds":"yahng (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Consonant-only texting abbreviation for yang; restore the missing vowel rather than reading letter names.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"kna","span":[57,60],"reading":"kena","ipa":null,"sounds":"kuh-nah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Consonant-heavy shorthand for kena; first e is a schwa.","alts":"None specified.","cat":"C2"}]},{"rid":"R16","text":"Sundarbans telah diisytiharkan sebagai Tapak Warisan Dunia UNESCO. Bahagian hutan dalam lingkungan kawasan India dipanggil Taman Negara Sundarbans.","nonspoken":[],"targets":[{"tid":"t001","label":"Sundarbans","span":[0,10],"reading":"sun-dar-banz","ipa":null,"sounds":"SOON-dar-banz (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Sundarbans' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"UNESCO","span":[59,65],"reading":"yu-nes-ko","ipa":null,"sounds":"yoo-NES-koh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The UNESCO organization acronym is conventionally pronounced as a word, rather than six isolated letters.","alts":"None specified.","cat":"C2"},{"tid":"t003","label":"Sundarbans","span":[136,146],"reading":"sun-dar-banz","ipa":null,"sounds":"SOON-dar-banz (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Sundarbans' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R17","text":"Ini akan membolehkannya menjadi serasi secara terbalik dengan 802.11a, 802.11b dan 802.11g, dengan syarat bahawa stesen asas mempunyai dwi radio.","nonspoken":[],"targets":[{"tid":"t001","label":"802.11a","span":[62,69],"reading":"lapan kosong dua perpuluhan sebelas ei","ipa":null,"sounds":"lah-pan koh-song doo-ah per-poo-loo-han suh-buh-lahs ay (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Wireless-standard identifier: the first block is read digit by digit, the suffix is a letter, and the dot separates the standard sections.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"802.11b","span":[71,78],"reading":"lapan kosong dua perpuluhan sebelas bi","ipa":null,"sounds":"lah-pan koh-song doo-ah per-poo-loo-han suh-buh-lahs bee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Wireless-standard identifier; the final b is the English letter name, not part of a Malay word.","alts":"None specified.","cat":"C4"},{"tid":"t003","label":"802.11g","span":[83,90],"reading":"lapan kosong dua perpuluhan sebelas ji","ipa":null,"sounds":"lah-pan koh-song doo-ah per-poo-loo-han suh-buh-lahs jee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Wireless-standard identifier; preserve the distinct g suffix.","alts":"None specified.","cat":"C4"}]},{"rid":"R18","text":"Tahap pH ditunjukkan oleh jumlah ion Hidrogen (huruf H dalam pH) dalam bahan kimia yang diuji.","nonspoken":[],"targets":[{"tid":"t001","label":"pH","span":[6,8],"reading":"pi-ec","ipa":null,"sounds":"pee-aych (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"This is the chemical acidity notation, with lowercase p and uppercase H. Speak the letter names, not a phonetic syllable. Letter case is written information, not a spoken word.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"H","span":[53,54],"reading":"ec","ipa":null,"sounds":"aych (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"This is the chemical symbol for hydrogen. Speak the letter names, not a phonetic syllable. Letter case is written information, not a spoken word.","alts":"None specified.","cat":"C2"},{"tid":"t003","label":"pH","span":[61,63],"reading":"pi-ec","ipa":null,"sounds":"pee-aych (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"This is the chemical acidity notation, with lowercase p and uppercase H. Speak the letter names, not a phonetic syllable. Letter case is written information, not a spoken word.","alts":"None specified.","cat":"C2"}]},{"rid":"R19","text":"sini few things lah kita kena take note bagi yang masih muda dan ada niat nak kahwin muda","nonspoken":[],"targets":[{"tid":"t001","label":"few","span":[5,8],"reading":"fyu","ipa":null,"sounds":"fyoo (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'few' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"note","span":[35,39],"reading":"not","ipa":null,"sounds":"noht (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'note' within the Malay passage: use the syllable sequence 'not'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R20","text":"Apa bagus dia ada yang tak bagus dia. Depends lah. Depends pada individu. Haa, aa ah, individu lah.","nonspoken":[],"targets":[{"tid":"t001","label":"Depends","span":[38,45],"reading":"di-pendz","ipa":null,"sounds":"dih-PENDZ (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'depends' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Depends","span":[51,58],"reading":"di-pendz","ipa":null,"sounds":"dih-PENDZ (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'depends' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R21","text":"Del Potro mempunyai kelebihan pada set kedua, tetapi ini juga memerlukan putaran seri selepas mencapai 6-6.","nonspoken":[],"targets":[{"tid":"t001","label":"Del Potro","span":[0,9],"reading":"del po-tro","ipa":null,"sounds":"del POH-troh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Del Potro' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"6-6","span":[103,106],"reading":"enam sama","ipa":null,"sounds":"eh-nam sah-mah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Tennis score is tied six-all; it is not six minus six.","alts":"None specified.","cat":"C4"}]},{"rid":"R22","text":"Lewat pada hari Ahad, Presiden Amerika Syarikat Donald Trump, dalam satu kenyataan dihantar melalui setiausaha akhbar, mengumumkan tentera AS akan meninggalkan Syria.","nonspoken":[],"targets":[{"tid":"t001","label":"Donald","span":[48,54],"reading":"do-nald","ipa":null,"sounds":"DON-uld (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Donald' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Trump","span":[55,60],"reading":"tramp","ipa":null,"sounds":"trump (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Trump' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"AS","span":[139,141],"reading":"Amerika Syarikat","ipa":null,"sounds":"ah-meh-ree-kah shah-ree-kaht (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Country abbreviation in this passage, not the Malay/English word as.","alts":"None specified.","cat":"C2"}]},{"rid":"R23","text":"Ha, tu saya punya prinsip lah. Maksudnya, saya financial ke, apa benda, semua. Saya tak nak sebab bagi saya, semua orang,","nonspoken":[],"targets":[{"tid":"t001","label":"financial","span":[47,56],"reading":"fai-nen-syel","ipa":null,"sounds":"fye-NAN-shul (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'financial' within the Malay passage: use the syllable sequence 'fai-nen-syel'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R24","text":"Fuyo, biar betul. Iwan dapat ambil selfie dengan Akram.","nonspoken":[],"targets":[{"tid":"t001","label":"selfie","span":[35,41],"reading":"sel-fi","ipa":null,"sounds":"SEL-fee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'selfie' within the Malay passage: use the syllable sequence 'sel-fi'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R25","text":"tapi bila aku whatsapp balas lambat seketul seketul pulak tu","nonspoken":[],"targets":[{"tid":"t001","label":"whatsapp","span":[14,22],"reading":"wots-ap","ipa":null,"sounds":"WOTS-ap (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'WhatsApp' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R26","text":"Gabenor California Arnold Schwarzenegger menandatangani undang-undang yang melarang menjual atau menyewa permainan video ganas kepada kanak-kanak bawah umur.","nonspoken":[],"targets":[{"tid":"t001","label":"California","span":[8,18],"reading":"ka-li-for-nya","ipa":null,"sounds":"kal-ih-FOR-nyuh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'California' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Arnold Schwarzenegger","span":[19,40],"reading":"ar-nold sywar-tse-ne-ger","ipa":null,"sounds":"AR-nuld shwort-suh-NEG-er (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Arnold Schwarzenegger' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R27","text":"Influencer. Influencer pakai semua Instagram kan? Haa, kalau tanya je influencer, dia kata ada Instagram, dia kata ada.","nonspoken":[],"targets":[{"tid":"t001","label":"Influencer","span":[0,10],"reading":"in-flu-en-ser","ipa":null,"sounds":"IN-floo-en-ser (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'Influencer' within the Malay passage: use the syllable sequence 'in-flu-en-ser'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Influencer","span":[12,22],"reading":"in-flu-en-ser","ipa":null,"sounds":"IN-floo-en-ser (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'Influencer' within the Malay passage: use the syllable sequence 'in-flu-en-ser'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Instagram","span":[35,44],"reading":"ins-ta-gram","ipa":null,"sounds":"IN-stuh-gram (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Instagram' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"influencer","span":[70,80],"reading":"in-flu-en-ser","ipa":null,"sounds":"IN-floo-en-ser (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'influencer' within the Malay passage: use the syllable sequence 'in-flu-en-ser'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"Instagram","span":[95,104],"reading":"ins-ta-gram","ipa":null,"sounds":"IN-stuh-gram (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Instagram' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R28","text":"Layton telah meminta perubahan pada rang undang-undang alam sekitar konservatif semasa pertemuan dengan PM, meminta “penulisan semula yang menyeluruh dan lengkap” untuk rang undang-undang alam sekitar parti Konservatif.","nonspoken":[],"targets":[{"tid":"t001","label":"Layton","span":[0,6],"reading":"lei-ton","ipa":null,"sounds":"LAY-tun (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Layton' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"PM","span":[104,106],"reading":"Perdana Menteri","ipa":null,"sounds":"per-dah-nah men-tuh-ree (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The political office is meant, not afternoon time.","alts":"None specified.","cat":"C2"}]},{"rid":"R29","text":"Anda boleh menggunakan boda-boda (teksi motosikal) untuk menjelajahi Goma. Harga biasa (tempatan) adalah ~500 Franc Congo untuk perjalanan pendek itu.","nonspoken":[],"targets":[{"tid":"t001","label":"~500 Franc Congo","span":[105,121],"reading":"kira-kira lima ratus franc Congo","ipa":null,"sounds":"kee-rah kee-rah lee-mah rah-toos frank KONG-goh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The tilde means approximately. Five hundred is a currency amount; Congo identifies the currency, not multiplication.","alts":"None specified.","cat":"C4"}]},{"rid":"R30","text":"Muhammad SAW sangat berminat dengan hal yang di luar kehidupan biasa ini. Baginda sering berkunjung ke sebuah gua yang kemudian dikenali sebagai “Hira” di Gunung Noor (cahaya) untuk berfikir.","nonspoken":[],"targets":[{"tid":"t001","label":"SAW","span":[9,12],"reading":"sallallahu alaihi wasallam","ipa":null,"sounds":"sal-lal-LAH-hoo ah-lay-hee wa-sal-lam (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Religious honorific after Muhammad. Expand the blessing; it is not English saw. This is a Malay-readable guide, not a detailed Quranic recitation transcription.","alts":"None specified.","cat":"C2"}]},{"rid":"R31","text":"Kenderaan itu dialihkan dari tempat kejadian kemalangan pada kira-kira jam 1200 GMT pada hari yang sama.","nonspoken":[],"targets":[{"tid":"t001","label":"1200 GMT","span":[75,83],"reading":"pukul dua belas tengah hari ji-em-ti","ipa":null,"sounds":"poo-kool doo-ah buh-lahs tuh-ngah hah-ree jee-em-tee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Four-digit clock time means noon in GMT, not the number twelve hundred as a quantity; retain the time zone.","alts":"None specified.","cat":"C4"}]},{"rid":"R32","text":"Lembah Cochamó - Destinasi pendakian utama Chile, dikenali sebagai Yosemite Amerika Selatan, dengan pelbagai tembok besar dan cenuram granit.","nonspoken":[],"targets":[{"tid":"t001","label":"Cochamó","span":[7,14],"reading":"ko-ca-mo","ipa":null,"sounds":"koh-chah-MOH (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Cochamó' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Yosemite","span":[67,75],"reading":"yo-se-mi-ti","ipa":null,"sounds":"yoh-SEM-ih-tee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Yosemite' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]},{"rid":"R33","text":"kita pon fikir takpelah at least dia pakai tudung","nonspoken":[],"targets":[{"tid":"t001","label":"pon","span":[5,8],"reading":"pun","ipa":"[pun]","sounds":"poon, with a short vowel (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Informal vowel spelling of pun; the context means also/even, not the English word pon.","alts":"None specified.","cat":"C2"},{"tid":"t002","label":"takpelah","span":[15,23],"reading":"tak-pe-lah","ipa":null,"sounds":"tahk-puh-lah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Reduced tak apa plus lah; preserve the reduced conversational form rather than expanding it to formal tidak apa.","alts":"None specified.","cat":"C2"},{"tid":"t003","label":"least","span":[27,32],"reading":"list","ipa":null,"sounds":"leest (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'least' within the Malay passage: use the syllable sequence 'list'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R34","text":"Antara 10: 00-11: 00 pm MDT, api telah dimulakan oleh penghuni di kawasan itu.","nonspoken":[],"targets":[{"tid":"t001","label":"10: 00-11: 00 pm","span":[7,23],"reading":"pukul sepuluh hingga sebelas malam","ipa":null,"sounds":"poo-kool suh-poo-looh hing-gah suh-buh-lahs mah-lahm (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Time interval 10 to 11 at night; the hyphen indicates a range, not subtraction. Source spaces do not change the time values.","alts":"None specified.","cat":"C4"},{"tid":"t002","label":"MDT","span":[24,27],"reading":"em-di-ti","ipa":null,"sounds":"em-dee-tee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for Mountain Daylight Time. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"}]},{"rid":"R35","text":"aku call tanya ustaz ustaz tanya sampai part ayat mana anak menangis kuat","nonspoken":[],"targets":[{"tid":"t001","label":"call","span":[4,8],"reading":"kol","ipa":null,"sounds":"kawl (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'call' within the Malay passage: use the syllable sequence 'kol'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"part","span":[40,44],"reading":"part","ipa":null,"sounds":"part (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'part' within the Malay passage: use the syllable sequence 'part'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R36","text":"So akhirnya dalam bab ini, janji-janji dilupakan lah. So I want to answer very briefly dalam bab ini kerana","nonspoken":[],"targets":[{"tid":"t001","label":"So","span":[0,2],"reading":"so","ipa":null,"sounds":"soh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'So' within the Malay passage: use the syllable sequence 'so'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"So","span":[54,56],"reading":"so","ipa":null,"sounds":"soh (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'So' within the Malay passage: use the syllable sequence 'so'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"I","span":[57,58],"reading":"ai","ipa":null,"sounds":"eye (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'I' within the Malay passage: use the syllable sequence 'ai'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"answer","span":[67,73],"reading":"an-ser","ipa":null,"sounds":"AN-ser (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'answer' within the Malay passage: use the syllable sequence 'an-ser'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"briefly","span":[79,86],"reading":"brif-li","ipa":null,"sounds":"BREEF-lee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'briefly' within the Malay passage: use the syllable sequence 'brif-li'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R37","text":"then dia mintak diri sebab ada hal lain katanya","nonspoken":[],"targets":[{"tid":"t001","label":"then","span":[0,4],"reading":"den","ipa":null,"sounds":"then (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'then' within the Malay passage: use the syllable sequence 'den'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R38","text":"So hopefully everything, kalau tak ada apa-apa masalah, next year kita akan launch. Hopefully lah, cross finger, everything is fine. And then, uh yeah, just go along the way with the business lah. Hm.","nonspoken":[],"targets":[{"tid":"t001","label":"hopefully","span":[3,12],"reading":"hop-fu-li","ipa":null,"sounds":"HOHP-fuh-lee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The English adverb begins with the long o of hope; final e is not a separate syllable.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"launch","span":[76,82],"reading":"lonc","ipa":null,"sounds":"lawnch (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'launch' within the Malay passage: use the syllable sequence 'lonc'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Hopefully","span":[84,93],"reading":"hop-fu-li","ipa":null,"sounds":"HOHP-fuh-lee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The English adverb begins with the long o of hope; final e is not a separate syllable.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"cross","span":[99,104],"reading":"kros","ipa":null,"sounds":"kross (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'cross' within the Malay passage: use the syllable sequence 'kros'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"finger","span":[105,111],"reading":"fing-ger","ipa":null,"sounds":"FING-ger (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'finger' within the Malay passage: use the syllable sequence 'fing-ger'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t006","label":"then","span":[137,141],"reading":"den","ipa":null,"sounds":"then (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'then' within the Malay passage: use the syllable sequence 'den'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t007","label":"yeah","span":[146,150],"reading":"ye","ipa":null,"sounds":"yeah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Yeah' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t008","label":"way","span":[170,173],"reading":"wei","ipa":null,"sounds":"way (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'way' within the Malay passage: use the syllable sequence 'wei'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t009","label":"business","span":[183,191],"reading":"biz-nes","ipa":null,"sounds":"BIZ-nis (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'business' within the Malay passage: use the syllable sequence 'biz-nes'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"}]},{"rid":"R39","text":"Mata wang rasmi Falklands adalah pound Falkland (FKP) yang nilainya ditetapkan setara dengan satu pound British (GBP).","nonspoken":[],"targets":[{"tid":"t001","label":"Falklands","span":[16,25],"reading":"folk-landz","ipa":null,"sounds":"FAWLK-lundz (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Falklands' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"pound","span":[33,38],"reading":"paund","ipa":null,"sounds":"pownd (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'pound' within the Malay passage: use the syllable sequence 'paund'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Falkland","span":[39,47],"reading":"folk-land","ipa":null,"sounds":"FAWLK-lund (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Falkland' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"FKP","span":[49,52],"reading":"ef-kei-pi","ipa":null,"sounds":"ef-kay-pee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for Falkland Islands pound currency code. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"},{"tid":"t005","label":"pound","span":[98,103],"reading":"paund","ipa":null,"sounds":"pownd (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'pound' within the Malay passage: use the syllable sequence 'paund'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t006","label":"British","span":[104,111],"reading":"bri-tisy","ipa":null,"sounds":"BRIT-ish (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"English 'British' within the Malay passage: use the syllable sequence 'bri-tisy'. The English vowel/cluster values shown in the reading cue apply at this language switch; do not assign a separate native-language vowel to every written vowel letter.","alts":"None specified.","cat":"C3"},{"tid":"t007","label":"GBP","span":[113,116],"reading":"ji-bi-pi","ipa":null,"sounds":"jee-bee-pee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"Initialism for British pound currency code. Read the English letter names in order; do not turn the letters into a word or automatically expand the full name in this passage.","alts":"None specified.","cat":"C2"}]},{"rid":"R40","text":"Juga di bahagian utara, lawati Sanctuary of Our Lady of Fatima (Shrine), sebuah tempat penjelmaan Marian yang terkenal di dunia.","nonspoken":[],"targets":[{"tid":"t001","label":"Sanctuary","span":[31,40],"reading":"sangk-cu-we-ri","ipa":null,"sounds":"SANK-choo-air-ee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Sanctuary' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t002","label":"Lady","span":[48,52],"reading":"lei-di","ipa":null,"sounds":"LAY-dee (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Lady' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t003","label":"Fatima","span":[56,62],"reading":"fa-ti-ma","ipa":null,"sounds":"FAH-tih-mah (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Fatima' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t004","label":"Shrine","span":[64,70],"reading":"syrain","ipa":null,"sounds":"shrine (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Shrine' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"},{"tid":"t005","label":"Marian","span":[98,104],"reading":"me-ri-yan","ipa":null,"sounds":"MAIR-ee-un (Approximate English cue only; it does not fully represent Malay vowels, consonants, or accent.)","explain":"The name or English expression 'Marian' has the spoken syllables shown here; spelling it with ordinary Malay letter values can change the vowels or consonant clusters. This is a broad locally usable borrowing/code-switch reading, not a claim about the recorded speaker’s accent.","alts":"None specified.","cat":"C3"}]}]};
+const TOTAL = DATA.recordings.length;
+const KEY = "ms-mos-survey:2026-12-13:f71a087b:"; const SCALE = ['1','2','3','4','5','na'];
+const ANCHORS={nat:["Very unnatural","Mostly unnatural","Somewhat natural","Mostly natural","Very natural"],acc:["Strongly non-native","Clearly non-native","Mixed features","Mostly native-like","Fully native-like"],aq:["Severe degradation","Significant degradation","Noticeable imperfections","Minor artifacts","Clean and clear"]};
+const TS = { 5:'5 - completely correct / acceptable variant', 4:'4 - minor deviation', 3:'3 - noticeable error', 2:'2 - major error', 1:'1 - completely incorrect' };
+let state = null, committedName = '', submitting = false, submissionRecord = null;
+let view = -1, enteredAt = 0, enteredStage = 1, viewTouched = false;
+
+const $ = id => document.getElementById(id);
+function ls(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
+function blank(){ return { order:null, items:{}, started_at:new Date().toISOString(), finished_at:null }; }
+function it(r){ if(!state.items[r.rid]) state.items[r.rid] = {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}}; return state.items[r.rid]; }
+function rec(rid){ return DATA.recordings.find(r => r.rid === rid); }
+function done(r, answers=state){ const s = answers && answers.items && answers.items[r.rid];
+  if(!s || !['nat','acc','aq'].every(k=>SCALE.includes(s[k]))) return false;
+  return r.targets.every(t=>['1','2','3','4','5','miss','na'].includes(((s.t||{})[t.tid]||{}).score)); }
+function nDone(){ return DATA.recordings.filter(r => done(r)).length; }
+function save(){ ls(KEY+committedName, JSON.stringify(state)); }
+
+// Restore an exact current-version backup, or migrate the verified old survey.
+const PREVIOUS_VERSION = "v4 unrestricted tabs UI / 46 recordings / 46 cases / 5 systems + human refs / built 2026-12-05 18:59";
+const RETAINED_RECORDINGS = ["R01", "R02", "R03", "R04", "R05", "R06", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R16", "R17", "R18", "R19", "R20", "R21", "R22", "R23", "R24", "R25", "R26", "R27", "R28", "R29", "R31", "R32", "R33", "R34", "R36", "R37", "R38", "R39", "R40", "R41", "R42", "R43", "R44", "R45"];
+function importPreviousResult(payload){
+  const sameVersion=payload && payload.version===DATA.meta.version;
+  if(!payload || payload.survey!==DATA.meta.survey_key || (!sameVersion && payload.version!==PREVIOUS_VERSION))
+    throw new Error('Choose a JSON backup from this survey version or the supported previous 46-recording survey.');
+  const name=typeof payload.annotator==='string' ? payload.annotator.trim() : '';
+  if(!name || name.length>200) throw new Error('The result must include the annotator name.');
+  const source=payload.annotations;
+  if(!source || !source.items || typeof source.items!=='object' || Array.isArray(source.items))
+    throw new Error('The result does not contain saved ratings.');
+  const currentIds=DATA.recordings.map(r=>r.rid);
+  if(Object.keys(source.items).some(id=>sameVersion?!currentIds.includes(id):!/^R(?:0[1-9]|[1-3][0-9]|4[0-6])$/.test(id)))
+    throw new Error('The recording list does not match the saved survey version.');
+  if(sameVersion && (!Array.isArray(source.order) || source.order.length!==TOTAL || new Set(source.order).size!==TOTAL || source.order.some(id=>!currentIds.includes(id))))
+    throw new Error('The backup has an invalid recording order. Please use the original exported JSON file.');
+  const existing=ls(KEY+name);
+  let next;
+  try{next=existing?JSON.parse(existing):blank();}catch(e){throw new Error('Saved progress could not be read. Export a backup before trying again.');}
+  if(!next || !next.items || typeof next.items!=='object' || Array.isArray(next.items))
+    throw new Error('Saved progress could not be read. Export a backup before trying again.');
+  if(!existing && sameVersion){
+    next.order=[...source.order];
+    if(typeof source.started_at==='string' && Number.isFinite(Date.parse(source.started_at))) next.started_at=source.started_at;
+    if(source.migration && typeof source.migration==='object' && !Array.isArray(source.migration)) next.migration=JSON.parse(JSON.stringify(source.migration));
+  }
+  const ids=currentIds;
+  if(!Array.isArray(next.order) || next.order.length!==TOTAL || new Set(next.order).size!==TOTAL || next.order.some(id=>!ids.includes(id))){
+    next.order=[...ids];
+    for(let i=next.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[next.order[i],next.order[j]]=[next.order[j],next.order[i]];}
+  }
+  const copied=[];let added=0;
+  for(const r of DATA.recordings){
+    if((!sameVersion && !RETAINED_RECORDINGS.includes(r.rid)) || !Object.prototype.hasOwnProperty.call(source.items,r.rid)) continue;
+    const old=source.items[r.rid];
+    if(!old || typeof old!=='object') continue;
+    const present=next.items[r.rid];
+    if(present && (typeof present!=='object' || Array.isArray(present)))
+      throw new Error('Saved ratings could not be read for '+r.rid+'. Export a backup before trying again.');
+    const item=present || {nat:null,acc:null,aq:null,locked:false,ms1:0,ms2:0,t:{}};
+    if(!item.t || typeof item.t!=='object' || Array.isArray(item.t)) item.t={};
+    let filled=0;
+    for(const key of ['nat','acc','aq']){
+      if(!SCALE.includes(item[key]) && SCALE.includes(old[key])){item[key]=old[key];filled++;}
+    }
+    // Keep timing accumulated in this survey. Copy old timing only for a
+    // recording that has not yet been opened in the current survey.
+    if(!present) for(const key of ['ms1','ms2']) if(Number.isFinite(old[key]) && old[key]>=0) item[key]=old[key];
+    for(const t of r.targets){
+      const previous=old.t && old.t[t.tid], current=item.t[t.tid];
+      const valid=score=>['1','2','3','4','5','miss','na'].includes(score);
+      if(previous && valid(previous.score) && !(current && valid(current.score))){
+        item.t[t.tid]={score:previous.score,c:current && typeof current.c==='string'?current.c:(typeof previous.c==='string'?previous.c:'')};
+        filled++;
+      }
+    }
+    if(filled){next.items[r.rid]=item;copied.push(r.rid);added+=filled;}
+  }
+  if(added && !existing && sameVersion){
+    // A fresh restore keeps the export's ordering, timing and provenance.
+    next.finished_at=DATA.recordings.every(r=>done(r,next)) && typeof source.finished_at==='string' && Number.isFinite(Date.parse(source.finished_at))?source.finished_at:null;
+  }else if(added){
+    next.finished_at=null;
+    next.order=[...next.order.filter(id=>done(rec(id),next)),...next.order.filter(id=>!done(rec(id),next))];
+    const prior=next.migration;
+    next.migration={source_started_at:source.started_at||null,source_finished_at:source.finished_at||null,from_version:payload.version,source_submission_id:typeof payload.submission_id==='string'?payload.submission_id:null,imported_at:prior && prior.imported_at || new Date().toISOString(),recording_ids:[...new Set([...(prior && Array.isArray(prior.recording_ids)?prior.recording_ids:[]),...copied])]};
+  }
+  // Store under a new version-specific key; neither the old result nor its
+  // confirmed receipt can be overwritten or mistaken for a new submission.
+  const raw=JSON.stringify(next);
+  ls(KEY+name,raw);
+  if(ls(KEY+name)!==raw) throw new Error('This browser could not save the imported answers. Allow browser storage and try again.');
+  ls('ms-mos:last-annotator',name);
+  committedName=name;state=next;submissionRecord=null;view=-1;viewTouched=false;
+  $('annotator').value=name;
+  $('readInstructions').checked=false;$('btnStart').disabled=true;
+  renderHome();
+  const complete=nDone();
+  $('importStatus').textContent='Answers restored for '+name+'; any current ratings were kept. '+complete+' of '+TOTAL+' recordings are complete. '+(TOTAL-complete)+' remain. Read the instructions, then choose Start / Resume.'+(complete===TOTAL?' To review or edit, choose Back to the recordings on the next screen.':'');
+  return {complete,remaining:TOTAL-complete};
+}
+$('previousResultFile').onchange=async event=>{
+  const file=event.target.files && event.target.files[0];if(!file)return;
+  try{
+    if(submitting) throw new Error('Please wait for the current submission to finish.');
+    if(file.size>1000000) throw new Error('Please choose a survey JSON result file smaller than 1 MB.');
+    importPreviousResult(JSON.parse(await file.text()));
+  }catch(error){$('importStatus').textContent=error.message || 'The saved result could not be imported.';}
+  finally{event.target.value='';}
+};
+
+function fmt(n){ return String(n).padStart(2,'0'); }
+function escapeHtml(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderHome(){
+  show('home');
+  const previous = ls('ms-mos:last-annotator') || '';
+  if(previous){ $('annotator').value = previous;
+    const raw = ls(KEY+previous);
+    if(raw){ const st = JSON.parse(raw);
+      let complete = 0; DATA.recordings.forEach(r=>{ const s=st.items[r.rid]; if(s && s.nat!==null && s.acc!==null && s.aq!==null && (r.targets.length===0 || r.targets.every(t=>((s.t||{})[t.tid]||{}).score))) complete++; });
+      $('introMsg').textContent = 'Welcome back, ' + previous + '. You have completed ' + complete + ' of ' + TOTAL + ' recordings; progress autosaves in this browser.'; } }
+}
+function show(id){ for(const s of ['home','flow','finish']) $(s).classList.add('hidden'); $(id).classList.remove('hidden'); window.scrollTo(0,0); }
+
+function loadAudio(el,r){ if(el.dataset.rid===r.rid)return; el.dataset.rid=r.rid; el.onerror=()=>{el.onerror=null;el.src='audio/ms/'+r.rid+'.mp3';}; el.src='audio/ms/'+r.rid+'.wav'; }
+function stage1Render(){
+  const r = rec(state.order[view]), s = it(r);
+  loadAudio($('au1'),r);
+  ['nat','acc','aq'].forEach(dim=>{
+    const el = document.querySelector('.pills[data-dim='+dim+']');
+    el.innerHTML = '';
+    SCALE.forEach(v=>{ const b=document.createElement('button');
+      b.className='pill'+(s[dim]===v?' sel':'');
+      b.textContent = v==='na'?'Unsure':v; b.title=v==='na'?'Unable to determine':ANCHORS[dim][Number(v)-1]; b.setAttribute('aria-label',v==='na'?'Unable to determine':v+' — '+b.title); b.setAttribute('aria-pressed',String(s[dim]===v));
+      b.disabled = false;
+      b.onclick = ()=>{ s[dim]=v; stage1Render(); save(); };
+      el.appendChild(b); });
+    let hint=el.nextElementSibling; if(!hint || !hint.classList.contains('selectedhint')){hint=document.createElement('div');hint.className='selectedhint';el.after(hint);} hint.textContent=s[dim]?(s[dim]==='na'?'Selected: Unable to determine':'Selected: '+ANCHORS[dim][Number(s[dim])-1]):'Select a rating';
+  });
+  $('btnTo2').disabled = !r.targets.length && !done(r); $('step2').disabled = false; $('step1').classList.toggle('completed',s.nat!==null && s.acc!==null && s.aq!==null);
+}
+function highlight(r){
+  const marks = [];
+  r.targets.forEach(t=>{ if(t.span) marks.push({s:t.span[0],e:t.span[1]}); });
+  r.nonspoken.forEach(x=>marks.push({s:x.s,e:x.e,ns:true}));
+  marks.sort((a,b)=>a.s-b.s);
+  let out='', pos=0;
+  for(const m of marks){
+    if(m.s<pos){ if(m.e>pos){ out+=escapeHtml(r.text.slice(pos,m.e)); pos=m.e; } continue; }
+    out += escapeHtml(r.text.slice(pos,m.s));
+    out += m.ns ? '<span class="ns">'+escapeHtml(r.text.slice(m.s,m.e))+'</span>'
+                : '<span class="t">'+escapeHtml(r.text.slice(m.s,m.e))+'</span>';
+    pos=m.e; }
+  return out + escapeHtml(r.text.slice(pos));
+}
+function alternatives(raw){try{const a=JSON.parse(raw);return Array.isArray(a)?a.map(x=>x.pronunciation+(x.context?' — '+x.context:'')).join('; '):raw;}catch(e){return raw;}}
+function stage2Render(){
+  const r = rec(state.order[view]), s = it(r);
+  loadAudio($('au2'),r);
+  const body = $('s2body'); body.innerHTML = '';
+  const text = document.createElement('div'); text.className='text'; text.innerHTML = highlight(r); body.appendChild(text);
+  if(!r.targets.length){ const d=document.createElement('div'); d.className='sub'; d.style.margin='10px 0';
+    d.textContent='No pronunciation targets for this recording.'; body.appendChild(d); }
+  r.targets.forEach(t=>{
+    const st = s.t[t.tid] || (s.t[t.tid]={score:null,c:''});
+    const d = document.createElement('div'); d.className='titem';
+    d.innerHTML = '<div class="lab">'+escapeHtml(t.label)+'<span class="chip">'+t.cat+'</span></div>'
+      + (t.reading?'<div class="ref">Reference reading: <b>'+escapeHtml(t.reading)+'</b>'+(t.ipa?' &middot; IPA '+escapeHtml(t.ipa):'')+'</div>':'')
+      + (t.sounds?'<div class="ref">Sounds like: '+escapeHtml(t.sounds)+'</div>':'')
+      + (t.explain?'<div class="ref">'+escapeHtml(t.explain)+'</div>':'')
+      + (t.alts && !/^none/i.test(t.alts)?'<div class="ref">Acceptable alternatives: '+escapeHtml(alternatives(t.alts))+'</div>':'');
+    const p = document.createElement('div'); p.className='pills';
+    [['5',TS[5]],['4',TS[4]],['3',TS[3]],['2',TS[2]],['1',TS[1]],['miss','Target word missing'],['na','Unable to determine']].forEach(o=>{
+      const b=document.createElement('button'); b.className='pill'+(st.score===o[0]?' sel':''); b.textContent=o[1];
+      b.setAttribute('aria-pressed',String(st.score===o[0])); b.onclick=()=>{ st.score=o[0]; for(const x of p.querySelectorAll('button')){x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',String(x===b));} $('btnNext').disabled=!done(r); save(); }; p.appendChild(b); });
+    d.appendChild(p);
+    const ta = document.createElement('textarea'); ta.placeholder='Optional: describe the pronunciation error';
+    ta.value = st.c; ta.oninput=()=>{ st.c = ta.value; save(); }; d.appendChild(ta);
+    body.appendChild(d);
+  });
+  $('btnNext').disabled=!done(r);
+  $('btnPrev2').disabled=view===0;
+  $('btnNext').textContent = view<TOTAL-1 ? 'Next recording →' : 'Finish → review & submit';
+}
+function settleTime(){
+  if(view>=0 && viewTouched){ const r=rec(state.order[view]), s=it(r); const dt=Date.now()-enteredAt;
+    if(enteredStage===1) s.ms1+=dt; else s.ms2+=dt; }
+  viewTouched=false;
+}
+function goto(i){
+  settleTime();
+  view=i; viewTouched=true; enteredAt=Date.now();
+  const r = rec(state.order[view]);
+  show('flow');
+  $('pos').textContent=(view+1)+'/'+TOTAL; $('barfill').style.width=(100*nDone()/TOTAL)+'%';
+  const dots=$('dots'); dots.innerHTML='';
+  state.order.forEach((rid,k)=>{ const d=document.createElement('div'); d.className='dot'+(done(rec(rid))?' done':'')+(k===view?' cur':'');
+    d.textContent=fmt(k+1); d.onclick=()=>goto(k); dots.appendChild(d); });
+  $('au1').pause(); $('au2').pause();
+  enteredStage = 1; showStage(1);
+}
+function showStage(n){
+  const r=rec(state.order[view]), s=it(r);
+  $('stage1').classList.toggle('hidden',n!==1); $('stage2').classList.toggle('hidden',n!==2);
+  $('step1').classList.toggle('active',n===1); $('step2').classList.toggle('active',n===2);
+  $('step1').classList.toggle('completed',s.nat!==null && s.acc!==null && s.aq!==null);
+  $('step1').setAttribute('aria-pressed',String(n===1)); $('step2').setAttribute('aria-pressed',String(n===2));
+  $('step2').disabled=false;
+  if(n===1){$('au2').pause();stage1Render();$('btnTo2').textContent=r.targets.length?'Continue to Target Pronunciation':'Next recording →';}
+  else{$('au1').pause();stage2Render();} window.scrollTo(0,0);
+}
+function switchStage(n){if(n===enteredStage)return;settleTime();enteredStage=n;enteredAt=Date.now();viewTouched=true;showStage(n);save();}
+$('step1').onclick=()=>{if(view>=0)switchStage(1);};
+$('step2').onclick=()=>{if(view>=0)switchStage(2);};
+
+function finishRender(){
+  $('au1').pause();$('au2').pause();
+  settleTime(); show('finish');
+  const missing = DATA.recordings.filter(r=>!done(r));
+  if(!state.finished_at && !missing.length) state.finished_at = new Date().toISOString();
+  save();
+  restoreSubmission();
+  const totalMs = DATA.recordings.reduce((a,r)=>a+((state.items[r.rid]||{}).ms1||0)+((state.items[r.rid]||{}).ms2||0),0);
+  $('finlist').innerHTML = 'Completed <b>'+nDone()+'/'+TOTAL+'</b> recordings &middot; time on task &asymp; '+Math.round(totalMs/60000)+' min.'+
+    (missing.length?' Missing: '+missing.map(r=>fmt(state.order.indexOf(r.rid)+1)).join(', ')+'.':' Everything is complete - thank you!');
+  $('btnSubmit').disabled = missing.length>0 || submitting || Boolean(submissionRecord&&submissionRecord.status==='confirmed');
+  $('btnSubmit').textContent = (submissionRecord&&submissionRecord.status==='confirmed') ? 'Submitted ✓' : 'Submit survey';
+}
+$('readInstructions').onchange = ()=>{ $('btnStart').disabled = !$('readInstructions').checked; };
+$('btnStart').onclick = ()=>{
+  if(!$('readInstructions').checked) return;
+  const name=$('annotator').value.trim();
+  if(!name || name.length>200){ $('introMsg').textContent='Please enter an annotator name (maximum 200 characters).'; return; }
+  if(name!==committedName && ls(KEY+name) && !confirm('Found previous progress for "'+name+'". OK to resume it?')) return;
+  committedName=name;
+  const raw = ls(KEY+name); state = raw ? JSON.parse(raw) : blank();
+  if(!state.order || state.order.length!==TOTAL){
+    state.order = DATA.recordings.map(r=>r.rid);
+    for(let i=state.order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [state.order[i],state.order[j]]=[state.order[j],state.order[i]]; } }
+  ls('ms-mos:last-annotator', name); save();
+  let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } }
+  if(nDone()===TOTAL) finishRender(); else goto(target);
+};
+$('btnTo2').onclick = ()=>{ const r=rec(state.order[view]); if(r.targets.length){switchStage(2);return;} if(!done(r))return; if(view<TOTAL-1)goto(view+1);else finishRender(); };
+$('btnNext').onclick = ()=>{ if(!done(rec(state.order[view])))return; if(view<TOTAL-1) goto(view+1); else finishRender(); };
+$('btnPrev2').onclick = ()=>{ if(view>0) goto(view-1); };
+$('btnBackHome').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); save(); renderHome(); };
+$('btnInstr').onclick = ()=>{ $('au1').pause();$('au2').pause();settleTime(); save(); renderHome(); };
+$('btnResumeList').onclick = ()=>{ let target=0; for(let k=0;k<TOTAL;k++){ if(!done(rec(state.order[k]))){ target=k; break; } } goto(target); };
+$('btnSubmit').onclick = submitSurvey;
+
+// ---------- verified submission to the separate listening collector ----------
+const SUBMISSION_URL = 'https://script.google.com/macros/s/AKfycbxw9PdxOTK0lZmI3EqjbYi-m7N2Hy-Efu2WigD8MydyRK9y-Q5_tSjIKegx5zW4zKYI/exec';
+const SUBMISSION_TIMEOUT_MS = 30000;
+function canonical(v){ if(Array.isArray(v)) return '['+v.map(canonical).join(',')+']';
+  if(v && typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+  return JSON.stringify(v); }
+function snapshot(){ return canonical({survey:DATA.meta.survey_key, survey_title:DATA.meta.title, annotator:committedName, version:DATA.meta.version, annotations:state}); }
+function answerSignature(){
+  const p=JSON.parse(snapshot());
+  // Revisiting a recording changes timing, but an unchanged answer set must retry
+  // the exact previously sent payload, including its original timing values.
+  delete p.annotations.finished_at;
+  for(const item of Object.values(p.annotations.items)){ delete item.ms1; delete item.ms2; }
+  return canonical(p);
+}
+function receiptKey(){ return KEY+committedName+':submission:'+SUBMISSION_URL; }
+function storeSubmission(){ ls(KEY+submissionRecord.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(submissionRecord)); }
+function restoreSubmission(){
+  const signature=answerSignature();
+  if(!submissionRecord || submissionRecord.signature!==signature){
+    try{ submissionRecord=JSON.parse(ls(receiptKey())||'null'); }catch(e){ submissionRecord=null; }
+  }
+  if(!submissionRecord || submissionRecord.signature!==signature || !submissionRecord.payload ||
+      submissionRecord.payload.submission_id!==submissionRecord.id){
+    submissionRecord=null;
+    if($('subStatus').className==='msg ok'){ $('subStatus').className='msg'; $('subStatus').textContent='These answers have not been submitted. Submit when ready.'; }
+    return;
+  }
+  if(submissionRecord.status==='confirmed'){
+    const st=$('subStatus'); st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+submissionRecord.id+'. Keep an export backup.';
+  }
+}
+async function submitSurvey(){
+  if(submitting) return;
+  const st=$('subStatus'); st.className='msg';
+  if(!committedName.trim() || committedName.length>200){ st.textContent='Please enter your annotator name (maximum 200 characters) on the start page.'; return; }
+  if(!state || DATA.recordings.some(r=>!done(r))){ st.textContent='Some recordings are still incomplete.'; return; }
+  submitting=true; $('btnSubmit').disabled=true; $('btnSubmit').textContent='Submitting…';
+  let timer;
+  try{
+    settleTime();
+    if(!state.finished_at) state.finished_at=new Date().toISOString();
+    save(); restoreSubmission();
+    if(submissionRecord && submissionRecord.status==='confirmed') return;
+    st.textContent='Sending… awaiting the server receipt…';
+    if(!submissionRecord){
+      const snap=snapshot(), payload=JSON.parse(snap), signature=answerSignature();
+      if(JSON.stringify(payload.annotations).length>45000) throw new Error('Response too large');
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(snap));
+      payload.submission_id='ms-mos-'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      submissionRecord={status:'pending',id:payload.submission_id,signature,payload};
+      storeSubmission();
+    }
+    const record=submissionRecord, ctrl=new AbortController();
+    timer=setTimeout(()=>ctrl.abort(),SUBMISSION_TIMEOUT_MS);
+    const resp=await fetch(SUBMISSION_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(record.payload),signal:ctrl.signal});
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    const receipt=await resp.json();
+    if(!receipt || receipt.success!==true || receipt.submission_id!==record.id) throw new Error('Invalid confirmation');
+    record.status='confirmed';
+    // Use the captured annotator if the user navigated while waiting.
+    ls(KEY+record.payload.annotator+':submission:'+SUBMISSION_URL,JSON.stringify(record));
+    st.className='msg ok';
+    st.textContent='Submission received. Confirmation ID '+record.id+'. Keep an export backup.';
+  }catch(e){
+    st.className='msg err';
+    st.textContent='Submission could not be confirmed. Your answers remain in this browser; retry Submit or export a JSON/CSV backup. If retries fail, send your export to the survey organiser.';
+  }finally{
+    clearTimeout(timer); submitting=false; finishRender();
+  }
+}
+function download(name, text, type){ const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
+$('btnExportJson').onclick = ()=>{ download('ms_mos_'+committedName+'.json', JSON.stringify({survey:DATA.meta.survey_key,version:DATA.meta.version,annotator:committedName,annotations:state},null,1),'application/json'); };
+$('btnExportCsv').onclick = ()=>{
+  const rows=[['position','recording','naturalness','accent','quality','target','score','comment','ms_stage1','ms_stage2','done']];
+  state.order.forEach((rid,k)=>{ const r=rec(rid), s=state.items[rid]||{t:{}};
+    const base=[fmt(k+1), rid, s.nat||'', s.acc||'', s.aq||''];
+    if(!r.targets.length) rows.push([...base,'(none)','','',s.ms1||0,s.ms2||0,done(r)?'yes':'no']);
+    r.targets.forEach(t=>{ const x=(s.t||{})[t.tid]||{score:'',c:''};
+      rows.push([...base, t.tid+' '+t.label, x.score, x.c, s.ms1||0, s.ms2||0, done(r)?'yes':'no']); });});
+  download('sg_mos_'+committedName+'.csv', rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
+};
+window.addEventListener('beforeunload', ()=>{ settleTime(); if(committedName) save(); });
+renderHome();
+</script></body></html>
